@@ -1,0 +1,1031 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#536b50">
+<title>StableMate | Your Equestrian Community</title>
+
+<style>
+:root {
+  --green:#536b50;
+  --dark:#293d2c;
+  --cream:#f7f5ef;
+  --white:#fff;
+  --sage:#e8ecdf;
+  --tan:#e9dfd0;
+  --pink:#f0e0dc;
+  --text:#30372e;
+  --muted:#77796f;
+  --border:#e9e7df;
+  --shadow:0 5px 20px #263b2a0b;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+header {
+  background:var(--green);
+  color:white;
+  padding:16px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 2px 8px #00000012;
+}
+.logo {
+  font-family:Georgia,serif;
+  font-size:25px;
+  font-weight:bold;
+  letter-spacing:.2px;
+}
+.logo-sub {font-size:11px;opacity:.85;margin-top:3px}
+.header-icon {font-size:25px}
+main {
+  max-width:850px;
+  margin:auto;
+  padding:20px 16px 105px;
+  min-height:85vh;
+}
+h1,h2,h3 {font-family:Georgia,serif;color:var(--dark)}
+h1 {font-size:30px;margin:7px 0}
+h2 {font-size:23px;margin:20px 0 12px}
+h3 {font-size:18px;margin:5px 0 10px}
+p {line-height:1.5}
+.muted {color:var(--muted);font-size:13px}
+.small {font-size:12px}
+.card {
+  background:var(--white);
+  padding:17px;
+  border-radius:17px;
+  margin:13px 0;
+  box-shadow:var(--shadow);
+  border:1px solid #00000004;
+}
+.hero {
+  background:linear-gradient(135deg,#e5e9dc,#f1e8dc);
+  padding:24px;
+  border-radius:21px;
+  margin-bottom:17px;
+}
+.hero h1 {font-size:32px}
+.hero-art {font-size:48px;text-align:right}
+.hero p {max-width:450px}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin:16px 0;
+}
+.stat {
+  background:white;
+  padding:14px 6px;
+  border-radius:14px;
+  text-align:center;
+  border:1px solid var(--border);
+}
+.stat strong {
+  display:block;
+  color:var(--green);
+  font-size:24px;
+  font-family:Georgia,serif;
+}
+.stat span {font-size:10px;color:var(--muted)}
+.btn {
+  border:0;
+  border-radius:11px;
+  padding:11px 15px;
+  background:var(--green);
+  color:white;
+  font-weight:bold;
+  transition:.15s;
+}
+.btn:active {transform:scale(.97)}
+.btn.secondary {background:var(--tan);color:var(--dark)}
+.btn.light {background:var(--sage);color:var(--dark)}
+.btn.pink {background:var(--pink);color:#744c45}
+.btn.danger {background:#f4e4e0;color:#8c423a}
+.btn.small {padding:7px 10px;font-size:12px}
+.btn.full {width:100%}
+input,textarea,select {
+  width:100%;
+  padding:12px;
+  border:1px solid #deded5;
+  border-radius:10px;
+  margin:6px 0 13px;
+  background:white;
+  color:var(--text);
+  outline:none;
+}
+input:focus,textarea:focus,select:focus {
+  border-color:var(--green);
+  box-shadow:0 0 0 2px #536b5018;
+}
+textarea {min-height:85px;resize:vertical}
+label {font-size:13px;font-weight:bold}
+.form-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.section-title {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.tag {
+  display:inline-block;
+  background:var(--sage);
+  color:var(--green);
+  border-radius:30px;
+  padding:5px 9px;
+  font-size:11px;
+  margin:3px 3px 3px 0;
+}
+nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:20;
+  background:white;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-around;
+  padding:8px 2px max(8px,env(safe-area-inset-bottom));
+}
+nav button {
+  border:0;
+  background:none;
+  color:#85877d;
+  font-size:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  min-width:0;
+  flex:1;
+}
+nav button span {font-size:21px}
+nav button.active {color:var(--green);font-weight:bold}
+.horse-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+}
+.horse-grid .card {margin:0;min-width:0}
+.horse-image {
+  width:100%;
+  height:145px;
+  object-fit:cover;
+  border-radius:12px;
+  background:#eee9df;
+}
+.placeholder-image {
+  width:100%;
+  height:145px;
+  border-radius:12px;
+  background:var(--sage);
+  display:grid;
+  place-items:center;
+  font-size:50px;
+}
+.post-top {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.avatar {
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:var(--pink);
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  flex-shrink:0;
+}
+.post-image {
+  width:100%;
+  max-height:300px;
+  object-fit:cover;
+  border-radius:12px;
+  margin-top:9px;
+}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:12px;
+}
+.comment {
+  background:#f5f4ef;
+  padding:10px;
+  border-radius:10px;
+  font-size:13px;
+  margin-top:7px;
+}
+.empty {
+  text-align:center;
+  padding:28px 15px;
+  color:var(--muted);
+}
+.empty .emoji {font-size:38px}
+.event-row {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.event-date {
+  background:var(--sage);
+  color:var(--green);
+  min-width:65px;
+  border-radius:12px;
+  padding:10px 5px;
+  text-align:center;
+  font-size:12px;
+  font-weight:bold;
+}
+.progress {
+  height:9px;
+  border-radius:20px;
+  background:#e9e8df;
+  overflow:hidden;
+}
+.progress div {
+  height:100%;
+  background:var(--green);
+  border-radius:20px;
+}
+.search {margin:10px 0}
+.tabs {
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  padding:5px 0 10px;
+}
+.tabs button {white-space:nowrap}
+hr {border:0;border-top:1px solid var(--border);margin:14px 0}
+.hidden {display:none!important}
+.notice {
+  background:#f0eee6;
+  border-radius:11px;
+  padding:11px;
+  color:#62665b;
+  font-size:12px;
+  line-height:1.5;
+}
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  padding:20px;
+}
+@media(max-width:450px) {
+  main {padding-left:12px;padding-right:12px}
+  .form-row {grid-template-columns:1fr;gap:0}
+  .logo {font-size:22px}
+  .hero h1 {font-size:27px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div>
+    <div class="logo">🐴 StableMate</div>
+    <div class="logo-sub">Your equestrian community</div>
+  </div>
+  <div class="header-icon">🌿</div>
+</header>
+
+<main id="app"></main>
+
+<nav>
+  <button data-page="home" class="active" onclick="showPage('home')">
+    <span>🏡</span>Home
+  </button>
+  <button data-page="lessons" onclick="showPage('lessons')">
+    <span>📓</span>Lessons
+  </button>
+  <button data-page="community" onclick="showPage('community')">
+    <span>💬</span>Community
+  </button>
+  <button data-page="horses" onclick="showPage('horses')">
+    <span>🐎</span>Horses
+  </button>
+  <button data-page="profile" onclick="showPage('profile')">
+    <span>👤</span>Profile
+  </button>
+</nav>
+
+<script>
+const STORAGE_KEY = "stablemate_v2_data";
+
+function defaultData() {
+  return {
+    profile: {
+      name:"",
+      bio:"",
+      discipline:"English",
+      level:"Beginner",
+      favorite:""
+    },
+    lessons:[],
+    horses:[],
+    posts:[],
+    events:[],
+    skills:[]
+  };
+}
+
+function loadData() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return saved ? {...defaultData(),...saved} : defaultData();
+  } catch(error) {
+    return defaultData();
+  }
+}
+
+let data = loadData();
+let currentPage = "home";
+let feedFilter = "all";
+
+function save() {
+  try {
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  } catch(error) {
+    alert("Your browser could not save this entry. Try removing a large photo URL or clearing some old entries.");
+  }
+}
+
+function id() {
+  return "item-" + Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+}
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g,c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+function safeURL(value) {
+  try {
+    const url = new URL(value);
+    return ["https:","http:"].includes(url.protocol) ? esc(url.href) : "";
+  } catch(e) {
+    return "";
+  }
+}
+
+function today() {
+  const d = new Date();
+  const offset = d.getTimezoneOffset();
+  return new Date(d.getTime()-offset*60000).toISOString().slice(0,10);
+}
+
+function formatDate(value) {
+  if(!value) return "Date not set";
+  const d = new Date(value+"T12:00:00");
+  if(isNaN(d)) return "";
+  return d.toLocaleDateString(undefined,{
+    month:"short",day:"numeric",year:"numeric"
+  });
+}
+
+function showPage(page) {
+  currentPage = page;
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.toggle("active",button.dataset.page===page);
+  });
+
+  const app = document.getElementById("app");
+  const pages = {
+    home:homePage,
+    lessons:lessonsPage,
+    community:communityPage,
+    horses:horsesPage,
+    profile:profilePage,
+    events:eventsPage
+  };
+
+  app.innerHTML = (pages[page] || homePage)();
+  window.scrollTo(0,0);
+}
+
+function homePage() {
+  const name = data.profile.name.trim() || "Rider";
+  const lessons = data.lessons.length;
+  const horses = data.horses.length;
+  const posts = data.posts.length;
+  const latest = data.lessons.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,2);
+
+  return `
+    <div class="hero">
+      <div class="hero-art">🐎</div>
+      <p class="muted">WELCOME TO YOUR RIDING JOURNEY</p>
+      <h1>Hey, ${esc(name)}!</h1>
+      <p>Every ride is part of your story. Keep learning, making memories, and celebrating your progress.</p>
+      <button class="btn" onclick="showPage('lessons')">＋ Log a lesson</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>${lessons}</strong><span>LESSONS</span></div>
+      <div class="stat"><strong>${horses}</strong><span>HORSES</span></div>
+      <div class="stat"><strong>${posts}</strong><span>POSTS</span></div>
+    </div>
+
+    <div class="section-title">
+      <h2>Your StableMate</h2>
+      <span>🌿</span>
+    </div>
+
+    <div class="card" onclick="showPage('lessons')" style="cursor:pointer">
+      <h3>📓 Your lesson journal</h3>
+      <p class="muted">Save the details of your rides, remember what you learned, and keep track of your goals.</p>
+      <button class="btn secondary">Open journal →</button>
+    </div>
+
+    <div class="card" onclick="showPage('horses')" style="cursor:pointer">
+      <h3>🐴 Horses you've ridden</h3>
+      <p class="muted">Build your own collection of horses and memories.</p>
+      <button class="btn secondary">My horses →</button>
+    </div>
+
+    <div class="card" onclick="showPage('community')" style="cursor:pointer">
+      <h3>💬 Rider community</h3>
+      <p class="muted">Share your riding stories and celebrate the little victories.</p>
+      <button class="btn secondary">Visit community →</button>
+    </div>
+
+    <div class="card" onclick="showPage('events')" style="cursor:pointer">
+      <h3>📅 Riding events</h3>
+      <p class="muted">Keep track of clinics, shows, and other events.</p>
+      <button class="btn secondary">View events →</button>
+    </div>
+
+    <h2>Recent lessons</h2>
+    ${latest.length ? latest.map(lessonCard).join("") :
+      emptyState("📓","Your riding story starts here","Add your first lesson to start your journal.")}
+    <footer>Made for riders, by riders. 🐴</footer>
+  `;
+}
+
+function emptyState(emoji,title,message) {
+  return `
+    <div class="card empty">
+      <div class="emoji">${emoji}</div>
+      <h3>${esc(title)}</h3>
+      <p class="muted">${esc(message)}</p>
+    </div>
+  `;
+}
+
+function lessonsPage() {
+  const sorted = data.lessons.slice().sort((a,b)=>b.date.localeCompare(a.date));
+
+  return `
+    <h1>My Lessons 📓</h1>
+    <p class="muted">Your personal riding journal. Remember every lesson and every little improvement.</p>
+
+    <div class="card">
+      <h3>＋ Record a lesson</h3>
+      <form onsubmit="addLesson(event)">
+        <label>Lesson date</label>
+        <input id="lessonDate" type="date" value="${today()}" required>
+
+        <label>Horse ridden</label>
+        <input id="lessonHorse" list="horseOptions" placeholder="Which horse did you ride?">
+        <datalist id="horseOptions">
+          ${data.horses.map(h=>`<option value="${esc(h.name)}">`).join("")}
+        </datalist>
+
+        <label>Type of lesson</label>
+        <select id="lessonType">
+          <option>Flatwork</option>
+          <option>Jumping</option>
+          <option>Dressage</option>
+          <option>Trail riding</option>
+          <option>Western</option>
+          <option>Groundwork</option>
+          <option>Other</option>
+        </select>
+
+        <label>What did you work on?</label>
+        <textarea id="lessonPractice" placeholder="Transitions, jumping, balance, steering..."></textarea>
+
+        <label>What went well?</label>
+        <textarea id="lessonGood" placeholder="What are you proud of?"></textarea>
+
+        <label>What would you like to improve?</label>
+        <textarea id="lessonImprove" placeholder="What do you want to work on next time?"></textarea>
+
+        <label>Favorite moment</label>
+        <textarea id="lessonMemory" placeholder="A special moment from your lesson..."></textarea>
+
+        <button class="btn full" type="submit">Save my lesson ♡</button>
+      </form>
+    </div>
+
+    <div class="section-title">
+      <h2>Lesson history</h2>
+      <span class="tag">${sorted.length} saved</span>
+    </div>
+
+    ${sorted.length ? sorted.map(lessonCard).join("") :
+      emptyState("🐎","No lessons yet","Your lesson memories will appear here.")}
+  `;
+}
+
+function lessonCard(l) {
+  return `
+    <div class="card">
+      <div class="section-title">
+        <h3>🐴 ${esc(l.horse || "Riding lesson")}</h3>
+        <span class="muted">${formatDate(l.date)}</span>
+      </div>
+      <span class="tag">${esc(l.type || "Lesson")}</span>
+      ${l.practice ? `<p><strong>Worked on:</strong> ${esc(l.practice)}</p>`:""}
+      ${l.good ? `<p><strong>Went well:</strong> ${esc(l.good)}</p>`:""}
+      ${l.improve ? `<p><strong>To improve:</strong> ${esc(l.improve)}</p>`:""}
+      ${l.memory ? `<p><strong>Favorite moment:</strong> ${esc(l.memory)}</p>`:""}
+      <div class="actions">
+        <button class="btn danger small" onclick="deleteItem('lessons','${l.id}')">Delete lesson</button>
+      </div>
+    </div>
+  `;
+}
+
+function addLesson(event) {
+  event.preventDefault();
+  const horse = document.getElementById("lessonHorse").value.trim();
+
+  data.lessons.unshift({
+    id:id(),
+    date:document.getElementById("lessonDate").value,
+    horse,
+    type:document.getElementById("lessonType").value,
+    practice:document.getElementById("lessonPractice").value.trim(),
+    good:document.getElementById("lessonGood").value.trim(),
+    improve:document.getElementById("lessonImprove").value.trim(),
+    memory:document.getElementById("lessonMemory").value.trim()
+  });
+
+  if(horse && !data.horses.some(h=>h.name.toLowerCase()===horse.toLowerCase())) {
+    data.horses.push({
+      id:id(),name:horse,photo:"",description:"",notes:""
+    });
+  }
+
+  save();
+  showPage("lessons");
+}
+
+function horsesPage() {
+  return `
+    <h1>My Horses 🐎</h1>
+    <p class="muted">Every horse has a story. Keep track of the ones you've ridden and remember what made them special.</p>
+
+    <div class="card">
+      <h3>＋ Add a horse</h3>
+      <form onsubmit="addHorse(event)">
+        <label>Horse's name</label>
+        <input id="horseName" placeholder="Example: Daisy" required>
+
+        <label>Photo link (optional)</label>
+        <input id="horsePhoto" type="url" placeholder="Paste a photo URL">
+
+        <label>Breed or description</label>
+        <input id="horseDescription" placeholder="Example: Chestnut mare, pony...">
+
+        <label>What do you remember about this horse?</label>
+        <textarea id="horseNotes" placeholder="Personality, favorite memories, things you learned..."></textarea>
+
+        <button class="btn full" type="submit">Add to my horses ♡</button>
+      </form>
+    </div>
+
+    <div class="section-title">
+      <h2>My horse collection</h2>
+      <span class="tag">${data.horses.length} horses</span>
+    </div>
+
+    ${data.horses.length ?
+      `<div class="horse-grid">${data.horses.map(horseCard).join("")}</div>` :
+      emptyState("🐴","Your collection is waiting","Add the horses you've ridden to start your collection.")}
+  `;
+}
+
+function horseCard(h) {
+  const count = data.lessons.filter(l=>
+    (l.horse || "").toLowerCase().trim()===h.name.toLowerCase().trim()
+  ).length;
+  const photo = safeURL(h.photo);
+
+  return `
+    <div class="card">
+      ${photo ?
+        `<img class="horse-image" src="${photo}" alt="Horse photo" onerror="this.style.display='none'">`:
+        `<div class="placeholder-image">🐴</div>`}
+      <h3>${esc(h.name)}</h3>
+      <span class="tag">${esc(h.description || "Horse")}</span>
+      <p class="muted">📓 ${count} logged lesson(s)</p>
+      ${h.notes ? `<p class="small">${esc(h.notes)}</p>`:""}
+      <button class="btn danger small" onclick="deleteItem('horses','${h.id}')">Remove</button>
+    </div>
+  `;
+}
+
+function addHorse(event) {
+  event.preventDefault();
+  const name = document.getElementById("horseName").value.trim();
+
+  if(data.horses.some(h=>h.name.toLowerCase()===name.toLowerCase())) {
+    alert("You've already added this horse!");
+    return;
+  }
+
+  data.horses.unshift({
+    id:id(),
+    name,
+    photo:document.getElementById("horsePhoto").value.trim(),
+    description:document.getElementById("horseDescription").value.trim(),
+    notes:document.getElementById("horseNotes").value.trim()
+  });
+
+  save();
+  showPage("horses");
+}
+
+function communityPage() {
+  const query = (document.getElementById("feedSearch")?.value || "").toLowerCase();
+
+  let posts = data.posts.slice();
+
+  if(feedFilter==="liked") posts = posts.filter(p=>p.liked);
+  if(query) posts = posts.filter(p=>
+    (p.text+" "+p.category+" "+p.author).toLowerCase().includes(query)
+  );
+
+  return `
+    <h1>Rider Community 💬</h1>
+    <p class="muted">A place for lesson riders and horse lovers to share their experiences.</p>
+
+    <div class="notice">
+      🌿 This version's feed is private to this browser. It is a working preview, not a public shared network yet.
+    </div>
+
+    <div class="card">
+      <h3>✏️ Create a post</h3>
+      <form onsubmit="addPost(event)">
+        <label>What's on your mind?</label>
+        <textarea id="postText" placeholder="Share a lesson highlight, a riding goal, or a favorite horse memory..." required></textarea>
+
+        <label>Post category</label>
+        <select id="postCategory">
+          <option>Lesson update</option>
+          <option>Horse appreciation</option>
+          <option>Riding goals</option>
+          <option>Achievement</option>
+          <option>Question</option>
+          <option>Other</option>
+        </select>
+
+        <label>Photo link (optional)</label>
+        <input id="postPhoto" type="url" placeholder="Paste a photo URL">
+
+        <button class="btn full" type="submit">Share with the feed ♡</button>
+      </form>
+    </div>
+
+    <div class="section-title">
+      <h2>Community feed</h2>
+      <span class="tag">${posts.length} posts</span>
+    </div>
+
+    <input class="search" id="feedSearch" placeholder="🔎 Search posts..." value="${esc(query)}" oninput="refreshFeed()">
+
+    <div class="tabs">
+      <button class="btn ${feedFilter==="all"?"":"secondary"} small" onclick="setFeedFilter('all')">All posts</button>
+      <button class="btn ${feedFilter==="liked"?"":"secondary"} small" onclick="setFeedFilter('liked')">♡ Liked</button>
+    </div>
+
+    ${posts.length ? posts.map(postCard).join("") :
+      emptyState("💬","Nothing here yet","Create a post or try a different search.")}
+  `;
+}
+
+function refreshFeed() {
+  const field = document.getElementById("feedSearch");
+  const value = field.value;
+  const app = document.getElementById("app");
+  app.innerHTML = communityPage();
+  const newField = document.getElementById("feedSearch");
+  newField.value = value;
+  newField.focus();
+  newField.setSelectionRange(value.length,value.length);
+}
+
+function setFeedFilter(filter) {
+  feedFilter = filter;
+  showPage("community");
+}
+
+function postCard(post) {
+  const comments = post.comments || [];
+  const photo = safeURL(post.photo);
+  const author = post.author || data.profile.name || "Rider";
+
+  return `
+    <div class="card">
+      <div class="post-top">
+        <div class="avatar">🐴</div>
+        <div>
+          <strong>${esc(author)}</strong>
+          <div class="muted">${formatDate(post.date)} · ${esc(post.category)}</div>
+        </div>
+      </div>
+
+      <p>${esc(post.text)}</p>
+      ${photo ? `<img class="post-image" src="${photo}" alt="Post photo" onerror="this.style.display='none'">`:""}
+
+      <div class="actions">
+        <button class="btn light small" onclick="likePost('${post.id}')">
+          ${post.liked?"♥":"♡"} ${post.likes || 0} Likes
+        </button>
+        <button class="btn light small" onclick="toggleComments('${post.id}')">
+          💬 ${comments.length} Comments
+        </button>
+        <button class="btn danger small" onclick="deleteItem('posts','${post.id}')">Delete</button>
+      </div>
+
+      <div id="comments-${post.id}" class="hidden">
+        ${comments.map(c=>`
+          <div class="comment"><strong>${esc(c.name)}:</strong> ${esc(c.text)}</div>
+        `).join("")}
+        <form onsubmit="addComment(event,'${post.id}')">
+          <input id="comment-${post.id}" placeholder="Write a comment..." required maxlength="300">
+          <button class="btn small" type="submit">Add comment</button>
+        </form>
+      </div>
+    </div>
+  `;
+}
+
+function addPost(event) {
+  event.preventDefault();
+
+  data.posts.unshift({
+    id:id(),
+    author:data.profile.name || "Rider",
+    text:document.getElementById("postText").value.trim(),
+    category:document.getElementById("postCategory").value,
+    photo:document.getElementById("postPhoto").value.trim(),
+    date:today(),
+    likes:0,
+    liked:false,
+    comments:[]
+  });
+
+  save();
+  showPage("community");
+}
+
+function likePost(postId) {
+  const post = data.posts.find(p=>p.id===postId);
+  if(!post) return;
+
+  post.liked = !post.liked;
+  post.likes = Math.max(0,(post.likes || 0)+(post.liked?1:-1));
+
+  save();
+  showPage("community");
+}
+
+function toggleComments(postId) {
+  const element = document.getElementById("comments-"+postId);
+  if(element) element.classList.toggle("hidden");
+}
+
+function addComment(event,postId) {
+  event.preventDefault();
+
+  const post = data.posts.find(p=>p.id===postId);
+  const field = document.getElementById("comment-"+postId);
+
+  if(!post || !field.value.trim()) return;
+
+  post.comments = post.comments || [];
+  post.comments.push({
+    name:data.profile.name || "Rider",
+    text:field.value.trim()
+  });
+
+  save();
+  showPage("community");
+}
+
+function eventsPage() {
+  const events = data.events.slice().sort((a,b)=>a.date.localeCompare(b.date));
+
+  return `
+    <h1>Riding Events 📅</h1>
+    <p class="muted">Keep your riding calendar organized with clinics, shows, and barn events.</p>
+
+    <div class="card">
+      <h3>＋ Add an event</h3>
+      <form onsubmit="addEvent(event)">
+        <label>Event name</label>
+        <input id="eventName" placeholder="Example: Spring riding clinic" required>
+
+        <label>Event date</label>
+        <input id="eventDate" type="date" required>
+
+        <label>Event type</label>
+        <select id="eventType">
+          <option>Clinic</option>
+          <option>Horse show</option>
+          <option>Lesson</option>
+          <option>Barn event</option>
+          <option>Competition</option>
+          <option>Other</option>
+        </select>
+
+        <label>Notes</label>
+        <textarea id="eventNotes" placeholder="What do you want to remember?"></textarea>
+
+        <button class="btn full" type="submit">Save event</button>
+      </form>
+    </div>
+
+    <h2>My calendar</h2>
+    ${events.length ? events.map(e=>`
+      <div class="card">
+        <div class="event-row">
+          <div class="event-date">${formatDate(e.date)}</div>
+          <div style="flex:1">
+            <h3>${esc(e.name)}</h3>
+            <span class="tag">${esc(e.type)}</span>
+            ${e.notes?`<p class="muted">${esc(e.notes)}</p>`:""}
+          </div>
+        </div>
+        <button class="btn danger small" onclick="deleteItem('events','${e.id}')">Delete event</button>
+      </div>
+    `).join(""):emptyState("📅","No events saved","Add your next clinic, show, or barn event.")}
+  `;
+}
+
+function addEvent(event) {
+  event.preventDefault();
+
+  data.events.push({
+    id:id(),
+    name:document.getElementById("eventName").value.trim(),
+    date:document.getElementById("eventDate").value,
+    type:document.getElementById("eventType").value,
+    notes:document.getElementById("eventNotes").value.trim()
+  });
+
+  save();
+  showPage("events");
+}
+
+function profilePage() {
+  const p = data.profile;
+  const count = data.lessons.length;
+  const progress = Math.min(100,count*10);
+
+  return `
+    <h1>My Rider Profile 👤</h1>
+    <p class="muted">Your riding journey, your interests, your story.</p>
+
+    <div class="card" style="text-align:center">
+      <div style="font-size:58px">🐴</div>
+      <h2>${esc(p.name || "Your rider profile")}</h2>
+      <span class="tag">${esc(p.discipline)}</span>
+      <span class="tag">${esc(p.level)}</span>
+      <p>${esc(p.bio || "Your rider bio will appear here.")}</p>
+      ${p.favorite?`<p class="muted">Favorite horse: ${esc(p.favorite)}</p>`:""}
+    </div>
+
+    <div class="card">
+      <h3>My riding statistics</h3>
+      <div class="stats">
+        <div class="stat"><strong>${data.lessons.length}</strong><span>LESSONS</span></div>
+        <div class="stat"><strong>${data.horses.length}</strong><span>HORSES</span></div>
+        <div class="stat"><strong>${data.posts.length}</strong><span>POSTS</span></div>
+      </div>
+      <p class="muted">Your lesson journal progress</p>
+      <div class="progress"><div style="width:${progress}%"></div></div>
+      <p class="muted">${count} lesson entries saved</p>
+    </div>
+
+    <div class="card">
+      <h3>✏️ Edit my profile</h3>
+      <form onsubmit="saveProfile(event)">
+        <label>Display name or nickname</label>
+        <input id="profileName" maxlength="35" value="${esc(p.name)}" placeholder="Your display name">
+
+        <label>Riding discipline</label>
+        <select id="profileDiscipline">
+          ${["English","Western","Dressage","Jumping","Eventing","Trail riding","Other"].map(x=>
+            `<option ${p.discipline===x?"selected":""}>${x}</option>`
+          ).join("")}
+        </select>
+
+        <label>Riding experience</label>
+        <select id="profileLevel">
+          ${["Beginner","Intermediate","Advanced","Just love horses!"].map(x=>
+            `<option ${p.level===x?"selected":""}>${x}</option>`
+          ).join("")}
+        </select>
+
+        <label>Favorite horse (optional)</label>
+        <input id="profileFavorite" maxlength="40" value="${esc(p.favorite)}" placeholder="A horse you love riding">
+
+        <label>About me</label>
+        <textarea id="profileBio" maxlength="300" placeholder="Tell us about your riding journey...">${esc(p.bio)}</textarea>
+
+        <button class="btn full" type="submit">Save profile ♡</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>App settings</h3>
+      <p class="muted">Your information is saved in this browser on this device.</p>
+      <button class="btn secondary full" onclick="downloadBackup()">Download my data backup</button>
+      <p></p>
+      <button class="btn danger full" onclick="resetData()">Clear all app data</button>
+    </div>
+
+    <div class="notice">
+      Privacy tip: use a nickname. Avoid including your school, home address, barn location, or regular lesson schedule in your profile.
+    </div>
+  `;
+}
+
+function saveProfile(event) {
+  event.preventDefault();
+
+  data.profile = {
+    name:document.getElementById("profileName").value.trim(),
+    discipline:document.getElementById("profileDiscipline").value,
+    level:document.getElementById("profileLevel").value,
+    favorite:document.getElementById("profileFavorite").value.trim(),
+    bio:document.getElementById("profileBio").value.trim()
+  };
+
+  save();
+  showPage("profile");
+}
+
+function deleteItem(type,itemId) {
+  if(!confirm("Are you sure you want to delete this entry?")) return;
+
+  if(!Array.isArray(data[type])) return;
+
+  data[type] = data[type].filter(item=>item.id!==itemId);
+  save();
+  showPage(currentPage);
+}
+
+function resetData() {
+  if(!confirm("This will permanently clear all StableMate data saved in this browser. Are you sure?")) return;
+
+  data = defaultData();
+  save();
+  showPage("home");
+}
+
+function downloadBackup() {
+  const content = JSON.stringify(data,null,2);
+  const blob = new Blob([content],{type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "stablemate-backup.json";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+showPage("home");
+</script>
+</body>
+</html>
