@@ -293,7 +293,7 @@ async function loadCloudFeed(){
  (likes||[]).forEach(x=>likeCounts[x.post_id]=(likeCounts[x.post_id]||0)+1);
  (comments||[]).forEach(x=>commentCounts[x.post_id]=(commentCounts[x.post_id]||0)+1);
  const commentsByPost={};
- (comments||[]).forEach(c=>{commentCounts[c.post_id]=(commentCounts[c.post_id]||0)+1;(commentsByPost[c.post_id] ||= []).push(c)});
+ (comments||[]).forEach(c=>{(commentsByPost[c.post_id] ||= []).push(c)});
  cloudPosts=(posts||[]).map(p=>({...p,author:profileMap[p.user_id]?.display_name||profileMap[p.user_id]?.username||"Rider",like_count:likeCounts[p.id]||0,comment_count:commentCounts[p.id]||0,comments:commentsByPost[p.id]||[]}));
  if(currentPage==="community")render();
 }
