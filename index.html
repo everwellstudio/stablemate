@@ -365,14 +365,27 @@ async function signInUser(e){
  currentUser=result.user;await ensureProfile(currentUser.user_metadata?.display_name||"Rider",currentUser.user_metadata?.username||("rider_"+currentUser.id.slice(0,7)));
  alert("You're signed in!");setPage("community");await loadCloudFeed();
 }
-async function ensureProfile(displayName,username){
- if(!currentUser)return;
- const {data:existing,error:readError}=await sb.from("profiles").select("id").eq("id",currentUser.id).maybeSingle();
- if(readError){alert("Profile check failed: "+readError.message);return}
- if(!existing){
-  const {error}=await sb.from("profiles").insert({id:currentUser.id,username,display_name:displayName});
-  if(error)alert("Account is active, but profile setup needs attention: "+error.message);
- }
+async function ensureProfile(displayName, username) {
+  if (!currentUser) return;
+
+  const { error } = await sb
+    .from("profiles")
+    .upsert(
+      {
+        id: currentUser.id,
+        username,
+        display_name: displayName
+      },
+      {
+        onConflict: "id",
+        ignoreDuplicates: true
+      }
+    );
+  if (error) {
+    alert("Profile setup needs attention: " + error.message);
+    return;
+  }
+}
 }
 async function signOutUser(){
  const {error}=await sb.auth.signOut();if(error)return alert(error.message);
