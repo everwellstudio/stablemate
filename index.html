@@ -335,8 +335,8 @@ async function reportCloudPost(postId){
   "Unsafe personal information",
   "Other"
  ];
- const choiceText = choices.map((reason,i)=>`${i+1}. ${reason}`).join("\\n");
- const answer = prompt("Why are you reporting this post? Enter a number:\\n\\n"+choiceText);
+ const choiceText = choices.map((reason,i)=>`${i+1}. ${reason}`).join("\n");
+ const answer = prompt("Why are you reporting this post? Enter a number:\n\n"+choiceText);
  if(answer === null)return;
  const index = Number(answer.trim()) - 1;
  if(!Number.isInteger(index) || index < 0 || index >= choices.length){
