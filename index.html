@@ -271,12 +271,12 @@ function communityPage(){
     <div class="post-head"><div class="avatar">${esc((p.author||"R").slice(0,1).toUpperCase())}</div><div><strong>${esc(p.author||"Rider")}</strong><div class="muted">${esc(p.category||"Riding") } · ${p.created_at?new Date(p.created_at).toLocaleDateString():""}</div></div></div>
     <p>${esc(p.content).replace(/\n/g,"<br>")}</p>${p.horse_name?`<div class="muted">🐴 ${esc(p.horse_name)}</div>`:""}
     ${p.image_url?`<img class="post-image" src="${esc(p.image_url)}" alt="Shared riding moment" onerror="this.style.display='none'">`:""}
-    <div class="actions"><button class="btn light small" onclick="toggleCloudLike('${p.id}')">♡ ${p.like_count||0} Likes</button><button class="btn light small" onclick="commentCloudPost('${p.id}')">Comment (${p.comment_count||0})</button>${p.user_id===currentUser.id?`<button class="btn rose small" onclick="deleteCloudPost('${p.id}')">Delete</button>`:""}</div>
+    <div class="actions"><button class="btn light small" onclick="toggleCloudLike('${p.id}')">♡ ${p.like_count||0} Likes</button><button class="btn light small" onclick="commentCloudPost('${p.id}')">Comment (${p.comment_count||0})</button>${p.user_id===currentUser.id?`<button class="btn rose small" onclick="deleteCloudPost('${p.id}')">Delete</button>`:`<button class="btn rose small" onclick="reportCloudPost('${p.id}')">⚑ Report</button>`}</div>
     ${(p.comments||[]).map(c=>`<div class="comment"><strong>Rider:</strong> ${esc(c.content)}</div>`).join("")}
    </article>`).join(""):empty("💬","No posts found","Be the first to share a riding moment.")}</div>
   </section>
  </div>
- <p class="footer-note">Be kind, protect your privacy, and only share photos you have permission to post. Moderation and reporting tools still need to be added before a public launch.</p>`;
+ <p class="footer-note">Be kind, protect your privacy, and only share photos you have permission to post. Use Report to flag a concern. Reports are saved for review; a trusted moderator still needs to review them.</p>`;
 }
 async function loadCloudFeed(){
  if(!sb||!currentUser)return;
@@ -325,6 +325,40 @@ async function deleteCloudPost(postId){
  const {error}=await sb.from("posts").delete().eq("id",postId);
  if(error)return alert(error.message);
  await loadCloudFeed();
+}
+async function reportCloudPost(postId){
+ if(!sb || !currentUser)return alert("Please sign in first.");
+ const choices = [
+  "Bullying or harassment",
+  "Inappropriate content",
+  "Spam",
+  "Unsafe personal information",
+  "Other"
+ ];
+ const choiceText = choices.map((reason,i)=>`${i+1}. ${reason}`).join("\\n");
+ const answer = prompt("Why are you reporting this post? Enter a number:\\n\\n"+choiceText);
+ if(answer === null)return;
+ const index = Number(answer.trim()) - 1;
+ if(!Number.isInteger(index) || index < 0 || index >= choices.length){
+  alert("Please enter a number from 1 to 5.");
+  return;
+ }
+ const details = prompt("Optional: add a short explanation, or leave blank.") || null;
+ const {error} = await sb.from("reports").insert({
+  post_id: postId,
+  reported_by: currentUser.id,
+  reason: choices[index],
+  details: details && details.trim() ? details.trim().slice(0,500) : null
+ });
+ if(error){
+  if(error.code === "23505"){
+   alert("You've already reported this post. Thank you for helping keep StableMate welcoming.");
+  }else{
+   alert("Could not submit report: " + error.message);
+  }
+  return;
+ }
+ alert("Report submitted. Thank you for helping keep StableMate welcoming.");
 }
 function accountPage(){
  if(!backendConfigured())return `${heading("Your StableMate account","Set up the secure connection first.")}<div class="card"><p>Open this file in VS Code and replace the two Supabase placeholders near the top with your Project URL and Publishable key.</p><p>Do not use a service_role or secret key.</p></div>`;
