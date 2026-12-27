@@ -91,6 +91,7 @@ textarea{min-height:85px;resize:vertical}
  <nav id="navigation" aria-label="Main navigation"></nav>
 </header>
 <main id="app" aria-live="polite"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
 
@@ -106,6 +107,21 @@ let data = loadData();
 let currentPage = "home";
 let feedFilter = "All";
 let feedSearch = "";
+// Add your Supabase Project URL and Publishable key here.
+// These are browser-safe keys when Row Level Security is enabled.
+// NEVER put a service_role or secret key in this file.
+const SUPABASE_URL = "https://kiluhntamlirsvunruzf.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_QBDLA4nFUbrJAPSW_jxU7A_dd-5L5fQ";
+let sb = null;
+let currentUser = null;
+let cloudPosts = [];
+let backendMessage = "";
+function backendConfigured(){
+ return SUPABASE_URL.startsWith("https://") &&
+  !SUPABASE_URL.includes("PASTE_") &&
+  SUPABASE_PUBLISHABLE_KEY.length > 20 &&
+  !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
+}
 
 function loadData(){
  try{
@@ -137,14 +153,14 @@ function setPage(page){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function nav(){
- const items=[["home","⌂","Home"],["lessons","📓","Lessons"],["community","♡","Community"],["horses","🐴","Horses"],["goals","🎯","Goals"],["events","📅","Events"],["profile","☺","Profile"]];
+ const items=[["home","⌂","Home"],["lessons","📓","Lessons"],["community","♡","Community"],["horses","🐴","Horses"],["goals","🎯","Goals"],["events","📅","Events"],["profile","☺","Profile"],["account","🔐","Account"]];
  document.getElementById("navigation").innerHTML=items.map(([id,icon,label])=>
   `<button class="nav-btn ${currentPage===id?"active":""}" onclick="setPage('${id}')">${icon} ${label}</button>`
  ).join("");
 }
 function render(){
  nav();
- const pages={home:homePage,lessons:lessonsPage,community:communityPage,horses:horsesPage,goals:goalsPage,events:eventsPage,profile:profilePage};
+ const pages={home:homePage,lessons:lessonsPage,community:communityPage,horses:horsesPage,goals:goalsPage,events:eventsPage,profile:profilePage,account:accountPage};
  document.getElementById("app").innerHTML=(pages[currentPage]||homePage)();
 }
 function heading(title,sub){return `<h1 class="page-title">${title}</h1><p class="subtitle">${sub}</p>`}
@@ -224,13 +240,24 @@ function addHorse(e){
  save();render();
 }
 function communityPage(){
- const categories=["All","Lesson recap","Question","Achievement","Horse appreciation","Tip"];
- let posts=[...data.posts].sort((a,b)=>(b.createdAt||"").localeCompare(a.createdAt||""));
+ if(!backendConfigured()){
+  return `${heading("Community","A welcoming space for lesson riders and horse lovers.")}
+   <div class="card"><h3>Connect StableMate to Supabase</h3>
+   <p>Your current community posts are saved only in this browser. To share posts between accounts, add your Supabase Project URL and Publishable key near the top of this file in VS Code.</p>
+   <button class="btn" onclick="setPage('account')">Set up an account</button></div>`;
+ }
+ if(!currentUser){
+  return `${heading("Community","A welcoming space for lesson riders and horse lovers.")}
+   <div class="card"><h3>Sign in to join the community</h3><p>Create a StableMate account or sign in to see shared rider posts.</p><button class="btn" onclick="setPage('account')">Create account / Log in</button></div>
+   <p class="footer-note">Use a nickname. Do not post your school, home address, barn schedule, or live location.</p>`;
+ }
+ let posts=[...cloudPosts].sort((a,b)=>(b.created_at||"").localeCompare(a.created_at||""));
  if(feedFilter!=="All")posts=posts.filter(p=>p.category===feedFilter);
- if(feedSearch)posts=posts.filter(p=>(p.text+" "+p.author+" "+p.horse).toLowerCase().includes(feedSearch.toLowerCase()));
+ if(feedSearch)posts=posts.filter(p=>((p.content||"")+" "+(p.author||"")+" "+(p.horse_name||"")).toLowerCase().includes(feedSearch.toLowerCase()));
+ const categories=["All","Lesson recap","Question","Achievement","Horse appreciation","Tip"];
  return `${heading("Community","A welcoming space for lesson riders and horse lovers.")}
  <div class="two-col">
-  <section><div class="card"><h3>Share a riding moment</h3><form class="form" onsubmit="addPost(event)">
+  <section><div class="card"><h3>Share a riding moment</h3><form class="form" onsubmit="addCloudPost(event)">
    <label>Your post<textarea id="postText" maxlength="1200" required placeholder="What happened at your lesson? What did you learn?"></textarea></label>
    <label>Category<select id="postCategory">${categories.slice(1).map(c=>`<option>${c}</option>`).join("")}</select></label>
    <label>Horse (optional)<input id="postHorse" maxlength="60" placeholder="Horse's name"></label>
@@ -241,23 +268,126 @@ function communityPage(){
    <input aria-label="Search posts" placeholder="Search the feed..." value="${esc(feedSearch)}" oninput="feedSearch=this.value;const y=window.scrollY;render();window.scrollTo(0,y)">
    <div class="actions">${categories.map(c=>`<button class="btn small ${feedFilter===c?"":"light"}" onclick="feedFilter='${c}';render()">${c}</button>`).join("")}</div>
    <div class="list" style="margin-top:13px">${posts.length?posts.map(p=>`<article class="post">
-    <div class="post-head"><div class="avatar">${esc((p.author||"R").slice(0,1).toUpperCase())}</div><div><strong>${esc(p.author||"Rider")}</strong><div class="muted">${esc(p.category)} · ${new Date(p.createdAt).toLocaleDateString()}</div></div></div>
-    <p>${esc(p.text).replace(/\n/g,"<br>")}</p>${p.horse?`<div class="muted">🐴 ${esc(p.horse)}</div>`:""}
-    ${p.photo?`<img class="post-image" src="${esc(p.photo)}" alt="Shared riding moment" onerror="this.style.display='none'">`:""}
-    <div class="actions"><button class="btn light small" onclick="toggleLike('${p.id}')">♡ ${p.likes?.length||0} Likes</button><button class="btn light small" onclick="commentPost('${p.id}')">Comment (${p.comments?.length||0})</button><button class="btn rose small" onclick="deleteItem('posts','${p.id}')">Delete</button></div>
-    ${(p.comments||[]).map(c=>`<div class="comment"><strong>${esc(c.author)}:</strong> ${esc(c.text)}</div>`).join("")}
+    <div class="post-head"><div class="avatar">${esc((p.author||"R").slice(0,1).toUpperCase())}</div><div><strong>${esc(p.author||"Rider")}</strong><div class="muted">${esc(p.category||"Riding") } · ${p.created_at?new Date(p.created_at).toLocaleDateString():""}</div></div></div>
+    <p>${esc(p.content).replace(/\n/g,"<br>")}</p>${p.horse_name?`<div class="muted">🐴 ${esc(p.horse_name)}</div>`:""}
+    ${p.image_url?`<img class="post-image" src="${esc(p.image_url)}" alt="Shared riding moment" onerror="this.style.display='none'">`:""}
+    <div class="actions"><button class="btn light small" onclick="toggleCloudLike('${p.id}')">♡ ${p.like_count||0} Likes</button><button class="btn light small" onclick="commentCloudPost('${p.id}')">Comment (${p.comment_count||0})</button>${p.user_id===currentUser.id?`<button class="btn rose small" onclick="deleteCloudPost('${p.id}')">Delete</button>`:""}</div>
+    ${(p.comments||[]).map(c=>`<div class="comment"><strong>Rider:</strong> ${esc(c.content)}</div>`).join("")}
    </article>`).join(""):empty("💬","No posts found","Be the first to share a riding moment.")}</div>
   </section>
  </div>
- <p class="footer-note">Be kind, protect your privacy, and only share photos you have permission to post.</p>`;
+ <p class="footer-note">Be kind, protect your privacy, and only share photos you have permission to post. Moderation and reporting tools still need to be added before a public launch.</p>`;
 }
-function addPost(e){
- e.preventDefault();if(!data.profile.name){const n=prompt("What first name or nickname should appear on your post?");if(!n||!n.trim())return;data.profile.name=n.trim()}
- data.posts.push({id:uid(),author:data.profile.name,text:document.getElementById("postText").value.trim(),category:document.getElementById("postCategory").value,horse:document.getElementById("postHorse").value.trim(),photo:document.getElementById("postPhoto").value.trim(),createdAt:new Date().toISOString(),likes:[],comments:[]});
- save();render();
+async function loadCloudFeed(){
+ if(!sb||!currentUser)return;
+ const {data:posts,error}=await sb.from("posts").select("*").order("created_at",{ascending:false}).limit(100);
+ if(error){backendMessage=error.message;return}
+ const ids=[...new Set((posts||[]).map(p=>p.user_id))];
+ const [{data:profiles},{data:likes},{data:comments}] = await Promise.all([
+  ids.length?sb.from("profiles").select("id,username,display_name").in("id",ids):Promise.resolve({data:[]}),
+  sb.from("likes").select("post_id,user_id"),
+  sb.from("comments").select("id,post_id,user_id,content,created_at")
+ ]);
+ const profileMap=Object.fromEntries((profiles||[]).map(p=>[p.id,p]));
+ const likeCounts={},commentCounts={};
+ (likes||[]).forEach(x=>likeCounts[x.post_id]=(likeCounts[x.post_id]||0)+1);
+ (comments||[]).forEach(x=>commentCounts[x.post_id]=(commentCounts[x.post_id]||0)+1);
+ const commentsByPost={};
+ (comments||[]).forEach(c=>{commentCounts[c.post_id]=(commentCounts[c.post_id]||0)+1;(commentsByPost[c.post_id] ||= []).push(c)});
+ cloudPosts=(posts||[]).map(p=>({...p,author:profileMap[p.user_id]?.display_name||profileMap[p.user_id]?.username||"Rider",like_count:likeCounts[p.id]||0,comment_count:commentCounts[p.id]||0,comments:commentsByPost[p.id]||[]}));
+ if(currentPage==="community")render();
 }
-function toggleLike(id){const p=data.posts.find(x=>x.id===id);if(!p)return;p.likes=p.likes||[];const me=data.profile.name||"You";p.likes=p.likes.includes(me)?p.likes.filter(x=>x!==me):[...p.likes,me];save();render()}
-function commentPost(id){const p=data.posts.find(x=>x.id===id);if(!p)return;const text=prompt("Write a kind, helpful comment:");if(!text||!text.trim())return;p.comments=p.comments||[];p.comments.push({author:data.profile.name||"Rider",text:text.trim()});save();render()}
+async function addCloudPost(e){
+ e.preventDefault();if(!sb||!currentUser)return alert("Please sign in first.");
+ const content=document.getElementById("postText").value.trim();
+ if(!content)return;
+ const {error}=await sb.from("posts").insert({user_id:currentUser.id,content,category:document.getElementById("postCategory").value,horse_name:document.getElementById("postHorse").value.trim()||null,image_url:document.getElementById("postPhoto").value.trim()||null});
+ if(error)return alert("Could not publish post: "+error.message);
+ await loadCloudFeed();
+}
+async function toggleCloudLike(postId){
+ const {data:existing,error:readError}=await sb.from("likes").select("post_id").eq("post_id",postId).eq("user_id",currentUser.id).maybeSingle();
+ if(readError)return alert(readError.message);
+ const result=existing?await sb.from("likes").delete().eq("post_id",postId).eq("user_id",currentUser.id):await sb.from("likes").insert({post_id:postId,user_id:currentUser.id});
+ if(result.error)return alert(result.error.message);
+ await loadCloudFeed();
+}
+async function commentCloudPost(postId){
+ const text=prompt("Write a kind, helpful comment:");
+ if(!text||!text.trim())return;
+ const {error}=await sb.from("comments").insert({post_id:postId,user_id:currentUser.id,content:text.trim()});
+ if(error)return alert("Could not add comment: "+error.message);
+ alert("Comment added.");
+ await loadCloudFeed();
+}
+async function deleteCloudPost(postId){
+ if(!confirm("Delete your post?"))return;
+ const {error}=await sb.from("posts").delete().eq("id",postId);
+ if(error)return alert(error.message);
+ await loadCloudFeed();
+}
+function accountPage(){
+ if(!backendConfigured())return `${heading("Your StableMate account","Set up the secure connection first.")}<div class="card"><p>Open this file in VS Code and replace the two Supabase placeholders near the top with your Project URL and Publishable key.</p><p>Do not use a service_role or secret key.</p></div>`;
+ if(currentUser)return `${heading("Your StableMate account","You're signed in.")}
+ <div class="card"><h3>Welcome, ${esc(data.profile.name||currentUser.user_metadata?.display_name||"Rider")}!</h3><p class="muted">${esc(currentUser.email||"")}</p><p>Your community posts and interactions are connected to your StableMate account.</p><button class="btn rose" onclick="signOutUser()">Log out</button></div>`;
+ return `${heading("Join StableMate","Create an account to share riding moments with the community.")}
+ <div class="two-col">
+  <section class="card"><h3>Create account</h3><form class="form" onsubmit="signUpUser(event)">
+   <label>Display name or nickname<input id="signupName" maxlength="40" required placeholder="Choose a nickname"></label>
+   <label>Email address<input id="signupEmail" type="email" required autocomplete="email"></label>
+   <label>Password<input id="signupPassword" type="password" minlength="8" required autocomplete="new-password" placeholder="At least 8 characters"></label>
+   <button class="btn" type="submit">Create account</button>
+  </form></section>
+  <section class="card"><h3>Already have an account?</h3><form class="form" onsubmit="signInUser(event)">
+   <label>Email address<input id="loginEmail" type="email" required autocomplete="email"></label>
+   <label>Password<input id="loginPassword" type="password" required autocomplete="current-password"></label>
+   <button class="btn light" type="submit">Log in</button>
+  </form></section>
+ </div>
+ <p class="footer-note">Use a nickname and a password you don't use elsewhere. Never share your password. StableMate community features should be tested with trusted people before public launch.</p>`;
+}
+async function signUpUser(e){
+ e.preventDefault();
+ const displayName=document.getElementById("signupName").value.trim();
+ const email=document.getElementById("signupEmail").value.trim();
+ const password=document.getElementById("signupPassword").value;
+ const username=("rider_"+Math.random().toString(36).slice(2,9)).toLowerCase();
+ const {data:result,error}=await sb.auth.signUp({email,password,options:{data:{display_name:displayName,username}}});
+ if(error)return alert(error.message);
+ if(result.session){currentUser=result.user;await ensureProfile(displayName,username);alert("Account created! You're signed in.");setPage("community");await loadCloudFeed()}
+ else alert("Account created. Check your email for a confirmation link, then return here and log in.");
+}
+async function signInUser(e){
+ e.preventDefault();
+ const email=document.getElementById("loginEmail").value.trim(),password=document.getElementById("loginPassword").value;
+ const {data:result,error}=await sb.auth.signInWithPassword({email,password});
+ if(error)return alert(error.message);
+ currentUser=result.user;await ensureProfile(currentUser.user_metadata?.display_name||"Rider",currentUser.user_metadata?.username||("rider_"+currentUser.id.slice(0,7)));
+ alert("You're signed in!");setPage("community");await loadCloudFeed();
+}
+async function ensureProfile(displayName,username){
+ if(!currentUser)return;
+ const {data:existing,error:readError}=await sb.from("profiles").select("id").eq("id",currentUser.id).maybeSingle();
+ if(readError){alert("Profile check failed: "+readError.message);return}
+ if(!existing){
+  const {error}=await sb.from("profiles").insert({id:currentUser.id,username,display_name:displayName});
+  if(error)alert("Account is active, but profile setup needs attention: "+error.message);
+ }
+}
+async function signOutUser(){
+ const {error}=await sb.auth.signOut();if(error)return alert(error.message);
+ currentUser=null;cloudPosts=[];setPage("home");
+}
+async function initBackend(){
+ if(!backendConfigured()){backendMessage="Add your Supabase URL and Publishable key to connect StableMate.";return}
+ if(!window.supabase){backendMessage="Could not load the Supabase library. Check your internet connection.";return}
+ sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ const {data:sessionData}=await sb.auth.getSession();
+ currentUser=sessionData.session?.user||null;
+ sb.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;if(currentUser){setTimeout(()=>{ensureProfile(currentUser.user_metadata?.display_name||"Rider",currentUser.user_metadata?.username||("rider_"+currentUser.id.slice(0,7)));if(currentPage==="community")loadCloudFeed()},0)}else{cloudPosts=[];render()}});
+ if(currentUser){await ensureProfile(currentUser.user_metadata?.display_name||"Rider",currentUser.user_metadata?.username||("rider_"+currentUser.id.slice(0,7)));await loadCloudFeed()}
+ render();
+}
 function goalsPage(){
  const active=data.goals.filter(g=>!g.completed),done=data.goals.filter(g=>g.completed),badges=getAchievements(),earned=badges.filter(b=>b.unlocked).length;
  return `${heading("Riding Goals & Achievements","Set intentions, notice your progress, and celebrate every milestone.")}
@@ -345,6 +475,7 @@ function importBackup(e){
 }
 function resetApp(){if(!confirm("This will erase the StableMate data saved in this browser. Download a backup first if you want to keep it. Continue?"))return;localStorage.removeItem(STORAGE_KEY);data=structuredClone(defaultData);render()}
 render();
+initBackend();
 </script>
 </body>
 </html>
