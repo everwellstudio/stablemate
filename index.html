@@ -386,7 +386,6 @@ async function ensureProfile(displayName, username) {
     return;
   }
 }
-}
 async function signOutUser(){
  const {error}=await sb.auth.signOut();if(error)return alert(error.message);
  currentUser=null;cloudPosts=[];setPage("home");
