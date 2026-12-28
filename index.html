@@ -50,6 +50,7 @@ main{max-width:1120px;margin:0 auto;padding:22px 17px 100px}
 input,select,textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 12px;color:var(--ink);outline:none}
 input:focus,select:focus,textarea:focus{border-color:#9aaa91;box-shadow:0 0 0 3px rgba(101,118,95,.12)}
 textarea{min-height:85px;resize:vertical}
+input[type="checkbox"]{width:auto;accent-color:var(--green)}
 .section-head{font: bold 21px Georgia,serif;margin:25px 0 12px}
 .empty{text-align:center;padding:25px 14px;color:var(--muted)}
 .empty .emoji{font-size:32px;margin-bottom:8px}
@@ -72,6 +73,18 @@ textarea{min-height:85px;resize:vertical}
 .moderation-card{border-left:4px solid var(--gold)}
 .status-pending{background:#f5ead3;color:#765a22}.status-reviewed{background:#e8eee4;color:#465844}.status-resolved{background:#dcebe5;color:#315c4c}.status-dismissed{background:#eee9e5;color:#76665b}
 .hidden{display:none!important}
+.notification-unread{border-left:4px solid var(--gold)}
+.social-result{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.message-list{display:grid;gap:9px;max-height:420px;overflow:auto;padding:8px}
+.message-bubble{max-width:85%;padding:10px 13px;border-radius:14px;background:var(--sage)}
+.message-bubble.mine{margin-left:auto;background:#e8e2d7}
+.social-count{font-size:11px;color:var(--muted)}
+.saved-mark{color:var(--green-dark);font-weight:800}
+.poll-option{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;margin:7px 0;background:#fff}
+.poll-option button{flex-shrink:0}
+.memory-card{background:#fbfaf6;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}
+.launch-note{background:#f2f4ed;border:1px solid #dfe6d9;border-radius:13px;padding:12px;color:var(--green-dark);font-size:13px}
+@media(max-width:650px){.topbar{padding:10px 13px}.brand{font-size:21px}.nav-btn{padding:8px 10px;font-size:12px}main{padding-left:12px;padding-right:12px}.two-col{display:block}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:14px}}
 @media(min-width:760px){
  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
  .two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}
@@ -82,17 +95,89 @@ textarea{min-height:85px;resize:vertical}
  .hero{padding:21px}.hero h1{font-size:26px}.hero:after{font-size:65px}
  .page-title{font-size:27px}.top-note{display:none}
 }
+
+/* Rider-selectable themes. Classic Equestrian is the default. */
+body[data-theme="classic"]{--green:#65765f;--green-dark:#465844;--sage:#e8eee4;--cream:#f8f6f0;--paper:#fffefa;--ink:#303a30;--muted:#7d8579;--line:#e7e8df;--rose:#eadbd4;--gold:#d6b66f;--shadow:0 8px 28px rgba(48,58,48,.07)}
+body[data-theme="dark"]{--green:#829b80;--green-dark:#d5e3d0;--sage:#303d35;--cream:#171e1a;--paper:#222c25;--ink:#edf2eb;--muted:#b0bcb0;--line:#3b493f;--rose:#493a37;--gold:#d7b96f;--shadow:0 8px 28px rgba(0,0,0,.22)}
+body[data-theme="pink"]{--green:#b66f78;--green-dark:#79464e;--sage:#f7e2e4;--cream:#fff5f4;--paper:#fffdfc;--ink:#49383a;--muted:#927c7e;--line:#f0dadd;--rose:#f4dadd;--gold:#d4a66e;--shadow:0 8px 28px rgba(115,67,73,.08)}
+body[data-theme="ocean"]{--green:#4f8290;--green-dark:#315c69;--sage:#e0eef1;--cream:#f2f8f9;--paper:#ffffff;--ink:#2e4147;--muted:#71868c;--line:#dce9ec;--rose:#e4edef;--gold:#c9a96a;--shadow:0 8px 28px rgba(46,85,96,.08)}
+body[data-theme="lavender"]{--green:#8273a5;--green-dark:#5a4d79;--sage:#eee9f7;--cream:#f8f6fc;--paper:#fffefe;--ink:#40394d;--muted:#827b91;--line:#e8e2f0;--rose:#eee5f0;--gold:#c9ad75;--shadow:0 8px 28px rgba(78,65,111,.08)}
+body[data-theme="forest"]{--green:#55735b;--green-dark:#d5e3d4;--sage:#2c4031;--cream:#1d2b21;--paper:#26372b;--ink:#edf2e9;--muted:#b1c0b0;--line:#405543;--rose:#493d35;--gold:#d5b76f;--shadow:0 8px 28px rgba(0,0,0,.2)}
+body[data-theme="dark"],body[data-theme="forest"]{color:var(--ink)}
+body[data-theme="dark"] header,body[data-theme="forest"] header{background:var(--paper)}
+body[data-theme="dark"] input,body[data-theme="dark"] select,body[data-theme="dark"] textarea,body[data-theme="dark"] .poll-option,body[data-theme="forest"] input,body[data-theme="forest"] select,body[data-theme="forest"] textarea,body[data-theme="forest"] .poll-option{background:#18221c;color:var(--ink);border-color:var(--line)}
+body[data-theme="dark"] .hero,body[data-theme="forest"] .hero{background:linear-gradient(120deg,var(--sage),var(--paper))}
+body[data-theme="dark"] .hero p,body[data-theme="forest"] .hero p{color:var(--ink)}
+body[data-theme="dark"] .badge-card,body[data-theme="forest"] .badge-card,body[data-theme="dark"] .memory-card,body[data-theme="forest"] .memory-card{background:var(--sage);color:var(--ink)}
+body[data-theme="dark"] .launch-note,body[data-theme="forest"] .launch-note{background:var(--sage);border-color:var(--line);color:var(--ink)}
+body[data-theme="dark"] .message-bubble.mine,body[data-theme="forest"] .message-bubble.mine{background:#3c4a40;color:var(--ink)}
+body[data-theme="pink"] .hero{background:linear-gradient(120deg,#f7e2e4,#fff0e8)}
+body[data-theme="ocean"] .hero{background:linear-gradient(120deg,#e0eef1,#e9f1f5)}
+body[data-theme="lavender"] .hero{background:linear-gradient(120deg,#eee9f7,#f5edf5)}
+body[data-theme="pink"] input,body[data-theme="pink"] select,body[data-theme="pink"] textarea,body[data-theme="ocean"] input,body[data-theme="ocean"] select,body[data-theme="ocean"] textarea,body[data-theme="lavender"] input,body[data-theme="lavender"] select,body[data-theme="lavender"] textarea{background:var(--paper);color:var(--ink)}
+.theme-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:12px}
+.theme-choice{border:1px solid var(--line);border-radius:13px;background:var(--paper);color:var(--ink);padding:11px;text-align:left;display:flex;align-items:center;gap:9px;font-weight:700;font-size:13px}
+.theme-choice[aria-pressed="true"]{outline:2px solid var(--green);border-color:var(--green)}
+.theme-swatches{display:flex;gap:3px;flex-shrink:0}.theme-swatches i{width:13px;height:23px;border-radius:5px;display:block}
+
+
+/* Full StableMate editorial dashboard redesign */
+:root{--shadow:0 2px 10px rgba(54,48,38,.045)}
+body{background:var(--cream);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+.site-header{height:68px;position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+.topbar{max-width:none;height:68px;padding:0 30px;display:flex;gap:28px}
+.brand{font-size:25px;letter-spacing:-.7px;min-width:205px;color:var(--ink)}
+.brand-mark{background:transparent;border:1px solid var(--line);border-radius:50%;font-size:25px;color:var(--green-dark)}
+#top-navigation{display:flex;align-items:center;gap:24px;flex:1;overflow:visible;padding:0;max-width:none}
+.top-link{border:0;background:transparent;color:var(--muted);padding:22px 0 19px;font-size:13px;font-weight:650;border-bottom:2px solid transparent;white-space:nowrap}
+.top-link.active,.top-link:hover{color:var(--green-dark);border-bottom-color:var(--green)}
+.top-actions{display:flex;align-items:center;gap:10px}.top-icon,.profile-shortcut{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);font-size:17px}.profile-shortcut{background:var(--sage);font-weight:700}
+.site-layout{display:grid;grid-template-columns:218px minmax(0,1fr);max-width:1540px;margin:0 auto;min-height:calc(100vh - 68px)}
+.sidebar{background:var(--paper);border-right:1px solid var(--line);padding:26px 16px 20px;display:flex;flex-direction:column;min-height:calc(100vh - 68px);position:sticky;top:68px;height:calc(100vh - 68px)}
+.sidebar-label{font-size:10px;letter-spacing:1.5px;font-weight:800;color:var(--muted);padding:0 12px 14px}
+#navigation{display:flex;flex-direction:column;gap:4px;padding:0;max-width:none;overflow:visible}
+.nav-btn{width:100%;text-align:left;display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:10px;font-size:13px;font-weight:600;color:var(--muted);background:transparent}
+.nav-btn.active,.nav-btn:hover{background:var(--sage);color:var(--green-dark)}
+.sidebar-bottom{margin-top:auto;padding:16px 12px;border-top:1px solid var(--line);display:flex;flex-direction:column;font-size:12px;color:var(--muted)}
+.sidebar-horse{font-size:24px;color:var(--green);margin-bottom:7px}.sidebar-bottom strong{color:var(--ink);font-family:Georgia,serif;font-size:14px}
+#app{width:100%;max-width:none;margin:0;padding:34px clamp(22px,3vw,48px) 80px;min-width:0}
+.page-title{font-size:32px;letter-spacing:-.5px}.subtitle{font-size:14px;margin-bottom:25px}
+.card,.post{border-radius:13px;box-shadow:0 2px 9px rgba(50,45,35,.035);padding:18px;border-color:var(--line)}
+.card h3{font-size:18px}.section-head{font-size:21px;margin-top:24px}
+.btn{border-radius:9px;padding:10px 15px}.btn.light{border:1px solid var(--line)}
+.hero{border-radius:15px;min-height:210px;padding:35px 34px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,rgba(30,35,27,.76),rgba(30,35,27,.12)),url('https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1500&q=85') center 48%/cover;color:#fff;margin-bottom:18px}
+.hero h1{font-size:34px;color:#fff;max-width:480px}.hero p{color:rgba(255,255,255,.9);max-width:420px}.hero .btn{background:#f8f6f0;color:#33402f}.hero .btn.light{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.45);color:white}
+.home-dashboard{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:16px;align-items:start}
+.home-main,.home-rail{min-width:0}.home-rail .card{margin-bottom:13px}.home-rail .section-head{margin-top:0}
+.home-stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.home-stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px}.home-stat .stat{font-size:25px}.home-stat .muted{font-size:11px}
+.quick-post{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);background:var(--paper);border-radius:12px;margin:13px 0 19px}.quick-post-text{flex:1;color:var(--muted);font-size:13px}.quick-post .btn{padding:8px 14px}
+.activity-item{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.activity-thumb{width:48px;height:48px;flex:0 0 48px;border-radius:9px;background:var(--sage);display:grid;place-items:center;font-size:22px}.activity-copy{min-width:0;font-size:12px}.activity-copy strong{font-size:12px}.activity-copy p{margin:4px 0;font-size:13px}.activity-meta{font-size:11px;color:var(--muted)}
+.achievement-row{display:flex;justify-content:space-between;gap:8px}.achievement-token{width:54px;height:54px;border-radius:50%;background:var(--sage);border:1px solid var(--line);display:grid;place-items:center;font-size:25px}
+.goal-mini{padding:9px 0;border-top:1px solid var(--line)}.goal-mini:first-of-type{border-top:0}.goal-mini strong{font-size:13px}
+.grid{gap:13px}.two-col{gap:16px}
+body[data-theme="dark"] .site-header,body[data-theme="forest"] .site-header{background:var(--paper)}
+@media(max-width:950px){.topbar{padding:0 17px;gap:12px}.brand{min-width:auto}#top-navigation{gap:13px}.site-layout{grid-template-columns:185px minmax(0,1fr)}#app{padding:26px 20px 70px}.home-dashboard{grid-template-columns:1fr}.home-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.home-rail .card{margin:0}}
+@media(max-width:680px){.site-header{height:auto}.topbar{height:60px}.brand{font-size:21px}.brand-mark{width:32px;height:32px}.top-note{display:none}#top-navigation{display:none}.site-layout{display:block}.sidebar{position:sticky;top:60px;z-index:20;height:auto;min-height:0;padding:7px 9px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}.sidebar-label,.sidebar-bottom{display:none}#navigation{flex-direction:row;gap:4px;width:max-content}.nav-btn{width:auto;padding:9px 11px;font-size:12px}.site-layout{min-height:calc(100vh - 60px)}#app{padding:22px 13px 60px}.hero{min-height:190px;padding:24px 21px}.hero h1{font-size:27px}.home-stat-row{gap:7px}.home-stat{padding:11px}.home-stat .stat{font-size:22px}.home-rail{display:block}.home-rail .card{margin-bottom:12px}}
+@media(max-width:420px){.home-stat-row{grid-template-columns:1fr 1fr}.home-stat:last-child{grid-column:span 2}.top-actions{gap:6px}.top-icon,.profile-shortcut{width:32px;height:32px}}
+
 </style>
 </head>
 <body>
-<header>
+<header class="site-header">
  <div class="topbar">
-  <div class="brand"><span class="brand-mark">🐴</span><span>StableMate</span></div>
-  <div class="top-note">A little more progress with every ride</div>
+  <div class="brand"><span class="brand-mark">♞</span><span>StableMate</span></div>
+  <nav id="top-navigation" aria-label="Quick navigation"></nav>
+  <div class="top-actions">
+   <button class="top-icon" aria-label="Notifications" title="Notifications" onclick="setPage('notifications')">♧</button>
+   <button class="top-icon" aria-label="Messages" title="Messages" onclick="setPage('messages')">✉</button>
+   <button class="profile-shortcut" aria-label="Profile" title="Profile" onclick="setPage('profile')">☺</button>
+  </div>
  </div>
- <nav id="navigation" aria-label="Main navigation"></nav>
 </header>
-<main id="app" aria-live="polite"></main>
+<div class="site-layout">
+ <aside class="sidebar"><div class="sidebar-label">YOUR STABLEMATE</div><nav id="navigation" aria-label="Main navigation"></nav><div class="sidebar-bottom"><span class="sidebar-horse">♞</span><strong>A little more progress</strong><span>with every ride.</span></div></aside>
+ <main id="app" aria-live="polite"></main>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
@@ -102,13 +187,14 @@ textarea{min-height:85px;resize:vertical}
 
 const STORAGE_KEY = "stablemate_app_v1";
 const defaultData = {
- profile:{name:"",discipline:"",experience:"",favoriteHorse:"",bio:""},
- lessons:[], horses:[], posts:[], events:[], goals:[]
+ profile:{name:"",discipline:"",experience:"",favoriteHorse:"",bio:"",pinnedBadge:""},
+ lessons:[], horses:[], posts:[], events:[], goals:[], challengeCompletions:[]
 };
 let data = loadData();
 let currentPage = "home";
 let feedFilter = "All";
 let feedSearch = "";
+let savedPostsView = false;
 // Add your Supabase Project URL and Publishable key here.
 // These are browser-safe keys when Row Level Security is enabled.
 // NEVER put a service_role or secret key in this file.
@@ -123,6 +209,34 @@ let isModerator = false;
 let moderationReports = [];
 let blockedUserIds = [];
 let blockedProfiles = [];
+let profileVisibility = "public";
+let moderationAppeals = [];
+let myAppeals = [];
+let socialFollows = [];
+let socialFollowers = [];
+let followingProfiles = [];
+let followerProfiles = [];
+let moderationMessageReports = [];
+let socialNotifications = [];
+let socialSearchResults = {riders:[],posts:[],horses:[]};
+let socialMessages = [];
+let savedPostIds = [];
+let showSavedPosts = false;
+let communityPolls = [];
+let pollResults = {};
+let myPollVotes = {};
+let notificationPreferences = {likes:true,comments:true,follows:true,messages:true,moderation:true};
+let accountRequests = [];
+let selectedMessageUser = null;
+let selectedMessageName = "";
+let socialDataLoaded = false;
+const THEME_KEY = "stablemate_theme_v1";
+const THEME_NAMES = {classic:"Classic Equestrian",dark:"Dark Mode",pink:"Pink Rider",ocean:"Ocean Blue",lavender:"Lavender",forest:"Forest Green"};
+function getSavedTheme(){try{const t=localStorage.getItem(THEME_KEY);return Object.prototype.hasOwnProperty.call(THEME_NAMES,t)?t:"classic"}catch(e){return "classic"}}
+let currentTheme = getSavedTheme();
+function applyTheme(theme){if(!Object.prototype.hasOwnProperty.call(THEME_NAMES,theme))theme="classic";currentTheme=theme;document.body.setAttribute("data-theme",theme);try{localStorage.setItem(THEME_KEY,theme)}catch(e){}const meta=document.querySelector('meta[name="theme-color"]');if(meta){const colors={classic:"#65765f",dark:"#222c25",pink:"#b66f78",ocean:"#4f8290",lavender:"#8273a5",forest:"#26372b"};meta.setAttribute("content",colors[theme])}document.querySelectorAll(".theme-choice").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===theme)));}
+function themeSettings(){const options=[['classic','Classic Equestrian',['#65765f','#e8eee4','#f8f6f0']],['dark','Dark Mode',['#222c25','#829b80','#171e1a']],['pink','Pink Rider',['#b66f78','#f7e2e4','#fff5f4']],['ocean','Ocean Blue',['#4f8290','#e0eef1','#f2f8f9']],['lavender','Lavender',['#8273a5','#eee9f7','#f8f6fc']],['forest','Forest Green',['#26372b','#55735b','#1d2b21']]];return `<section class="card"><h3>🎨 Appearance & themes</h3><p class="muted">Choose the StableMate look you like best. Your choice is saved on this device and stays selected when you return.</p><div class="theme-options">${options.map(([id,name,colors])=>`<button type="button" class="theme-choice" data-theme="${id}" aria-pressed="${currentTheme===id}" onclick="applyTheme('${id}')"><span class="theme-swatches">${colors.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span>${name}${currentTheme===id?' ✓':''}</span></button>`).join('')}</div><p class="muted">Classic Equestrian is the default for new visitors. Theme changes only affect appearance, not your riding journal or community data.</p></section>`}
+
 function backendConfigured(){
  return SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("PASTE_") &&
@@ -140,7 +254,8 @@ function loadData(){
    horses:Array.isArray(saved.horses)?saved.horses:[],
    posts:Array.isArray(saved.posts)?saved.posts:[],
    events:Array.isArray(saved.events)?saved.events:[],
-   goals:Array.isArray(saved.goals)?saved.goals:[]
+   goals:Array.isArray(saved.goals)?saved.goals:[],
+   challengeCompletions:Array.isArray(saved.challengeCompletions)?saved.challengeCompletions:[]
   };
  }catch(e){return structuredClone(defaultData)}
 }
@@ -155,48 +270,81 @@ function dateText(v){
  return isNaN(d)?esc(v):d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
 }
 function setPage(page){
+ // Always re-check moderator permission when opening this protected page.
+ // This avoids relying on a possibly stale isModerator value from startup.
+ if(page==="moderation"){openModerationTools();return;}
  currentPage=page;
  render();
  window.scrollTo({top:0,behavior:"smooth"});
+ if(page==="profile")loadProfilePrivacy().then(()=>render());
+ if(["discover","following","notifications","messages"].includes(page))loadSocialData().then(()=>render());
+ if(page==="notifications")loadNotificationPreferences().then(()=>render());
+ if(page==="account")loadAccountRequests().then(()=>render());
+}
+async function openModerationTools(){
+ if(!currentUser){alert("Please sign in with your moderator account first.");return;}
+ if(!sb){alert("StableMate could not connect to the database. Refresh the page and try again.");return;}
+ const button=document.querySelector('.nav-btn[onclick="openModerationTools()"]');
+ if(button){button.disabled=true;button.setAttribute("aria-busy","true");}
+ try{
+  const {data,error}=await sb.rpc("is_stablemate_moderator");
+  if(error){console.error("Moderator permission check failed:",error);alert("StableMate couldn't verify moderator access: "+error.message);return;}
+  const allowed=data===true || data==="true" || data?.is_stablemate_moderator===true || data?.is_moderator===true || (Array.isArray(data)&&data.some(row=>row?.is_stablemate_moderator===true||row?.is_moderator===true));
+  isModerator=!!allowed;
+  if(!isModerator){nav();alert("This signed-in account is not registered as a StableMate moderator.");return;}
+  currentPage="moderation";
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+  await loadModerationDashboard();
+  if(currentPage==="moderation")render();
+ }catch(error){
+  console.error("Could not open moderation tools:",error);
+  alert("Moderation Tools couldn't open. Please refresh and try again. Details: "+(error?.message||error));
+ }finally{
+  if(button){button.disabled=false;button.removeAttribute("aria-busy");}
+ }
 }
 function nav(){
- const items=[["home","⌂","Home"],["lessons","📓","Lessons"],["community","♡","Community"],["horses","🐴","Horses"],["goals","🎯","Goals"],["events","📅","Events"],["profile","☺","Profile"],["account","🔐","Account"]];
-  if(isModerator)items.push(["moderation","🛡","Moderation"]);
- document.getElementById("navigation").innerHTML=items.map(([id,icon,label])=>
-  `<button class="nav-btn ${currentPage===id?"active":""}" onclick="setPage('${id}')">${icon} ${label}</button>`
- ).join("");
+ const items=[["home","⌂","Home"],["lessons","▤","Lessons"],["community","♡","Community"],["horses","♞","Horses"],["goals","♧","Goals"],["events","▦","Events"],["discover","⌕","Discover"],["following","＋","Following"],["notifications","♧","Notifications"],["messages","✉","Messages"],["profile","☺","Profile"],["account","⚙","Account"]];
+ if(isModerator)items.push(["moderation","◇","Moderator Tools"]);
+ document.getElementById("navigation").innerHTML=items.map(([id,icon,label])=>`<button class="nav-btn ${currentPage===id?"active":""}" onclick="${id==="moderation"?"openModerationTools()":`setPage('${id}')`}"><span aria-hidden="true">${icon}</span><span>${label}</span></button>`).join("");
+ const top=["home","lessons","community","horses","goals"];
+ document.getElementById("top-navigation").innerHTML=top.map(id=>{const label=id[0].toUpperCase()+id.slice(1);return `<button class="top-link ${currentPage===id?"active":""}" onclick="setPage('${id}')">${label}</button>`}).join("");
 }
 function render(){
  nav();
- const pages={home:homePage,lessons:lessonsPage,community:communityPage,horses:horsesPage,goals:goalsPage,events:eventsPage,profile:profilePage,account:accountPage,moderation:moderationPage};
+ const pages={home:homePage,lessons:lessonsPage,community:communityPage,horses:horsesPage,goals:goalsPage,events:eventsPage,profile:profilePage,account:accountPage,moderation:moderationPage,discover:discoverPage,following:followingPage,notifications:notificationsPage,messages:messagesPage};
  document.getElementById("app").innerHTML=(pages[currentPage]||homePage)();
 }
 function heading(title,sub){return `<h1 class="page-title">${title}</h1><p class="subtitle">${sub}</p>`}
 function empty(icon,title,sub){return `<div class="card empty"><div class="emoji">${icon}</div><strong>${title}</strong><p>${sub}</p></div>`}
+function getWeeklyChallenge(){const items=[{id:"reflection",title:"Remember one thing you learned",description:"Write down a helpful lesson takeaway or a new thing you noticed about your horse."},{id:"kindness",title:"Celebrate a small win",description:"Record one moment you felt proud of your learning, effort, or horsemanship."},{id:"curiosity",title:"Ask a thoughtful question",description:"Write down a question to ask your instructor about riding or horse care."},{id:"memories",title:"Save a horse memory",description:"Add a favorite moment to one horse's private memory collection."}];const d=new Date();const jan=new Date(d.getFullYear(),0,1);const week=Math.floor(((d-jan)/86400000+jan.getDay())/7);return {...items[week%items.length],id:items[week%items.length].id+"_"+d.getFullYear()+"_"+week}}
+function completeWeeklyChallenge(){const id=getWeeklyChallenge().id;if(!data.challengeCompletions.includes(id))data.challengeCompletions.push(id);save();render()}
 function homePage(){
  const name=data.profile.name?esc(data.profile.name.split(" ")[0]):"Rider";
- const lessons=data.lessons.length, horses=data.horses.length;
- const upcoming=data.events.filter(e=>e.date&&e.date>=new Date().toISOString().slice(0,10)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
- const active=data.goals.filter(g=>!g.completed).slice(0,2);
- return `
- <section class="hero"><h1>Welcome to your riding journey, ${name}.</h1><p>Celebrate the little victories, remember every lesson, and keep growing one ride at a time.</p><div style="margin-top:17px"><button class="btn" onclick="setPage('lessons')">＋ Log a lesson</button> <button class="btn light" onclick="setPage('goals')">Explore goals</button></div></section>
- <div class="grid">
-  <div class="card"><div class="muted">Lessons logged</div><div class="stat">${lessons}</div><div class="muted">Every ride counts</div></div>
-  <div class="card"><div class="muted">Horses in your journal</div><div class="stat">${horses}</div><div class="muted">Four-legged teachers</div></div>
-  <div class="card"><div class="muted">Goals completed</div><div class="stat">${data.goals.filter(g=>g.completed).length}</div><div class="muted">Milestones celebrated</div></div>
-  <div class="card"><div class="muted">Community posts</div><div class="stat">${data.posts.length}</div><div class="muted">Your riding stories</div></div>
- </div>
- <div class="two-col">
-  <section><h2 class="section-head">Your current goals</h2>
-   ${active.length?active.map(g=>`<div class="card"><div class="row"><strong>${esc(g.title)}</strong><span class="pill">${esc(g.category)}</span></div><div class="progress"><span style="width:${Math.min(100,Math.max(0,Number(g.progress)||0))}%"></span></div><div class="muted">${Number(g.progress)||0}% complete</div></div>`).join(""):empty("🎯","No goals yet","Create a riding goal to give your progress a little direction.")}
-   <button class="btn light" onclick="setPage('goals')">View all goals →</button>
-  </section>
-  <section><h2 class="section-head">Coming up</h2>
-   ${upcoming.length?upcoming.map(e=>`<div class="card"><span class="pill">${esc(e.type)}</span><h3>${esc(e.title)}</h3><p class="muted">${dateText(e.date)} ${e.location?"· "+esc(e.location):""}</p></div>`).join(""):empty("📅","Nothing scheduled","Add a lesson, clinic, show, or other event.")}
-   <button class="btn light" onclick="setPage('events')">Open calendar →</button>
-  </section>
- </div>
- <div class="card"><h3>A reminder for every rider</h3><p>Progress isn't always a ribbon or a new skill. Sometimes it's asking a question, trying again, or learning something about your horse.</p></div>`;
+ const active=data.goals.filter(g=>!g.completed).slice(0,3);
+ const upcoming=data.events.filter(e=>e.date&&e.date>=new Date().toISOString().slice(0,10)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,2);
+ const recent=[...(cloudPosts||[])].sort((a,b)=>(b.created_at||"").localeCompare(a.created_at||"")).slice(0,3);
+ const achievements=typeof getAchievements==='function'?getAchievements().filter(a=>a.unlocked).slice(0,3):[];
+ const unread=(socialNotifications||[]).filter(n=>!n.read_at).length;
+ return `<div class="home-dashboard">
+  <div class="home-main">
+   <section class="hero"><h1>Welcome back, ${name}!</h1><p>Keep riding, keep growing ♡</p><div style="margin-top:17px"><button class="btn" onclick="setPage('profile')">View your profile →</button></div></section>
+   <div class="home-stat-row"><div class="home-stat"><div class="muted">Lessons logged</div><div class="stat">${data.lessons.length}</div><div class="muted">Every ride counts</div></div><div class="home-stat"><div class="muted">Horses in your journal</div><div class="stat">${data.horses.length}</div><div class="muted">Four-legged teachers</div></div><div class="home-stat"><div class="muted">Goals completed</div><div class="stat">${data.goals.filter(g=>g.completed).length}</div><div class="muted">Milestones celebrated</div></div></div>
+   <div class="row"><h2 class="section-head" style="margin:7px 0">Quick post</h2><span class="muted">Share with your riding community</span></div>
+   <div class="quick-post"><span class="avatar">${name.charAt(0).toUpperCase()}</span><span class="quick-post-text">Share something with the StableMate community…</span><button class="btn" onclick="setPage('community')">Post</button></div>
+   <div class="card"><div class="row"><h3>Recent activity</h3><button class="btn light small" onclick="setPage('community')">See all →</button></div>
+    ${recent.length?recent.map(p=>`<div class="activity-item"><div class="activity-thumb">♞</div><div class="activity-copy"><strong>${esc(p.author||'A StableMate rider')}</strong> posted in ${esc(p.category||'Community')}<div class="activity-meta">${p.created_at?new Date(p.created_at).toLocaleDateString():''}</div><p>${esc((p.content||'').slice(0,150))}</p></div></div>`).join(''):`<div class="activity-item"><div class="activity-thumb">♡</div><div class="activity-copy"><strong>Your community starts here</strong><p>When riders share updates, they’ll appear here.</p><button class="btn light small" onclick="setPage('community')">Visit community</button></div></div>`}
+   </div>
+   <div class="two-col"><section class="card"><div class="row"><h3>This week's challenge</h3><span class="pill">Weekly</span></div><strong>${esc(getWeeklyChallenge().title)}</strong><p class="muted">${esc(getWeeklyChallenge().description)}</p>${data.challengeCompletions.includes(getWeeklyChallenge().id)?'<span class="pill">✓ Completed this week</span>':`<button class="btn light small" onclick="completeWeeklyChallenge()">Mark complete</button>`}</section><section class="card"><h3>Coming up</h3>${upcoming.length?upcoming.map(e=>`<div class="goal-mini"><strong>${esc(e.title)}</strong><div class="muted">${dateText(e.date)}${e.location?' · '+esc(e.location):''}</div></div>`).join(''):'<p class="muted">No upcoming events yet.</p>'}<button class="btn light small" onclick="setPage('events')">View calendar →</button></section></div>
+  </div>
+  <aside class="home-rail">
+   <section class="card"><div class="row"><h3>🏆 Your goals</h3><button class="btn light small" onclick="setPage('goals')">View all →</button></div>${active.length?active.map(g=>`<div class="goal-mini"><strong>${esc(g.title)}</strong><div class="muted">${Number(g.progress)||0}% complete</div><div class="progress"><span style="width:${Math.min(100,Math.max(0,Number(g.progress)||0))}%"></span></div></div>`).join(''):'<p class="muted">Your next milestone starts with a goal.</p>'}<button class="btn light small" onclick="setPage('goals')">Add a goal</button></section>
+   <section class="card"><div class="row"><h3>Your achievements</h3><button class="btn light small" onclick="setPage('profile')">View all →</button></div><div class="achievement-row">${achievements.length?achievements.map(a=>`<div class="achievement-token" title="${esc(a.name)}">${a.icon||'★'}</div>`).join(''):'<div class="achievement-token">♞</div><div class="achievement-token">☆</div><div class="achievement-token">♧</div>'}</div><p class="muted">Little milestones worth celebrating.</p></section>
+   <section class="card"><div class="row"><h3>Notifications</h3><button class="btn light small" onclick="setPage('notifications')">View all →</button></div><p style="font-size:13px">♧ &nbsp; ${unread?`You have ${unread} new notification${unread===1?'':'s'}.`:'You’re all caught up.'}</p></section>
+   <section class="card"><h3>Keep your journal close</h3><p class="muted">Save the little details from every ride, and celebrate the progress that happens along the way.</p><div class="actions"><button class="btn light small" onclick="setPage('lessons')">Log a lesson</button><button class="btn light small" onclick="setPage('horses')">Horse memories</button></div></section>
+  </aside>
+ </div>`;
 }
 function lessonsPage(){
  return `${heading("Lesson Journal","Keep the details, celebrate the wins, and remember what you learned.")}
@@ -206,25 +354,27 @@ function lessonsPage(){
     <label>Date<input id="lessonDate" type="date" required value="${new Date().toISOString().slice(0,10)}"></label>
     <label>Horse<input id="lessonHorse" maxlength="60" placeholder="Horse's name" required></label>
     <label>Lesson type<select id="lessonType"><option>Flatwork</option><option>Jumping</option><option>Dressage</option><option>Trail riding</option><option>Groundwork</option><option>Other</option></select></label>
+    <label>Skill focus (optional)<input id="lessonSkill" maxlength="100" placeholder="e.g. transitions, balance, steering"></label>
     <label>What did you work on?<textarea id="lessonWork" maxlength="700" placeholder="Exercises, skills, or things you practiced..."></textarea></label>
     <label>What went well?<textarea id="lessonGood" maxlength="500" placeholder="A win from today's ride..."></textarea></label>
     <label>What would you like to improve?<textarea id="lessonImprove" maxlength="500" placeholder="Something to revisit next time..."></textarea></label>
+    <label>What did your instructor emphasize? (optional)<textarea id="lessonTakeaway" maxlength="350" placeholder="A helpful reminder or cue to remember..."></textarea></label>
     <label>Favorite moment<input id="lessonMoment" maxlength="250" placeholder="A moment you want to remember"></label>
     <button class="btn" type="submit">Save lesson</button>
    </form>
   </section>
   <section><h2 class="section-head">Past lessons (${data.lessons.length})</h2>
-   ${data.lessons.length?`<div class="list">${[...data.lessons].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(l=>`<article class="card"><div class="row"><span class="pill">${esc(l.type)}</span><span class="muted">${dateText(l.date)}</span></div><h3>${esc(l.horse)}</h3>${l.work?`<p><strong>Worked on:</strong> ${esc(l.work)}</p>`:""}${l.good?`<p><strong>Win:</strong> ${esc(l.good)}</p>`:""}${l.improve?`<p><strong>Next time:</strong> ${esc(l.improve)}</p>`:""}${l.moment?`<p><strong>Favorite moment:</strong> ${esc(l.moment)}</p>`:""}<button class="btn rose small" onclick="deleteItem('lessons','${l.id}')">Delete lesson</button></article>`).join("")}</div>`:empty("📓","Your journal starts here","Add your first lesson to remember the details.") }
+   ${data.lessons.length?`<div class="list">${[...data.lessons].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(l=>`<article class="card"><div class="row"><span class="pill">${esc(l.type)}</span><span class="muted">${dateText(l.date)}</span></div><h3>${esc(l.horse)}</h3>${l.skillFocus?`<p><strong>Skill focus:</strong> ${esc(l.skillFocus)}</p>`:""}${l.work?`<p><strong>Worked on:</strong> ${esc(l.work)}</p>`:""}${l.good?`<p><strong>Win:</strong> ${esc(l.good)}</p>`:""}${l.improve?`<p><strong>Next time:</strong> ${esc(l.improve)}</p>`:""}${l.takeaway?`<p><strong>Instructor takeaway:</strong> ${esc(l.takeaway)}</p>`:""}${l.moment?`<p><strong>Favorite moment:</strong> ${esc(l.moment)}</p>`:""}<button class="btn rose small" onclick="deleteItem('lessons','${l.id}')">Delete lesson</button></article>`).join("")}</div>`:empty("📓","Your journal starts here","Add your first lesson to remember the details.") }
   </section>
  </div>`;
 }
 function addLesson(e){
  e.preventDefault();
  const horse=document.getElementById("lessonHorse").value.trim();
- const lesson={id:uid(),date:document.getElementById("lessonDate").value,horse,type:document.getElementById("lessonType").value,work:document.getElementById("lessonWork").value.trim(),good:document.getElementById("lessonGood").value.trim(),improve:document.getElementById("lessonImprove").value.trim(),moment:document.getElementById("lessonMoment").value.trim()};
+ const lesson={id:uid(),date:document.getElementById("lessonDate").value,horse,type:document.getElementById("lessonType").value,skillFocus:document.getElementById("lessonSkill").value.trim(),work:document.getElementById("lessonWork").value.trim(),good:document.getElementById("lessonGood").value.trim(),improve:document.getElementById("lessonImprove").value.trim(),takeaway:document.getElementById("lessonTakeaway").value.trim(),moment:document.getElementById("lessonMoment").value.trim()};
  data.lessons.push(lesson);
  if(horse&&!data.horses.some(h=>h.name.toLowerCase()===horse.toLowerCase()))data.horses.push({id:uid(),name:horse,description:"",photo:"",notes:""});
- save();render();
+ save();syncAchievements();render();
 }
 function horsesPage(){
  return `${heading("Horse Collection","A little journal for every horse you have the joy of riding.")}
@@ -237,15 +387,49 @@ function horsesPage(){
    <button class="btn" type="submit">Add horse</button>
   </form></section>
   <section><h2 class="section-head">Your horses (${data.horses.length})</h2>
-   ${data.horses.length?data.horses.map(h=>{const rides=data.lessons.filter(l=>l.horse.toLowerCase()===h.name.toLowerCase()).length;return `<article class="card">${h.photo?`<img class="horse-image" src="${esc(h.photo)}" alt="${esc(h.name)}" onerror="this.style.display='none'">`:""}<div class="row"><h3>${esc(h.name)}</h3><span class="pill">${rides} rides logged</span></div>${h.description?`<p>${esc(h.description)}</p>`:""}${h.notes?`<p class="muted">${esc(h.notes)}</p>`:""}<button class="btn rose small" onclick="deleteItem('horses','${h.id}')">Remove horse</button></article>`}).join(""):empty("🐴","No horses added yet","Add the horses you ride and want to remember.")}
+   ${data.horses.length?data.horses.map(h=>{const rides=data.lessons.filter(l=>l.horse.toLowerCase()===h.name.toLowerCase()).length;h.memories=Array.isArray(h.memories)?h.memories:[];return `<article class="card">${h.photo?`<img class="horse-image" src="${esc(h.photo)}" alt="${esc(h.name)}" onerror="this.style.display='none'">`:""}<div class="row"><h3>${esc(h.name)}</h3><span class="pill">${rides} rides logged</span></div>${h.description?`<p>${esc(h.description)}</p>`:""}${h.notes?`<p class="muted">${esc(h.notes)}</p>`:""}<h4 style="margin:12px 0 5px">Horse memories</h4>${h.memories.length?h.memories.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(m=>`<div class="memory-card"><div class="row"><strong>${esc(m.title||"A riding memory")}</strong><span class="muted">${dateText(m.date)}</span></div><p>${esc(m.note)}</p></div>`).join(""):'<p class="muted">Save a favorite moment with this horse.</p>'}<form class="form" style="margin-top:10px" onsubmit="addHorseMemory(event,'${h.id}')"><label>Memory title<input id="memoryTitle_${h.id}" maxlength="70" placeholder="A moment to remember" required></label><label>Memory<textarea id="memoryNote_${h.id}" maxlength="400" placeholder="What made this ride special?" required></textarea></label><button class="btn light small" type="submit">Save memory</button></form><button class="btn rose small" onclick="deleteItem('horses','${h.id}')">Remove horse</button></article>`}).join(""):empty("🐴","No horses added yet","Add the horses you ride and want to remember.")}
   </section>
  </div>`;
 }
 function addHorse(e){
  e.preventDefault();const name=document.getElementById("horseName").value.trim();
  if(data.horses.some(h=>h.name.toLowerCase()===name.toLowerCase())){alert("That horse is already in your collection.");return}
- data.horses.push({id:uid(),name,photo:document.getElementById("horsePhoto").value.trim(),description:document.getElementById("horseDescription").value.trim(),notes:document.getElementById("horseNotes").value.trim()});
- save();render();
+ data.horses.push({id:uid(),name,photo:document.getElementById("horsePhoto").value.trim(),description:document.getElementById("horseDescription").value.trim(),notes:document.getElementById("horseNotes").value.trim(),memories:[]});
+ save();syncAchievements();render();
+}
+function addHorseMemory(e,horseId){e.preventDefault();const horse=data.horses.find(h=>h.id===horseId);if(!horse)return;horse.memories=Array.isArray(horse.memories)?horse.memories:[];const title=document.getElementById("memoryTitle_"+horseId).value.trim();const note=document.getElementById("memoryNote_"+horseId).value.trim();if(!note)return;horse.memories.push({id:uid(),title,date:new Date().toISOString().slice(0,10),note});save();render()}
+function personalInfoWarnings(text){
+ const value=String(text||"");
+ const email=/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i.test(value);
+ const phone=/(?:\+?1[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)\d{3}[\s.-]?\d{4}\b/.test(value);
+ const address=/\b\d{1,6}\s+[A-Z0-9.'-]+(?:\s+[A-Z0-9.'-]+){0,4}\s(?:street|st\.?|avenue|ave\.?|road|rd\.?|drive|dr\.?|lane|ln\.?|court|ct\.?|boulevard|blvd\.?|way)\b/i.test(value);
+ const hits=[];if(email)hits.push("email address");if(phone)hits.push("phone number");if(address)hits.push("possible street address");
+ return hits;
+}
+function confirmSafeContent(text,kind){
+ const hits=personalInfoWarnings(text);
+ if(hits.length){alert("This "+kind+" may contain private information: "+hits.join(", ")+". Please remove it before posting. Never share a home address, phone number, email address, school, barn schedule, or live location.");return false;}
+ return confirm("Before sharing: make sure this "+kind+" does not reveal your school, home or barn address, phone number, email, private schedule, or live location. Only share photos you have permission to post. Continue?");
+}
+async function loadProfilePrivacy(){
+ if(!sb||!currentUser)return;
+ const [{data,error},{data:appeals}]=await Promise.all([
+  sb.from("profiles").select("profile_visibility").eq("id",currentUser.id).maybeSingle(),
+  sb.from("moderation_appeals").select("id,target_type,explanation,status,created_at,resolution_note").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50)
+ ]);
+ if(!error&&data?.profile_visibility)profileVisibility=data.profile_visibility;
+ myAppeals=appeals||[];
+}
+async function submitAppeal(targetType,targetId){
+ if(!currentUser)return alert("Please sign in first.");
+ const explanation=prompt("Why do you think this moderation decision should be reviewed? Please keep it respectful and do not include private information.");
+ if(explanation===null)return;
+ if(!explanation.trim())return alert("Please add a short explanation.");
+ if(personalInfoWarnings(explanation).length)return alert("Please remove personal information before submitting your appeal.");
+ const {error}=await sb.from("moderation_appeals").insert({user_id:currentUser.id,target_type:targetType,target_id:targetId,explanation:explanation.trim().slice(0,1000)});
+ if(error)return alert(error.code==="23505"?"You've already submitted an appeal for this item.":"Could not submit appeal: "+error.message);
+ await loadProfilePrivacy();
+ alert("Your appeal has been submitted for moderator review.");
 }
 function communityPage(){
  if(!backendConfigured()){
@@ -263,10 +447,14 @@ function communityPage(){
  if(feedFilter!=="All")posts=posts.filter(p=>p.category===feedFilter);
  if(feedSearch)posts=posts.filter(p=>((p.content||"")+" "+(p.author||"")+" "+(p.horse_name||"")).toLowerCase().includes(feedSearch.toLowerCase()));
  const categories=["All","Lesson recap","Question","Achievement","Horse appreciation","Tip"];
+ if(showSavedPosts)posts=posts.filter(p=>savedPostIds.includes(p.id));
  return `${heading("Community","A welcoming space for lesson riders and horse lovers.")}
+ ${backendMessage?`<div class="launch-note" role="status">Community connection note: ${esc(backendMessage)}</div>`:""}
  <div class="two-col">
   <section><div class="card"><h3>Share a riding moment</h3><form class="form" onsubmit="addCloudPost(event)">
    <label>Your post<textarea id="postText" maxlength="1200" required placeholder="What happened at your lesson? What did you learn?"></textarea></label>
+   <p class="muted">Privacy reminder: do not share your school, address, phone number, email, barn schedule, or live location. Only upload photos you have permission to share.</p>
+   <label style="display:flex;grid-template-columns:auto 1fr;align-items:center;gap:8px"><input id="guidelinesAgree" type="checkbox" required style="width:auto"> I agree to follow the StableMate Community Guidelines.</label>
    <label>Category<select id="postCategory">${categories.slice(1).map(c=>`<option>${c}</option>`).join("")}</select></label>
    <label>Horse (optional)<input id="postHorse" maxlength="60" placeholder="Horse's name"></label>
    <label>Photo URL (optional)<input id="postPhoto" type="url" placeholder="https://..."></label>
@@ -274,17 +462,18 @@ function communityPage(){
   </form></div></section>
   <section><div class="row wrap"><h2 class="section-head" style="margin-top:4px">Rider feed</h2><span class="pill">${posts.length} posts</span></div>
    <input aria-label="Search posts" placeholder="Search the feed..." value="${esc(feedSearch)}" oninput="feedSearch=this.value;const y=window.scrollY;render();window.scrollTo(0,y)">
-   <div class="actions">${categories.map(c=>`<button class="btn small ${feedFilter===c?"":"light"}" onclick="feedFilter='${c}';render()">${c}</button>`).join("")}</div>
+   <div class="actions"><button class="btn small ${!showSavedPosts?"":"light"}" onclick="showSavedPosts=false;render()">All posts</button><button class="btn small ${showSavedPosts?"":"light"}" onclick="showSavedPosts=true;render()">♡ Saved posts (${savedPostIds.length})</button>${categories.map(c=>`<button class="btn small ${feedFilter===c?"":"light"}" onclick="feedFilter='${c}';showSavedPosts=false;render()">${c}</button>`).join("")}</div>
    <div class="list" style="margin-top:13px">${posts.length?posts.map(p=>`<article class="post">
     <div class="post-head"><div class="avatar">${esc((p.author||"R").slice(0,1).toUpperCase())}</div><div><strong>${esc(p.author||"Rider")}</strong><div class="muted">${esc(p.category||"Riding") } · ${p.created_at?new Date(p.created_at).toLocaleDateString():""}</div></div></div>
     <p>${esc(p.content).replace(/\n/g,"<br>")}</p>${p.horse_name?`<div class="muted">🐴 ${esc(p.horse_name)}</div>`:""}
     ${p.image_url?`<img class="post-image" src="${esc(p.image_url)}" alt="Shared riding moment" onerror="this.style.display='none'">`:""}
-    <div class="actions"><button class="btn light small" onclick="toggleCloudLike('${p.id}')">♡ ${p.like_count||0} Likes</button><button class="btn light small" onclick="commentCloudPost('${p.id}')">Comment (${p.comment_count||0})</button>${p.user_id===currentUser.id?`<button class="btn rose small" onclick="deleteCloudPost('${p.id}')">Delete</button>`:`<button class="btn rose small" onclick="reportCloudPost('${p.id}')">⚑ Report</button><button class="btn light small" onclick="blockUser('${p.user_id}')">Block rider</button>`}</div>
-    ${(p.comments||[]).map(c=>`<div class="comment"><strong>Rider:</strong> ${esc(c.content)} ${c.user_id!==currentUser.id?`<button class="btn rose small" onclick="reportCloudComment('${c.id}','${p.id}')">Report comment</button><button class="btn light small" onclick="blockUser('${c.user_id}')">Block rider</button>`:""}</div>`).join("")}
+    ${p.moderation_status&&p.moderation_status!=="active"?`<p class="muted">Your post is currently ${esc(p.moderation_status)} by moderation.</p>`:""}<div class="actions"><button class="btn light small" onclick="toggleSavedPost('${p.id}')">${savedPostIds.includes(p.id)?"★ Saved":"☆ Save"}</button><button class="btn light small" onclick="toggleCloudLike('${p.id}')">♡ ${p.like_count||0} Likes</button><button class="btn light small" onclick="commentCloudPost('${p.id}')">Comment (${p.comment_count||0})</button>${p.user_id===currentUser.id?`<button class="btn rose small" onclick="deleteCloudPost('${p.id}')">Delete</button>${p.moderation_status&&p.moderation_status!=="active"?`<button class="btn light small" onclick="submitAppeal('post','${p.id}')">Appeal decision</button>`:""}`:`<button class="btn rose small" onclick="reportCloudPost('${p.id}')">⚑ Report</button><button class="btn light small" onclick="blockUser('${p.user_id}')">Block rider</button>`}</div>
+    ${(p.comments||[]).map(c=>`<div class="comment" style="${c.parent_comment_id?"margin-left:18px;border-left:2px solid var(--line);padding-left:10px":""}"><strong>${c.parent_comment_id?"↳ Reply":"Rider"}:</strong> ${esc(c.content)} ${c.user_id!==currentUser.id?`<button class="btn light small" onclick="replyCloudComment('${c.id}','${p.id}')">Reply</button><button class="btn rose small" onclick="reportCloudComment('${c.id}','${p.id}')">Report comment</button><button class="btn light small" onclick="blockUser('${c.user_id}')">Block rider</button>`:""}${c.user_id===currentUser.id&&c.is_hidden?`<span class="muted"> · Hidden by moderation</span><button class="btn light small" onclick="submitAppeal('comment','${c.id}')">Appeal</button>`:""}</div>`).join("")}
    </article>`).join(""):empty("💬","No posts found","Be the first to share a riding moment.")}</div>
   </section>
  </div>
- <div class="card"><h3>Community guidelines</h3><ul class="muted"><li>Be kind and respectful; no bullying or harassment.</li><li>Never share addresses, school details, private schedules, or live locations.</li><li>Only share photos you have permission to post.</li><li>Report concerns and block accounts you do not want to interact with.</li></ul><h3>Blocked riders</h3>${blockedProfiles.length?blockedProfiles.map(u=>`<div class="row"><span>${esc(u.display_name||u.username||"Rider")}</span><button class="btn light small" onclick="unblockUser('${u.id}')">Unblock</button></div>`).join(""):'<p class="muted">You have not blocked anyone.</p>'}</div><p class="footer-note">Reports are reviewed by authorized StableMate moderators.</p>`;
+ <div class="two-col"><section class="card"><h3>📊 Create a community poll</h3><form class="form" onsubmit="createCommunityPoll(event)"><label>Question<input id="pollQuestion" maxlength="180" required placeholder="What would you like to ask riders?"></label><label>Answer choices (one per line)<textarea id="pollOptions" maxlength="240" required placeholder="Option one\nOption two\nOption three"></textarea></label><p class="muted">Use 2–4 short choices. Polls should be friendly and never ask for personal details.</p><button class="btn" type="submit">Publish poll</button></form></section><section><h2 class="section-head">Community polls</h2>${communityPolls.length?communityPolls.map(p=>`<article class="card"><strong>${esc(p.question)}</strong><p class="muted">${new Date(p.created_at).toLocaleDateString()}</p>${p.options.map((o,i)=>{const count=(pollResults[p.id]||[]).find(x=>x.option_index===i)?.vote_count||0;const total=(pollResults[p.id]||[]).reduce((n,x)=>n+Number(x.vote_count||0),0);const voted=myPollVotes[p.id]!==undefined;return `<div class="poll-option"><span>${esc(o)} ${voted?`<span class="muted">· ${total?Math.round(count/total*100):0}% (${count})</span>`:""}</span>${voted?"":`<button class="btn light small" onclick="voteInPoll('${p.id}',${i})">Vote</button>`}</div>`}).join("")}${myPollVotes[p.id]!==undefined?`<p class="muted">Thanks for voting. ${Object.values(pollResults[p.id]||{}).length?"Results are shown above.":""}</p>`:""}</article>`).join(""):empty("📊","No polls yet","Create a friendly poll for the community.")}</section></div>
+ <div class="card"><h3>Community guidelines</h3><ul class="muted"><li>Be kind and respectful; no bullying or harassment.</li><li>Never share addresses, school details, phone numbers, email addresses, private schedules, or live locations. Automated checks are not perfect, so review your post before sharing.</li><li>Only share photos you have permission to post.</li><li>Report concerns and block accounts you do not want to interact with.</li></ul><h3>Blocked riders</h3>${blockedProfiles.length?blockedProfiles.map(u=>`<div class="row"><span>${esc(u.display_name||u.username||"Rider")}</span><button class="btn light small" onclick="unblockUser('${u.id}')">Unblock</button></div>`).join(""):'<p class="muted">You have not blocked anyone.</p>'}</div><p class="footer-note">Reports are reviewed by authorized StableMate moderators.</p>`;
 }
 async function loadCloudFeed(){
  if(!sb||!currentUser)return;
@@ -297,10 +486,10 @@ async function loadCloudFeed(){
  const visiblePosts=(posts||[]).filter(p=>!blockedUserIds.includes(p.user_id)&&((p.moderation_status||"active")==="active"||p.user_id===currentUser.id||isModerator));
  const ids=[...new Set(visiblePosts.map(p=>p.user_id))];
  const [{data:profiles},{data:likes},{data:comments},{data:blockedRows}]=await Promise.all([
-  ids.length?sb.from("profiles").select("id,username,display_name").in("id",ids):Promise.resolve({data:[]}),
+  ids.length?sb.rpc("stablemate_public_profiles",{p_user_ids:ids}):Promise.resolve({data:[]}),
   sb.from("likes").select("post_id,user_id"),
-  sb.from("comments").select("id,post_id,user_id,content,created_at,is_hidden"),
-  blockedUserIds.length?sb.from("profiles").select("id,username,display_name").in("id",blockedUserIds):Promise.resolve({data:[]})
+  sb.from("comments").select("id,post_id,user_id,parent_comment_id,content,created_at,is_hidden"),
+  blockedUserIds.length?sb.rpc("stablemate_public_profiles",{p_user_ids:blockedUserIds}):Promise.resolve({data:[]})
  ]);
  blockedProfiles=blockedRows||[];
  const profileMap=Object.fromEntries((profiles||[]).map(p=>[p.id,p]));
@@ -309,12 +498,20 @@ async function loadCloudFeed(){
  visibleComments.forEach(x=>commentCounts[x.post_id]=(commentCounts[x.post_id]||0)+1);
  const commentsByPost={};visibleComments.forEach(c=>{(commentsByPost[c.post_id] ||= []).push(c)});
  cloudPosts=visiblePosts.map(p=>({...p,author:profileMap[p.user_id]?.display_name||profileMap[p.user_id]?.username||"Rider",like_count:likeCounts[p.id]||0,comment_count:commentCounts[p.id]||0,comments:commentsByPost[p.id]||[]}));
+ await loadCommunityExtras();
  if(currentPage==="community")render();
 }
+async function toggleSavedPost(postId){if(!sb||!currentUser)return alert("Please sign in first.");const saved=savedPostIds.includes(postId);const result=saved?await sb.from("stablemate_saved_posts").delete().eq("user_id",currentUser.id).eq("post_id",postId):await sb.from("stablemate_saved_posts").insert({user_id:currentUser.id,post_id:postId});if(result.error)return alert("Could not update saved posts: "+result.error.message);await loadCommunityExtras();render()}
+async function loadCommunityExtras(){if(!sb||!currentUser)return;const [saves,polls,votes]=await Promise.all([sb.from("stablemate_saved_posts").select("post_id").eq("user_id",currentUser.id),sb.from("stablemate_polls").select("id,user_id,question,options,created_at").order("created_at",{ascending:false}).limit(30),sb.rpc("stablemate_my_poll_votes")]);if(!saves.error)savedPostIds=(saves.data||[]).map(x=>x.post_id);if(!polls.error)communityPolls=polls.data||[];if(!votes.error)myPollVotes=Object.fromEntries((votes.data||[]).map(x=>[x.poll_id,x.option_index]));pollResults={};for(const poll of communityPolls){const r=await sb.rpc("stablemate_poll_results",{p_poll_id:poll.id});if(!r.error)pollResults[poll.id]=r.data||[]}}
+async function createCommunityPoll(e){e.preventDefault();if(!currentUser)return alert("Please sign in first.");const question=document.getElementById("pollQuestion").value.trim();const options=document.getElementById("pollOptions").value.split("\n").map(x=>x.trim()).filter(Boolean);if(options.length<2||options.length>4)return alert("Please enter 2–4 answer choices, one per line.");if(personalInfoWarnings(question+" "+options.join(" ")).length)return alert("Please remove personal information from your poll.");const {error}=await sb.from("stablemate_polls").insert({user_id:currentUser.id,question,options});if(error)return alert("Could not create poll: "+error.message);await loadCommunityExtras();render()}
+async function voteInPoll(pollId,index){const {error}=await sb.rpc("stablemate_cast_poll_vote",{p_poll_id:pollId,p_option_index:index});if(error)return alert(error.message);await loadCommunityExtras();render()}
+async function loadNotificationPreferences(){if(!sb||!currentUser)return;const {data,error}=await sb.from("stablemate_notification_preferences").select("likes,comments,follows,messages,moderation").eq("user_id",currentUser.id).maybeSingle();if(!error&&data)notificationPreferences={...notificationPreferences,...data}}
+async function saveNotificationPreferences(){if(!sb||!currentUser)return;const {error}=await sb.from("stablemate_notification_preferences").upsert({user_id:currentUser.id,...notificationPreferences,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(error)return alert("Could not save notification preferences: "+error.message);alert("Notification preferences saved.")}
 async function addCloudPost(e){
  e.preventDefault();if(!sb||!currentUser)return alert("Please sign in first.");
  const content=document.getElementById("postText").value.trim();
  if(!content)return;
+ if(!confirmSafeContent(content,"post"))return;
  const {error}=await sb.from("posts").insert({user_id:currentUser.id,content,category:document.getElementById("postCategory").value,horse_name:document.getElementById("postHorse").value.trim()||null,image_url:document.getElementById("postPhoto").value.trim()||null});
  if(error)return alert("Could not publish post: "+error.message);
  await loadCloudFeed();
@@ -329,9 +526,17 @@ async function toggleCloudLike(postId){
 async function commentCloudPost(postId){
  const text=prompt("Write a kind, helpful comment:");
  if(!text||!text.trim())return;
+ if(!confirmSafeContent(text,"comment"))return;
  const {error}=await sb.from("comments").insert({post_id:postId,user_id:currentUser.id,content:text.trim()});
  if(error)return alert("Could not add comment: "+error.message);
  alert("Comment added.");
+ await loadCloudFeed();
+}
+async function replyCloudComment(parentCommentId,postId){
+ const text=prompt("Write a kind, helpful reply:");if(!text||!text.trim())return;
+ if(!confirmSafeContent(text,"reply"))return;
+ const {error}=await sb.from("comments").insert({post_id:postId,parent_comment_id:parentCommentId,user_id:currentUser.id,content:text.trim()});
+ if(error)return alert("Could not add reply: "+error.message);
  await loadCloudFeed();
 }
 async function deleteCloudPost(postId){
@@ -399,20 +604,32 @@ async function reportCloudComment(commentId,postId){
 }
 
 async function loadModeratorStatus(){
- if(!sb||!currentUser){isModerator=false;return}
- const {data,error}=await sb.rpc("is_stablemate_moderator");isModerator=!error&&data===true;
- if(currentPage==="moderation"&&!isModerator)currentPage="community";nav();
+ if(!sb||!currentUser){isModerator=false;nav();return;}
+ const {data,error}=await sb.rpc("is_stablemate_moderator");
+ if(error){console.error("Could not determine moderator status:",error);isModerator=false;}
+ else isModerator=data===true || data==="true" || data?.is_stablemate_moderator===true || data?.is_moderator===true || (Array.isArray(data)&&data.some(row=>row?.is_stablemate_moderator===true||row?.is_moderator===true));
+ if(currentPage==="moderation"&&!isModerator)currentPage="community";
+ nav();
 }
 async function loadModerationDashboard(){
  if(!isModerator||!sb)return;
  const {data:reports,error}=await sb.from("reports").select("id,post_id,comment_id,reported_by,reason,details,status,created_at").order("created_at",{ascending:false}).limit(200);
  if(error)return alert("Could not load reports: "+error.message);
  moderationReports=reports||[];
+ const {data:appeals,error:appealError}=await sb.from("moderation_appeals").select("id,user_id,target_type,target_id,explanation,status,created_at").order("created_at",{ascending:false}).limit(100);
+ if(appealError)return alert("Could not load appeals: "+appealError.message);
+ moderationAppeals=appeals||[];
+ const {data:messageReports,error:messageReportError}=await sb.from("stablemate_message_reports").select("id,message_id,reported_by,details,reported_message,status,created_at").order("created_at",{ascending:false}).limit(100);
+ if(messageReportError)return alert("Could not load message reports: "+messageReportError.message);
+ moderationMessageReports=messageReports||[];
+ const {data:accountReqs,error:accountReqError}=await sb.from("stablemate_account_requests").select("id,user_id,request_type,details,status,created_at").order("created_at",{ascending:false}).limit(100);
+ if(accountReqError)return alert("Could not load support requests: "+accountReqError.message);
+ moderationAccountRequests=accountReqs||[];
  const pids=[...new Set(moderationReports.map(r=>r.post_id).filter(Boolean))],cids=[...new Set(moderationReports.map(r=>r.comment_id).filter(Boolean))],uids=[...new Set(moderationReports.map(r=>r.reported_by))];
  const [{data:posts},{data:comments},{data:profiles}]=await Promise.all([
   pids.length?sb.from("posts").select("id,user_id,content,moderation_status").in("id",pids):Promise.resolve({data:[]}),
   cids.length?sb.from("comments").select("id,post_id,user_id,content,is_hidden").in("id",cids):Promise.resolve({data:[]}),
-  uids.length?sb.from("profiles").select("id,username,display_name").in("id",uids):Promise.resolve({data:[]})
+  uids.length?sb.rpc("stablemate_public_profiles",{p_user_ids:uids}):Promise.resolve({data:[]})
  ]);
  const pm=Object.fromEntries((posts||[]).map(x=>[x.id,x])),cm=Object.fromEntries((comments||[]).map(x=>[x.id,x])),um=Object.fromEntries((profiles||[]).map(x=>[x.id,x]));
  moderationReports=moderationReports.map(r=>({...r,post:pm[r.post_id]||null,comment:cm[r.comment_id]||null,reporter:um[r.reported_by]?.display_name||um[r.reported_by]?.username||"Rider"}));
@@ -424,7 +641,32 @@ function moderationPage(){
  return `${heading("Moderator dashboard","Review reports and document moderation decisions.")}
  <div class="grid"><div class="card"><div class="muted">Pending</div><div class="stat">${count("pending")}</div></div><div class="card"><div class="muted">Reviewed</div><div class="stat">${count("reviewed")}</div></div><div class="card"><div class="muted">Resolved</div><div class="stat">${count("resolved")}</div></div><div class="card"><div class="muted">Dismissed</div><div class="stat">${count("dismissed")}</div></div></div>
  <div class="row wrap"><h2 class="section-head">Reports (${moderationReports.length})</h2><button class="btn light small" onclick="loadModerationDashboard()">Refresh</button></div>
- ${moderationReports.length?`<div class="list">${moderationReports.map(r=>`<article class="card moderation-card"><div class="row wrap"><strong>${esc(r.reason)}</strong><span class="pill status-${esc(r.status)}">${esc(r.status)}</span></div><p class="muted">Reported by ${esc(r.reporter)} · ${new Date(r.created_at).toLocaleString()}</p>${r.details?`<p><strong>Details:</strong> ${esc(r.details)}</p>`:""}${r.post?`<div class="card"><strong>Reported post</strong><p>${esc(r.post.content||"")}</p><p class="muted">Status: ${esc(r.post.moderation_status||"active")}</p><div class="actions"><button class="btn rose small" onclick="moderatePost('${r.post.id}','hidden')">Hide</button><button class="btn rose small" onclick="moderatePost('${r.post.id}','removed')">Remove</button><button class="btn light small" onclick="moderatePost('${r.post.id}','active')">Restore</button></div></div>`:""}${r.comment?`<div class="card"><strong>Reported comment</strong><p>${esc(r.comment.content||"")}</p><div class="actions"><button class="btn rose small" onclick="moderateComment('${r.comment.id}',true)">Hide comment</button><button class="btn light small" onclick="moderateComment('${r.comment.id}',false)">Restore</button></div></div>`:""}<label class="muted">Moderator note<input id="note-${r.id}" maxlength="500" placeholder="Optional review note"></label><div class="actions"><button class="btn light small" onclick="updateReportStatus('${r.id}','reviewed')">Mark reviewed</button><button class="btn small" onclick="updateReportStatus('${r.id}','resolved')">Resolve</button><button class="btn rose small" onclick="updateReportStatus('${r.id}','dismissed')">Dismiss</button></div></article>`).join("")}</div>`:empty("🛡","No reports yet","New reports will appear here.")}`;
+ ${moderationReports.length?`<div class="list">${moderationReports.map(r=>`<article class="card moderation-card"><div class="row wrap"><strong>${esc(r.reason)}</strong><span class="pill status-${esc(r.status)}">${esc(r.status)}</span></div><p class="muted">Reported by ${esc(r.reporter)} · ${new Date(r.created_at).toLocaleString()}</p>${r.details?`<p><strong>Details:</strong> ${esc(r.details)}</p>`:""}${r.post?`<div class="card"><strong>Reported post</strong><p>${esc(r.post.content||"")}</p><p class="muted">Status: ${esc(r.post.moderation_status||"active")}</p><div class="actions"><button class="btn rose small" onclick="moderatePost('${r.post.id}','hidden')">Hide</button><button class="btn rose small" onclick="moderatePost('${r.post.id}','removed')">Remove</button><button class="btn light small" onclick="moderatePost('${r.post.id}','active')">Restore</button></div></div>`:""}${r.comment?`<div class="card"><strong>Reported comment</strong><p>${esc(r.comment.content||"")}</p><div class="actions"><button class="btn rose small" onclick="moderateComment('${r.comment.id}',true)">Hide comment</button><button class="btn light small" onclick="moderateComment('${r.comment.id}',false)">Restore</button></div></div>`:""}<label class="muted">Moderator note<input id="note-${r.id}" maxlength="500" placeholder="Optional review note"></label><div class="actions"><button class="btn light small" onclick="updateReportStatus('${r.id}','reviewed')">Mark reviewed</button><button class="btn small" onclick="updateReportStatus('${r.id}','resolved')">Resolve</button><button class="btn rose small" onclick="updateReportStatus('${r.id}','dismissed')">Dismiss</button></div></article>`).join("")}</div>`:empty("🛡","No reports yet","New reports will appear here.")}
+ <h2 class="section-head">Appeals (${moderationAppeals.length})</h2>${moderationAppeals.length?`<div class="list">${moderationAppeals.map(a=>`<article class="card moderation-card"><div class="row wrap"><strong>${esc(a.target_type)} appeal</strong><span class="pill status-${esc(a.status)}">${esc(a.status)}</span></div><p>${esc(a.explanation)}</p><p class="muted">Submitted ${new Date(a.created_at).toLocaleString()}</p><label class="muted">Moderator note<input id="appeal-note-${a.id}" maxlength="500" placeholder="Optional decision note"></label><div class="actions"><button class="btn light small" onclick="updateAppeal('${a.id}','reviewed')">Mark reviewed</button><button class="btn small" onclick="updateAppeal('${a.id}','accepted')">Accept appeal</button><button class="btn rose small" onclick="updateAppeal('${a.id}','denied')">Decline appeal</button></div></article>`).join("")}</div>`:empty("📨","No appeals yet","User appeals will appear here.")}
+ <h2 class="section-head">Reported messages (${moderationMessageReports.length})</h2>${moderationMessageReports.length?`<div class="list">${moderationMessageReports.map(r=>`<article class="card moderation-card"><div class="row"><strong>Private message report</strong><span class="pill status-${esc(r.status)}">${esc(r.status)}</span></div><p><strong>Message:</strong> ${esc(r.reported_message||"[Message unavailable]")}</p><p><strong>Report details:</strong> ${esc(r.details)}</p><p class="muted">${new Date(r.created_at).toLocaleString()}</p><div class="actions"><button class="btn light small" onclick="updateMessageReport('${r.id}','reviewed')">Mark reviewed</button><button class="btn small" onclick="updateMessageReport('${r.id}','resolved')">Resolve</button><button class="btn rose small" onclick="updateMessageReport('${r.id}','dismissed')">Dismiss</button></div></article>`).join("")}</div>`:empty("✉","No reported messages","Reported private messages will appear here.")}
+ <h2 class="section-head">Support & account deletion requests (${moderationAccountRequests.length})</h2>${moderationAccountRequests.length?`<div class="list">${moderationAccountRequests.map(r=>`<article class="card moderation-card"><div class="row wrap"><strong>${r.request_type==="account_deletion"?"Account deletion request":"Support request"}</strong><span class="pill status-${esc(r.status)}">${esc(r.status)}</span></div><p>${esc(r.details)}</p><p class="muted">User ${esc(r.user_id)} · ${new Date(r.created_at).toLocaleString()}</p><div class="actions"><button class="btn light small" onclick="updateAccountRequest('${r.id}','reviewed')">Mark reviewed</button><button class="btn small" onclick="updateAccountRequest('${r.id}','resolved')">Resolve</button><button class="btn rose small" onclick="updateAccountRequest('${r.id}','dismissed')">Dismiss</button></div></article>`).join("")}</div>`:empty("📨","No support requests","Support and deletion requests will appear here.")}`;
+}
+async function updateAccountRequest(id,status){if(!isModerator||!sb)return;const {error}=await sb.from("stablemate_account_requests").update({status,reviewed_at:new Date().toISOString()}).eq("id",id);if(error)return alert("Could not update request: "+error.message);await loadModerationDashboard();render()}
+async function updateMessageReport(id,status){
+ if(!isModerator)return alert("Moderator access only.");
+ const {error}=await sb.from("stablemate_message_reports").update({status}).eq("id",id);
+ if(error)return alert("Could not update message report: "+error.message);
+ await loadModerationDashboard();
+}
+async function updateAppeal(id,status){
+ if(!isModerator)return alert("Moderator access only.");
+ const appeal=moderationAppeals.find(a=>a.id===id);if(!appeal)return alert("Appeal not found. Refresh the dashboard.");
+ const note=document.getElementById("appeal-note-"+id)?.value.trim()||null;
+ if(status==="accepted"){
+  const result=appeal.target_type==="post"
+   ?await sb.from("posts").update({moderation_status:"active",moderation_reason:note||"Appeal accepted",moderated_by:currentUser.id,moderated_at:new Date().toISOString()}).eq("id",appeal.target_id)
+   :await sb.from("comments").update({is_hidden:false,moderated_by:currentUser.id,moderated_at:new Date().toISOString()}).eq("id",appeal.target_id);
+  if(result.error)return alert("Appeal could not be accepted because the content could not be restored: "+result.error.message);
+  await logModerationAction(appeal.target_type,appeal.target_id,"appeal_content_restored",note);
+ }
+ const {error}=await sb.from("moderation_appeals").update({status,reviewed_by:currentUser.id,reviewed_at:new Date().toISOString(),resolution_note:note}).eq("id",id);
+ if(error)return alert("Content action was applied, but appeal status could not be updated: "+error.message);
+ await logModerationAction("appeal",id,"appeal_"+status,note);await loadModerationDashboard();await loadCloudFeed();
 }
 async function logModerationAction(type,id,action,reason){
  const {error}=await sb.from("moderation_actions").insert({moderator_id:currentUser.id,target_type:type,target_id:id,action,reason:reason||null});
@@ -452,10 +694,13 @@ async function moderateComment(id,hide){
  await logModerationAction("comment",id,hide?"comment_hidden":"comment_restored",reason.trim());await loadModerationDashboard();await loadCloudFeed();
 }
 
+async function loadAccountRequests(){if(!sb||!currentUser)return;const {data,error}=await sb.from("stablemate_account_requests").select("id,request_type,status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20);if(!error)accountRequests=data||[]}
+async function submitAccountRequest(e){e.preventDefault();if(!currentUser)return alert("Please sign in first.");const type=document.getElementById("accountRequestType").value;const details=document.getElementById("accountRequestDetails").value.trim();if(details.length<3)return alert("Please add a little more detail.");if(personalInfoWarnings(details).length)return alert("Please remove contact or location information before submitting.");if(type==="account_deletion"&&!confirm("Submit an account deletion request for moderator review? Your account will remain active until the request is processed."))return;const {error}=await sb.from("stablemate_account_requests").insert({user_id:currentUser.id,request_type:type,details});if(error)return alert("Could not submit request: "+error.message);await loadAccountRequests();alert("Your request was submitted.");render()}
 function accountPage(){
  if(!backendConfigured())return `${heading("Your StableMate account","Set up the secure connection first.")}<div class="card"><p>Open this file in VS Code and replace the two Supabase placeholders near the top with your Project URL and Publishable key.</p><p>Do not use a service_role or secret key.</p></div>`;
  if(currentUser)return `${heading("Your StableMate account","You're signed in.")}
- <div class="card"><h3>Welcome, ${esc(data.profile.name||currentUser.user_metadata?.display_name||"Rider")}!</h3><p class="muted">${esc(currentUser.email||"")}</p><p>Your community posts and interactions are connected to your StableMate account.</p><button class="btn rose" onclick="signOutUser()">Log out</button></div>`;
+ ${themeSettings()}
+ <div class="card"><h3>Welcome, ${esc(data.profile.name||currentUser.user_metadata?.display_name||"Rider")}!</h3><p class="muted">${esc(currentUser.email||"")}</p><p>Your community posts and interactions are connected to your StableMate account.</p><div class="card"><h3>Support & account requests</h3><p class="muted">Send a support question or request account deletion. Account deletion requests are reviewed by an authorized administrator; this page does not immediately delete your account.</p><form class="form" onsubmit="submitAccountRequest(event)"><label>Request type<select id="accountRequestType"><option value="support">Support question</option><option value="account_deletion">Request account deletion</option></select></label><label>Details<textarea id="accountRequestDetails" maxlength="1200" required placeholder="Describe what you need help with. Do not include passwords or sensitive personal information."></textarea></label><button class="btn light" type="submit">Submit request</button></form><h4>Your recent requests</h4>${accountRequests.length?accountRequests.map(r=>`<div class="comment"><strong>${r.request_type==="account_deletion"?"Account deletion":"Support"}</strong><span class="pill">${esc(r.status)}</span><p class="muted">${new Date(r.created_at).toLocaleDateString()}</p></div>`).join(""):""}</div><button class="btn rose" onclick="signOutUser()">Log out</button></div>`;
  return `${heading("Join StableMate","Create an account to share riding moments with the community.")}
  <div class="two-col">
   <section class="card"><h3>Create account</h3><form class="form" onsubmit="signUpUser(event)">
@@ -467,7 +712,7 @@ function accountPage(){
   <section class="card"><h3>Already have an account?</h3><form class="form" onsubmit="signInUser(event)">
    <label>Email address<input id="loginEmail" type="email" required autocomplete="email"></label>
    <label>Password<input id="loginPassword" type="password" required autocomplete="current-password"></label>
-   <button class="btn light" type="submit">Log in</button>
+   <button class="btn light" type="submit">Log in</button><button class="btn light small" type="button" onclick="sendPasswordReset()">Forgot password?</button>
   </form></section>
  </div>
  <p class="footer-note">Use a nickname and a password you don't use elsewhere. Never share your password. StableMate community features should be tested with trusted people before public launch.</p>`;
@@ -483,6 +728,7 @@ async function signUpUser(e){
  if(result.session){currentUser=result.user;await ensureProfile(displayName,username);alert("Account created! You're signed in.");setPage("community");await loadCloudFeed()}
  else alert("Account created. Check your email for a confirmation link, then return here and log in.");
 }
+async function sendPasswordReset(){const email=document.getElementById("loginEmail")?.value.trim();if(!email)return alert("Enter your account email in the login field first.");const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.href});if(error)return alert("Could not send reset email: "+error.message);alert("If that email has a StableMate account, a password reset link has been sent.")}
 async function signInUser(e){
  e.preventDefault();
  const email=document.getElementById("loginEmail").value.trim(),password=document.getElementById("loginPassword").value;
@@ -514,7 +760,7 @@ async function ensureProfile(displayName, username) {
 }
 async function signOutUser(){
  const {error}=await sb.auth.signOut();if(error)return alert(error.message);
- currentUser=null;cloudPosts=[];setPage("home");
+ currentUser=null;cloudPosts=[];socialFollows=[];socialFollowers=[];socialNotifications=[];socialMessages=[];selectedMessageUser=null;setPage("home");
 }
 async function initBackend(){
  if(!backendConfigured()){backendMessage="Add your Supabase URL and Publishable key to connect StableMate.";return}
@@ -522,8 +768,8 @@ async function initBackend(){
  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
  const {data:sessionData}=await sb.auth.getSession();
  currentUser=sessionData.session?.user||null;
- sb.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;if(currentUser){setTimeout(async()=>{await ensureProfile(currentUser.user_metadata?.display_name||"Rider",currentUser.user_metadata?.username||("rider_"+currentUser.id.slice(0,7)));await loadModeratorStatus();if(currentPage==="community")loadCloudFeed();render()},0)}else{isModerator=false;moderationReports=[];blockedUserIds=[];blockedProfiles=[];cloudPosts=[];render()}});
- if(currentUser){await ensureProfile(currentUser.user_metadata?.display_name||"Rider",currentUser.user_metadata?.username||("rider_"+currentUser.id.slice(0,7)));await loadModeratorStatus();await loadCloudFeed()}
+ sb.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;if(currentUser){setTimeout(async()=>{await ensureProfile(currentUser.user_metadata?.display_name||"Rider",currentUser.user_metadata?.username||("rider_"+currentUser.id.slice(0,7)));await loadProfilePrivacy();await loadModeratorStatus();await loadSocialData();await loadNotificationPreferences();await loadAccountRequests();await loadCommunityExtras();await syncAchievements();if(currentPage==="community")loadCloudFeed();render()},0)}else{isModerator=false;moderationReports=[];blockedUserIds=[];blockedProfiles=[];cloudPosts=[];render()}});
+ if(currentUser){await ensureProfile(currentUser.user_metadata?.display_name||"Rider",currentUser.user_metadata?.username||("rider_"+currentUser.id.slice(0,7)));await loadProfilePrivacy();await loadModeratorStatus();await loadSocialData();await loadNotificationPreferences();await loadAccountRequests();await loadCommunityExtras();await syncAchievements();await loadCloudFeed()}
  render();
 }
 function goalsPage(){
@@ -544,12 +790,19 @@ function goalsPage(){
  </div>
  <h2 class="section-head">Completed goals · ${done.length}</h2>
  ${done.length?done.map(g=>`<div class="card row"><div><strong>🏆 ${esc(g.title)}</strong><div class="muted">${esc(g.category)}</div></div><span class="pill">Completed</span></div>`).join(""):empty("✨","Your next milestone is waiting","Completed goals will be celebrated here.")}
- <h2 class="section-head">Achievement collection</h2>
+ <h2 class="section-head">Achievement collection</h2><p class="muted">Badges are calculated from the lessons, horses, and goals saved in your StableMate journal on this device.</p>
  <div class="card"><div class="row"><strong>${earned} of ${badges.length} badges earned</strong><span class="muted">Keep learning!</span></div><div class="progress"><span style="width:${earned/badges.length*100}%"></span></div><div class="badges">${badges.map(b=>`<div class="badge-card ${b.unlocked?"":"locked"}"><div class="icon">${b.icon}</div><strong>${b.name}</strong><small>${b.description}</small><small>${b.unlocked?"✓ Earned":"Locked"}</small></div>`).join("")}</div></div>`;
 }
-function addGoal(e){e.preventDefault();data.goals.push({id:uid(),title:document.getElementById("goalTitle").value.trim(),category:document.getElementById("goalCategory").value,targetDate:document.getElementById("goalDate").value,description:document.getElementById("goalDescription").value.trim(),progress:0,completed:false,createdAt:new Date().toISOString()});save();render()}
-function updateGoal(id,amount){const g=data.goals.find(x=>x.id===id);if(!g||g.completed)return;g.progress=Math.min(100,(Number(g.progress)||0)+amount);if(g.progress>=100)g.completed=true;save();render()}
-function completeGoal(id){const g=data.goals.find(x=>x.id===id);if(!g)return;g.completed=true;g.progress=100;save();render()}
+function addGoal(e){e.preventDefault();data.goals.push({id:uid(),title:document.getElementById("goalTitle").value.trim(),category:document.getElementById("goalCategory").value,targetDate:document.getElementById("goalDate").value,description:document.getElementById("goalDescription").value.trim(),progress:0,completed:false,createdAt:new Date().toISOString()});save();syncAchievements();render()}
+function updateGoal(id,amount){const g=data.goals.find(x=>x.id===id);if(!g||g.completed)return;g.progress=Math.min(100,(Number(g.progress)||0)+amount);if(g.progress>=100)g.completed=true;save();syncAchievements();render()}
+function completeGoal(id){const g=data.goals.find(x=>x.id===id);if(!g)return;g.completed=true;g.progress=100;save();syncAchievements();render()}
+async function syncAchievements(){
+ if(!sb||!currentUser)return;
+ const records=getAchievements().filter(b=>b.unlocked).map(b=>({user_id:currentUser.id,badge_key:b.name.toLowerCase().replace(/[^a-z0-9]+/g,"_"),badge_name:b.name}));
+ if(!records.length)return;
+ const {error}=await sb.from("rider_achievements").upsert(records,{onConflict:"user_id,badge_key",ignoreDuplicates:true});
+ if(error)console.warn("Achievement sync:",error.message);
+}
 function getAchievements(){
  const l=data.lessons.length,h=data.horses.length,g=data.goals.length,c=data.goals.filter(x=>x.completed).length;
  return [
@@ -562,6 +815,101 @@ function getAchievements(){
   {icon:"💫",name:"Determined Rider",description:"Complete 5 goals",unlocked:c>=5},
   {icon:"🌟",name:"Journal Star",description:"Log 50 lessons",unlocked:l>=50}
  ];
+}
+async function loadSocialData(){
+ if(!sb||!currentUser)return;
+ const [follows,followers,notifs]=await Promise.all([
+  sb.from("rider_follows").select("following_id").eq("follower_id",currentUser.id),
+  sb.from("rider_follows").select("follower_id").eq("following_id",currentUser.id),
+  sb.from("stablemate_notifications").select("id,actor_id,type,reference_type,reference_id,message,created_at,read_at").eq("recipient_id",currentUser.id).order("created_at",{ascending:false}).limit(100)
+ ]);
+ if(follows.error||followers.error||notifs.error){backendMessage=(follows.error||followers.error||notifs.error).message;return;}
+ socialFollows=(follows.data||[]).map(x=>x.following_id);socialFollowers=(followers.data||[]).map(x=>x.follower_id);socialNotifications=notifs.data||[];
+ const allIds=[...new Set([...socialFollows,...socialFollowers])];const names=allIds.length?await sb.rpc("stablemate_public_profiles",{p_user_ids:allIds}):{data:[]};const nameMap=Object.fromEntries((names.data||[]).map(x=>[x.id,x]));
+ followingProfiles=socialFollows.map(id=>({id,...(nameMap[id]||{})}));followerProfiles=socialFollowers.map(id=>({id,...(nameMap[id]||{})}));socialDataLoaded=true;
+}
+async function searchStableMate(){
+ const q=(document.getElementById("discoverQuery")?.value||"").trim();
+ if(q.length<2)return alert("Enter at least two characters to search.");
+ const [riders,posts]=await Promise.all([
+  sb.rpc("stablemate_search_riders",{p_query:q}),
+  sb.from("posts").select("id,user_id,content,horse_name,category,created_at").eq("moderation_status","active").ilike("content",`%${q}%`).order("created_at",{ascending:false}).limit(30)
+ ]);
+ if(riders.error)return alert("Rider search failed: "+riders.error.message);
+ if(posts.error)return alert("Post search failed: "+posts.error.message);
+ const horseRows=await sb.from("posts").select("horse_name,user_id").eq("moderation_status","active").ilike("horse_name",`%${q}%`).not("horse_name","is",null).limit(30);
+ const ids=[...new Set((posts.data||[]).map(x=>x.user_id).concat((horseRows.data||[]).map(x=>x.user_id)))];
+ const names=ids.length?await sb.rpc("stablemate_public_profiles",{p_user_ids:ids}):{data:[]};
+ const map=Object.fromEntries((names.data||[]).map(x=>[x.id,x.display_name||x.username||"Rider"]));
+ socialSearchResults={riders:riders.data||[],posts:(posts.data||[]).map(x=>({...x,author:map[x.user_id]||"Rider"})),horses:[...new Set((horseRows.data||[]).map(x=>x.horse_name).filter(Boolean))]};render();
+}
+async function toggleFollow(userId){
+ if(!currentUser||userId===currentUser.id)return;
+ const isFollowing=socialFollows.includes(userId);
+ const result=isFollowing?await sb.from("rider_follows").delete().eq("follower_id",currentUser.id).eq("following_id",userId):await sb.from("rider_follows").insert({follower_id:currentUser.id,following_id:userId});
+ if(result.error)return alert(result.error.message);
+ await loadSocialData();render();
+}
+function discoverPage(){
+ if(!currentUser)return `${heading("Discover","Sign in to find riders, horses, and community posts.")}${empty("🔎","Join the community","Create an account or sign in to search StableMate.")}`;
+ const followButton=id=>`<button class="btn ${socialFollows.includes(id)?"light":""} small" onclick="toggleFollow('${id}')">${socialFollows.includes(id)?"Following · Unfollow":"＋ Follow"}</button>`;
+ return `${heading("Discover","Find public rider profiles, horses mentioned in posts, and riding conversations.")}
+ <div class="card"><form class="form" onsubmit="event.preventDefault();searchStableMate()"><label>Search StableMate<input id="discoverQuery" minlength="2" maxlength="80" placeholder="Search riders, horse names, or posts..."></label><button class="btn">Search</button></form><p class="muted">Only public rider profile details appear here. Avoid searching for or sharing private personal information.</p></div>
+ <h2 class="section-head">Riders</h2><div class="card">${socialSearchResults.riders.length?socialSearchResults.riders.map(r=>`<div class="social-result"><div><strong>${esc(r.display_name||"Rider")}</strong><div class="muted">@${esc(r.username||"rider")}</div></div>${followButton(r.id)}</div>`).join(""):'<p class="muted">Search to discover public rider profiles.</p>'}</div>
+ <h2 class="section-head">Horses</h2><div class="card">${socialSearchResults.horses.length?socialSearchResults.horses.map(h=>`<div class="social-result"><strong>🐴 ${esc(h)}</strong><span class="muted">Mentioned in public posts</span></div>`).join(""):'<p class="muted">Matching horse names from public posts will appear here.</p>'}</div>
+ <h2 class="section-head">Posts</h2><div class="list">${socialSearchResults.posts.length?socialSearchResults.posts.map(p=>`<article class="post"><strong>${esc(p.author)}</strong><p>${esc(p.content)}</p>${p.horse_name?`<span class="muted">🐴 ${esc(p.horse_name)}</span>`:""}</article>`).join(""):'<div class="card muted">Matching public posts will appear here.</div>'}</div>`;
+}
+function followingPage(){
+ if(!currentUser)return `${heading("Following","Sign in to manage your rider connections.")}${empty("＋","Sign in required","Your following list appears here.")}`;
+ const ids=[...new Set([...socialFollows,...socialFollowers])];
+ return `${heading("Rider Connections","See who you follow and who follows you.")}
+ <div class="grid"><div class="card"><div class="stat">${socialFollows.length}</div><div class="muted">Following</div></div><div class="card"><div class="stat">${socialFollowers.length}</div><div class="muted">Followers</div></div></div>
+ <div class="card"><h3>People you follow</h3>${followingProfiles.length?followingProfiles.map(r=>`<div class="social-result"><strong>${esc(r.display_name||r.username||"Rider")}</strong><button class="btn light small" onclick="toggleFollow('${r.id}')">Unfollow</button></div>`).join(""):'<p class="muted">You are not following any riders yet. Visit Discover to find public profiles.</p>'}</div>
+ <div class="card"><h3>Your followers</h3>${followerProfiles.length?followerProfiles.map(r=>`<div class="social-result"><strong>${esc(r.display_name||r.username||"Rider")}</strong><span class="muted">Follows you</span></div>`).join(""):'<p class="muted">No followers yet.</p>'}</div>`;
+}
+async function markNotificationRead(id){const {error}=await sb.from("stablemate_notifications").update({read_at:new Date().toISOString()}).eq("id",id).eq("recipient_id",currentUser.id);if(error)return alert(error.message);await loadSocialData();render()}
+async function markAllNotificationsRead(){const {error}=await sb.from("stablemate_notifications").update({read_at:new Date().toISOString()}).eq("recipient_id",currentUser.id).is("read_at",null);if(error)return alert(error.message);await loadSocialData();render()}
+function notificationsPage(){
+ if(!currentUser)return `${heading("Notifications","Sign in to see your StableMate activity.")}${empty("🔔","Sign in required","Notifications are private to your account.")}`;
+ const unread=socialNotifications.filter(n=>!n.read_at).length;
+ const visibleNotifications=socialNotifications.filter(n=>notificationPreferences[n.type]!==false);
+ return `${heading("Notifications","Likes, comments, new followers, and moderation updates.")}
+ <div class="card"><h3>Notification preferences</h3><p class="muted">Choose which kinds of activity appear in your notification list.</p><div class="form">${["likes","comments","follows","messages","moderation"].map(k=>`<label style="display:flex;align-items:center;gap:9px"><input type="checkbox" ${notificationPreferences[k]!==false?"checked":""} onchange="notificationPreferences.${k}=this.checked" style="width:auto"> ${k[0].toUpperCase()+k.slice(1)}</label>`).join("")}<button class="btn light small" onclick="saveNotificationPreferences()">Save preferences</button></div></div><div class="row wrap"><span class="muted">${unread} unread</span><button class="btn light small" onclick="markAllNotificationsRead()">Mark all as read</button></div>
+ <div class="list" style="margin-top:12px">${visibleNotifications.length?visibleNotifications.map(n=>`<article class="card ${n.read_at?"":"notification-unread"}"><div class="row"><strong>${esc(n.message||"StableMate update")}</strong><span class="muted">${new Date(n.created_at).toLocaleDateString()}</span></div><div class="actions">${!n.read_at?`<button class="btn light small" onclick="markNotificationRead('${n.id}')">Mark read</button>`:"<span class='muted'>Read</span>"}</div></article>`).join(""):empty("🔔","You're all caught up","New activity will appear here.")}</div>`;
+}
+async function openMessagesWith(userId,name){
+ if(!currentUser||userId===currentUser.id)return;
+ selectedMessageUser=userId;selectedMessageName=name||"Rider";
+ const {data,error}=await sb.from("stablemate_messages").select("id,sender_id,recipient_id,content,created_at").or(`and(sender_id.eq.${currentUser.id},recipient_id.eq.${userId}),and(sender_id.eq.${userId},recipient_id.eq.${currentUser.id})`).order("created_at",{ascending:true}).limit(100);
+ if(error)return alert("Could not load conversation: "+error.message);
+ socialMessages=data||[];currentPage="messages";render();
+}
+async function searchRidersForMessages(e){
+ e.preventDefault();const q=document.getElementById("messageSearch").value.trim();if(q.length<2)return alert("Enter at least two characters.");
+ const {data,error}=await sb.rpc("stablemate_search_riders",{p_query:q});if(error)return alert(error.message);
+ const box=document.getElementById("messageRiderResults");const rows=(data||[]).filter(r=>r.id!==currentUser.id);
+ box.innerHTML=rows.map(r=>`<div class="social-result"><strong>${esc(r.display_name||"Rider")}</strong><button class="btn light small" onclick="openMessagesWith('${r.id}','${esc(r.display_name||"Rider").replace(/'/g,"&#39;")}')">Open chat</button></div>`).join("")||'<p class="muted">No public riders found.</p>';
+}
+async function sendStableMessage(e){
+ e.preventDefault();if(!selectedMessageUser)return alert("Choose a rider first.");
+ const content=document.getElementById("messageText").value.trim();if(!content)return;
+ if(content.length>1000)return alert("Messages are limited to 1,000 characters.");
+ if(personalInfoWarnings(content).length)return alert("For safety, do not send phone numbers, email addresses, or street addresses.");
+ const {error}=await sb.from("stablemate_messages").insert({sender_id:currentUser.id,recipient_id:selectedMessageUser,content});
+ if(error)return alert("Message not sent: "+error.message);
+ await openMessagesWith(selectedMessageUser,selectedMessageName);
+}
+async function reportMessage(messageId){
+ const reason=prompt("Briefly describe why this message should be reviewed. Do not include private information.");if(!reason||!reason.trim())return;
+ const {error}=await sb.from("stablemate_message_reports").insert({message_id:messageId,reported_by:currentUser.id,details:reason.trim().slice(0,500)});
+ if(error)return alert("Could not report message: "+error.message);alert("Message reported. You can also block this rider from Community.");
+}
+function messagesPage(){
+ if(!currentUser)return `${heading("Messages","Sign in to use private messaging.")}${empty("✉","Sign in required","Messaging is available to signed-in riders.")}`;
+ return `${heading("Messages","Private text conversations with riders you mutually follow.")}
+ <div class="card"><h3>Start a conversation</h3><p class="muted">For safety, messaging is only available when both riders follow each other. Messages are text-only. Never share passwords, contact details, school information, or live locations.</p><form class="form" onsubmit="searchRidersForMessages(event)"><label>Find a rider<input id="messageSearch" placeholder="Search public rider name" maxlength="60"></label><button class="btn light">Find rider</button></form><div id="messageRiderResults"></div></div>
+ ${selectedMessageUser?`<div class="card"><div class="row"><h3>Conversation with ${esc(selectedMessageName)}</h3><button class="btn rose small" onclick="selectedMessageUser=null;socialMessages=[];render()">Close</button></div><div class="message-list">${socialMessages.map(m=>`<div class="message-bubble ${m.sender_id===currentUser.id?"mine":""}"><p>${esc(m.content)}</p><div class="social-count">${new Date(m.created_at).toLocaleString()} ${m.sender_id===currentUser.id?"· You":""}</div>${m.sender_id!==currentUser.id?`<button class="btn rose small" onclick="reportMessage('${m.id}')">Report message</button>`:""}</div>`).join("")||'<p class="muted">This conversation is new. Messages require mutual follows.</p>'}</div><form class="form" onsubmit="sendStableMessage(event)"><label>Message<textarea id="messageText" maxlength="1000" required placeholder="Write a kind, respectful message..."></textarea></label><button class="btn">Send message</button></form></div>`:""}
+ <p class="footer-note">If a conversation makes you uncomfortable, stop replying, report the message, and block the account. StableMate moderators cannot read private conversations unless a message is reported.</p>`;
 }
 function eventsPage(){
  const events=[...data.events].sort((a,b)=>(a.date||"").localeCompare(b.date||""));
@@ -585,7 +933,7 @@ function profilePage(){
  const p=data.profile;
  return `${heading("Rider Profile","A little introduction to the rider behind the journal.")}
  <div class="two-col">
-  <section class="card"><div style="text-align:center;padding:12px"><div class="avatar" style="width:75px;height:75px;margin:auto;font-size:28px">${esc((p.name||"R").slice(0,1).toUpperCase())}</div><h2 style="font: bold 25px Georgia,serif">${esc(p.name||"Your rider profile")}</h2><span class="pill">${esc(p.discipline||"Equestrian")}</span><p>${esc(p.bio||"Add a little bio to introduce yourself.")}</p></div>
+  <section class="card"><div style="text-align:center;padding:12px"><div class="avatar" style="width:75px;height:75px;margin:auto;font-size:28px">${esc((p.name||"R").slice(0,1).toUpperCase())}</div><h2 style="font: bold 25px Georgia,serif">${esc(p.name||"Your rider profile")}</h2><span class="pill">${esc(p.discipline||"Equestrian")}</span><p>${esc(p.bio||"Add a little bio to introduce yourself.")}</p>${p.pinnedBadge?`<div class="pill">★ Featured: ${esc(p.pinnedBadge)}</div>`:""}</div>
    <div class="grid"><div><div class="stat">${data.lessons.length}</div><div class="muted">Lessons</div></div><div><div class="stat">${data.horses.length}</div><div class="muted">Horses</div></div><div><div class="stat">${data.goals.filter(g=>g.completed).length}</div><div class="muted">Goals met</div></div><div><div class="stat">${data.posts.length}</div><div class="muted">Posts</div></div></div>
   </section>
   <section class="card"><h3>Edit your profile</h3><form class="form" onsubmit="saveProfile(event)">
@@ -594,13 +942,22 @@ function profilePage(){
    <label>Riding experience<select id="profileExperience"><option value="">Choose one</option>${["New to riding","Beginner","Intermediate","Advanced","Prefer not to say"].map(x=>`<option ${p.experience===x?"selected":""}>${x}</option>`).join("")}</select></label>
    <label>Favorite horse<input id="profileFavorite" maxlength="60" value="${esc(p.favoriteHorse)}" placeholder="Horse's name"></label>
    <label>Bio<textarea id="profileBio" maxlength="350" placeholder="What do you love about riding?">${esc(p.bio)}</textarea></label>
+   <label>Featured achievement<select id="profilePinnedBadge"><option value="">No featured badge</option>${getAchievements().filter(b=>b.unlocked).map(b=>`<option value="${esc(b.name)}" ${p.pinnedBadge===b.name?"selected":""}>${esc(b.name)}</option>`).join("")}</select></label>
+   <label>Profile visibility<select id="profileVisibility"><option value="public" ${profileVisibility==="public"?"selected":""}>Public to signed-in riders</option><option value="private" ${profileVisibility==="private"?"selected":""}>Private — show only a generic rider label</option></select></label>
+   <p class="muted">Your email and password are never shown on your public rider profile. A private profile hides your display name and username from other riders in the community feed.</p>
    <button class="btn" type="submit">Save profile</button>
   </form></section>
  </div>
- <div class="card"><h3>Your data</h3><p class="muted">Your journal is stored in this browser on this device. Export a backup before clearing browser data or changing devices.</p><div class="actions"><button class="btn light" onclick="exportBackup()">Download backup</button><button class="btn light" onclick="document.getElementById('backupFile').click()">Import backup</button><input id="backupFile" type="file" accept="application/json" class="hidden" onchange="importBackup(event)"><button class="btn rose" onclick="resetApp()">Reset app data</button></div></div>
+ <div class="card"><h3>My moderation appeals</h3>${myAppeals.length?myAppeals.map(a=>`<div class="comment"><div class="row"><strong>${esc(a.target_type)} appeal</strong><span class="pill status-${esc(a.status)}">${esc(a.status)}</span></div><p class="muted">Submitted ${new Date(a.created_at).toLocaleDateString()}</p>${a.resolution_note?`<p>${esc(a.resolution_note)}</p>`:""}</div>`).join(""):'<p class="muted">You have not submitted any appeals.</p>'}</div>
+ <div class="launch-note"><strong>Privacy check:</strong> Your riding journal, horse memories, and weekly challenge progress are stored in this browser on this device. Community posts, follows, and messages use your signed-in StableMate account. Export a backup before changing devices.</div><div class="card"><h3>Your data</h3><p class="muted">Your journal is stored in this browser on this device. Export a backup before clearing browser data or changing devices.</p><div class="actions"><button class="btn light" onclick="exportBackup()">Download backup</button><button class="btn light" onclick="document.getElementById('backupFile').click()">Import backup</button><input id="backupFile" type="file" accept="application/json" class="hidden" onchange="importBackup(event)"><button class="btn rose" onclick="resetApp()">Reset app data</button></div></div>
  <p class="footer-note">For privacy, use a nickname and avoid posting your school, home address, barn schedule, or live location.</p>`;
 }
-function saveProfile(e){e.preventDefault();data.profile={name:document.getElementById("profileName").value.trim(),discipline:document.getElementById("profileDiscipline").value.trim(),experience:document.getElementById("profileExperience").value,favoriteHorse:document.getElementById("profileFavorite").value.trim(),bio:document.getElementById("profileBio").value.trim()};save();render()}
+async function saveProfile(e){
+ e.preventDefault();data.profile={name:document.getElementById("profileName").value.trim(),discipline:document.getElementById("profileDiscipline").value.trim(),experience:document.getElementById("profileExperience").value,favoriteHorse:document.getElementById("profileFavorite").value.trim(),bio:document.getElementById("profileBio").value.trim(),pinnedBadge:document.getElementById("profilePinnedBadge").value};save();
+ profileVisibility=document.getElementById("profileVisibility").value;
+ if(sb&&currentUser){const {error}=await sb.from("profiles").update({display_name:data.profile.name||"Rider",profile_visibility:profileVisibility}).eq("id",currentUser.id);if(error){alert("Profile saved locally, but privacy setting could not be saved online: "+error.message);return}}
+ alert("Profile and privacy settings saved.");render();
+}
 function deleteItem(collection,id){if(!confirm("Delete this item?"))return;data[collection]=data[collection].filter(x=>x.id!==id);save();render()}
 function exportBackup(){
  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
@@ -612,6 +969,7 @@ function importBackup(e){
  reader.readAsText(file);
 }
 function resetApp(){if(!confirm("This will erase the StableMate data saved in this browser. Download a backup first if you want to keep it. Continue?"))return;localStorage.removeItem(STORAGE_KEY);data=structuredClone(defaultData);render()}
+applyTheme(currentTheme);
 render();
 initBackend();
 </script>
