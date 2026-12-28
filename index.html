@@ -120,17 +120,64 @@ body[data-theme="pink"] input,body[data-theme="pink"] select,body[data-theme="pi
 .theme-choice[aria-pressed="true"]{outline:2px solid var(--green);border-color:var(--green)}
 .theme-swatches{display:flex;gap:3px;flex-shrink:0}.theme-swatches i{width:13px;height:23px;border-radius:5px;display:block}
 
+
+/* Full StableMate editorial dashboard redesign */
+:root{--shadow:0 2px 10px rgba(54,48,38,.045)}
+body{background:var(--cream);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+.site-header{height:68px;position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+.topbar{max-width:none;height:68px;padding:0 30px;display:flex;gap:28px}
+.brand{font-size:25px;letter-spacing:-.7px;min-width:205px;color:var(--ink)}
+.brand-mark{background:transparent;border:1px solid var(--line);border-radius:50%;font-size:25px;color:var(--green-dark)}
+#top-navigation{display:flex;align-items:center;gap:24px;flex:1;overflow:visible;padding:0;max-width:none}
+.top-link{border:0;background:transparent;color:var(--muted);padding:22px 0 19px;font-size:13px;font-weight:650;border-bottom:2px solid transparent;white-space:nowrap}
+.top-link.active,.top-link:hover{color:var(--green-dark);border-bottom-color:var(--green)}
+.top-actions{display:flex;align-items:center;gap:10px}.top-icon,.profile-shortcut{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);font-size:17px}.profile-shortcut{background:var(--sage);font-weight:700}
+.site-layout{display:grid;grid-template-columns:218px minmax(0,1fr);max-width:1540px;margin:0 auto;min-height:calc(100vh - 68px)}
+.sidebar{background:var(--paper);border-right:1px solid var(--line);padding:26px 16px 20px;display:flex;flex-direction:column;min-height:calc(100vh - 68px);position:sticky;top:68px;height:calc(100vh - 68px)}
+.sidebar-label{font-size:10px;letter-spacing:1.5px;font-weight:800;color:var(--muted);padding:0 12px 14px}
+#navigation{display:flex;flex-direction:column;gap:4px;padding:0;max-width:none;overflow:visible}
+.nav-btn{width:100%;text-align:left;display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:10px;font-size:13px;font-weight:600;color:var(--muted);background:transparent}
+.nav-btn.active,.nav-btn:hover{background:var(--sage);color:var(--green-dark)}
+.sidebar-bottom{margin-top:auto;padding:16px 12px;border-top:1px solid var(--line);display:flex;flex-direction:column;font-size:12px;color:var(--muted)}
+.sidebar-horse{font-size:24px;color:var(--green);margin-bottom:7px}.sidebar-bottom strong{color:var(--ink);font-family:Georgia,serif;font-size:14px}
+#app{width:100%;max-width:none;margin:0;padding:34px clamp(22px,3vw,48px) 80px;min-width:0}
+.page-title{font-size:32px;letter-spacing:-.5px}.subtitle{font-size:14px;margin-bottom:25px}
+.card,.post{border-radius:13px;box-shadow:0 2px 9px rgba(50,45,35,.035);padding:18px;border-color:var(--line)}
+.card h3{font-size:18px}.section-head{font-size:21px;margin-top:24px}
+.btn{border-radius:9px;padding:10px 15px}.btn.light{border:1px solid var(--line)}
+.hero{border-radius:15px;min-height:210px;padding:35px 34px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,rgba(30,35,27,.76),rgba(30,35,27,.12)),url('https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1500&q=85') center 48%/cover;color:#fff;margin-bottom:18px}
+.hero h1{font-size:34px;color:#fff;max-width:480px}.hero p{color:rgba(255,255,255,.9);max-width:420px}.hero .btn{background:#f8f6f0;color:#33402f}.hero .btn.light{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.45);color:white}
+.home-dashboard{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:16px;align-items:start}
+.home-main,.home-rail{min-width:0}.home-rail .card{margin-bottom:13px}.home-rail .section-head{margin-top:0}
+.home-stat-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.home-stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px}.home-stat .stat{font-size:25px}.home-stat .muted{font-size:11px}
+.quick-post{display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);background:var(--paper);border-radius:12px;margin:13px 0 19px}.quick-post-text{flex:1;color:var(--muted);font-size:13px}.quick-post .btn{padding:8px 14px}
+.activity-item{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.activity-thumb{width:48px;height:48px;flex:0 0 48px;border-radius:9px;background:var(--sage);display:grid;place-items:center;font-size:22px}.activity-copy{min-width:0;font-size:12px}.activity-copy strong{font-size:12px}.activity-copy p{margin:4px 0;font-size:13px}.activity-meta{font-size:11px;color:var(--muted)}
+.achievement-row{display:flex;justify-content:space-between;gap:8px}.achievement-token{width:54px;height:54px;border-radius:50%;background:var(--sage);border:1px solid var(--line);display:grid;place-items:center;font-size:25px}
+.goal-mini{padding:9px 0;border-top:1px solid var(--line)}.goal-mini:first-of-type{border-top:0}.goal-mini strong{font-size:13px}
+.grid{gap:13px}.two-col{gap:16px}
+body[data-theme="dark"] .site-header,body[data-theme="forest"] .site-header{background:var(--paper)}
+@media(max-width:950px){.topbar{padding:0 17px;gap:12px}.brand{min-width:auto}#top-navigation{gap:13px}.site-layout{grid-template-columns:185px minmax(0,1fr)}#app{padding:26px 20px 70px}.home-dashboard{grid-template-columns:1fr}.home-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.home-rail .card{margin:0}}
+@media(max-width:680px){.site-header{height:auto}.topbar{height:60px}.brand{font-size:21px}.brand-mark{width:32px;height:32px}.top-note{display:none}#top-navigation{display:none}.site-layout{display:block}.sidebar{position:sticky;top:60px;z-index:20;height:auto;min-height:0;padding:7px 9px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}.sidebar-label,.sidebar-bottom{display:none}#navigation{flex-direction:row;gap:4px;width:max-content}.nav-btn{width:auto;padding:9px 11px;font-size:12px}.site-layout{min-height:calc(100vh - 60px)}#app{padding:22px 13px 60px}.hero{min-height:190px;padding:24px 21px}.hero h1{font-size:27px}.home-stat-row{gap:7px}.home-stat{padding:11px}.home-stat .stat{font-size:22px}.home-rail{display:block}.home-rail .card{margin-bottom:12px}}
+@media(max-width:420px){.home-stat-row{grid-template-columns:1fr 1fr}.home-stat:last-child{grid-column:span 2}.top-actions{gap:6px}.top-icon,.profile-shortcut{width:32px;height:32px}}
+
 </style>
 </head>
 <body>
-<header>
+<header class="site-header">
  <div class="topbar">
-  <div class="brand"><span class="brand-mark">🐴</span><span>StableMate</span></div>
-  <div class="top-note">A little more progress with every ride</div>
+  <div class="brand"><span class="brand-mark">♞</span><span>StableMate</span></div>
+  <nav id="top-navigation" aria-label="Quick navigation"></nav>
+  <div class="top-actions">
+   <button class="top-icon" aria-label="Notifications" title="Notifications" onclick="setPage('notifications')">♧</button>
+   <button class="top-icon" aria-label="Messages" title="Messages" onclick="setPage('messages')">✉</button>
+   <button class="profile-shortcut" aria-label="Profile" title="Profile" onclick="setPage('profile')">☺</button>
+  </div>
  </div>
- <nav id="navigation" aria-label="Main navigation"></nav>
 </header>
-<main id="app" aria-live="polite"></main>
+<div class="site-layout">
+ <aside class="sidebar"><div class="sidebar-label">YOUR STABLEMATE</div><nav id="navigation" aria-label="Main navigation"></nav><div class="sidebar-bottom"><span class="sidebar-horse">♞</span><strong>A little more progress</strong><span>with every ride.</span></div></aside>
+ <main id="app" aria-live="polite"></main>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
@@ -234,12 +281,11 @@ function setPage(page){
  if(page==="account")loadAccountRequests().then(()=>render());
 }
 function nav(){
- const items=[["home","⌂","Home"],["lessons","📓","Lessons"],["community","♡","Community"],["horses","🐴","Horses"],["goals","🎯","Goals"],["events","📅","Events"],["profile","☺","Profile"],["account","🔐","Account"]];
-  items.push(["discover","🔎","Discover"],["following","＋","Following"],["notifications","🔔","Notifications"],["messages","✉","Messages"]);
-  if(isModerator)items.push(["moderation","🛡","Moderation"]);
- document.getElementById("navigation").innerHTML=items.map(([id,icon,label])=>
-  `<button class="nav-btn ${currentPage===id?"active":""}" onclick="setPage('${id}')">${icon} ${label}</button>`
- ).join("");
+ const items=[["home","⌂","Home"],["lessons","▤","Lessons"],["community","♡","Community"],["horses","♞","Horses"],["goals","♧","Goals"],["events","▦","Events"],["discover","⌕","Discover"],["following","＋","Following"],["notifications","♧","Notifications"],["messages","✉","Messages"],["profile","☺","Profile"],["account","⚙","Account"]];
+ if(isModerator)items.push(["moderation","◇","Moderator Tools"]);
+ document.getElementById("navigation").innerHTML=items.map(([id,icon,label])=>`<button class="nav-btn ${currentPage===id?"active":""}" onclick="setPage('${id}')"><span aria-hidden="true">${icon}</span><span>${label}</span></button>`).join("");
+ const top=["home","lessons","community","horses","goals"];
+ document.getElementById("top-navigation").innerHTML=top.map(id=>{const label=id[0].toUpperCase()+id.slice(1);return `<button class="top-link ${currentPage===id?"active":""}" onclick="setPage('${id}')">${label}</button>`}).join("");
 }
 function render(){
  nav();
@@ -252,28 +298,29 @@ function getWeeklyChallenge(){const items=[{id:"reflection",title:"Remember one 
 function completeWeeklyChallenge(){const id=getWeeklyChallenge().id;if(!data.challengeCompletions.includes(id))data.challengeCompletions.push(id);save();render()}
 function homePage(){
  const name=data.profile.name?esc(data.profile.name.split(" ")[0]):"Rider";
- const lessons=data.lessons.length, horses=data.horses.length;
- const upcoming=data.events.filter(e=>e.date&&e.date>=new Date().toISOString().slice(0,10)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
- const active=data.goals.filter(g=>!g.completed).slice(0,2);
- return `
- <section class="hero"><h1>Welcome to your riding journey, ${name}.</h1><p>Celebrate the little victories, remember every lesson, and keep growing one ride at a time.</p><div style="margin-top:17px"><button class="btn" onclick="setPage('lessons')">＋ Log a lesson</button> <button class="btn light" onclick="setPage('goals')">Explore goals</button></div></section>
- <div class="grid">
-  <div class="card"><div class="muted">Lessons logged</div><div class="stat">${lessons}</div><div class="muted">Every ride counts</div></div>
-  <div class="card"><div class="muted">Horses in your journal</div><div class="stat">${horses}</div><div class="muted">Four-legged teachers</div></div>
-  <div class="card"><div class="muted">Goals completed</div><div class="stat">${data.goals.filter(g=>g.completed).length}</div><div class="muted">Milestones celebrated</div></div>
-  <div class="card"><div class="muted">Community posts</div><div class="stat">${data.posts.length}</div><div class="muted">Your riding stories</div></div>
- </div>
- <div class="two-col">
-  <section><h2 class="section-head">Your current goals</h2>
-   ${active.length?active.map(g=>`<div class="card"><div class="row"><strong>${esc(g.title)}</strong><span class="pill">${esc(g.category)}</span></div><div class="progress"><span style="width:${Math.min(100,Math.max(0,Number(g.progress)||0))}%"></span></div><div class="muted">${Number(g.progress)||0}% complete</div></div>`).join(""):empty("🎯","No goals yet","Create a riding goal to give your progress a little direction.")}
-   <button class="btn light" onclick="setPage('goals')">View all goals →</button>
-  </section>
-  <section><h2 class="section-head">Coming up</h2>
-   ${upcoming.length?upcoming.map(e=>`<div class="card"><span class="pill">${esc(e.type)}</span><h3>${esc(e.title)}</h3><p class="muted">${dateText(e.date)} ${e.location?"· "+esc(e.location):""}</p></div>`).join(""):empty("📅","Nothing scheduled","Add a lesson, clinic, show, or other event.")}
-   <button class="btn light" onclick="setPage('events')">Open calendar →</button>
-  </section>
- </div>
- <div class="two-col"><section class="card"><div class="row"><h3>🌿 This week's riding reflection</h3><span class="pill">Weekly challenge</span></div><p><strong>${esc(getWeeklyChallenge().title)}</strong></p><p class="muted">${esc(getWeeklyChallenge().description)}</p>${data.challengeCompletions.includes(getWeeklyChallenge().id)?'<span class="pill">✓ Completed this week</span>':`<button class="btn light" onclick="completeWeeklyChallenge()">Mark reflection complete</button>`}</section><section class="card"><h3>Quick links</h3><div class="actions"><button class="btn light small" onclick="setPage('lessons')">📓 Lesson journal</button><button class="btn light small" onclick="setPage('horses')">🐴 Horse memories</button><button class="btn light small" onclick="showSavedPosts=true;setPage('community')">♡ Saved posts</button></div><p class="muted">Your journal and horse memories are private to this browser unless you choose to share a community post.</p></section></div><div class="launch-note"><strong>Before public launch:</strong> test account creation, password recovery, profile privacy, reporting, blocking, moderator review, account deletion requests, and mobile layouts with a small trusted beta group. Have an adult administrator review moderation and privacy procedures before opening registration widely.</div><div class="card"><h3>A reminder for every rider</h3><p>Progress isn't always a ribbon or a new skill. Sometimes it's asking a question, trying again, or learning something about your horse.</p></div>`;
+ const active=data.goals.filter(g=>!g.completed).slice(0,3);
+ const upcoming=data.events.filter(e=>e.date&&e.date>=new Date().toISOString().slice(0,10)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,2);
+ const recent=[...(cloudPosts||[])].sort((a,b)=>(b.created_at||"").localeCompare(a.created_at||"")).slice(0,3);
+ const achievements=typeof getAchievements==='function'?getAchievements().filter(a=>a.unlocked).slice(0,3):[];
+ const unread=(socialNotifications||[]).filter(n=>!n.read_at).length;
+ return `<div class="home-dashboard">
+  <div class="home-main">
+   <section class="hero"><h1>Welcome back, ${name}!</h1><p>Keep riding, keep growing ♡</p><div style="margin-top:17px"><button class="btn" onclick="setPage('profile')">View your profile →</button></div></section>
+   <div class="home-stat-row"><div class="home-stat"><div class="muted">Lessons logged</div><div class="stat">${data.lessons.length}</div><div class="muted">Every ride counts</div></div><div class="home-stat"><div class="muted">Horses in your journal</div><div class="stat">${data.horses.length}</div><div class="muted">Four-legged teachers</div></div><div class="home-stat"><div class="muted">Goals completed</div><div class="stat">${data.goals.filter(g=>g.completed).length}</div><div class="muted">Milestones celebrated</div></div></div>
+   <div class="row"><h2 class="section-head" style="margin:7px 0">Quick post</h2><span class="muted">Share with your riding community</span></div>
+   <div class="quick-post"><span class="avatar">${name.charAt(0).toUpperCase()}</span><span class="quick-post-text">Share something with the StableMate community…</span><button class="btn" onclick="setPage('community')">Post</button></div>
+   <div class="card"><div class="row"><h3>Recent activity</h3><button class="btn light small" onclick="setPage('community')">See all →</button></div>
+    ${recent.length?recent.map(p=>`<div class="activity-item"><div class="activity-thumb">♞</div><div class="activity-copy"><strong>${esc(p.author||'A StableMate rider')}</strong> posted in ${esc(p.category||'Community')}<div class="activity-meta">${p.created_at?new Date(p.created_at).toLocaleDateString():''}</div><p>${esc((p.content||'').slice(0,150))}</p></div></div>`).join(''):`<div class="activity-item"><div class="activity-thumb">♡</div><div class="activity-copy"><strong>Your community starts here</strong><p>When riders share updates, they’ll appear here.</p><button class="btn light small" onclick="setPage('community')">Visit community</button></div></div>`}
+   </div>
+   <div class="two-col"><section class="card"><div class="row"><h3>This week's challenge</h3><span class="pill">Weekly</span></div><strong>${esc(getWeeklyChallenge().title)}</strong><p class="muted">${esc(getWeeklyChallenge().description)}</p>${data.challengeCompletions.includes(getWeeklyChallenge().id)?'<span class="pill">✓ Completed this week</span>':`<button class="btn light small" onclick="completeWeeklyChallenge()">Mark complete</button>`}</section><section class="card"><h3>Coming up</h3>${upcoming.length?upcoming.map(e=>`<div class="goal-mini"><strong>${esc(e.title)}</strong><div class="muted">${dateText(e.date)}${e.location?' · '+esc(e.location):''}</div></div>`).join(''):'<p class="muted">No upcoming events yet.</p>'}<button class="btn light small" onclick="setPage('events')">View calendar →</button></section></div>
+  </div>
+  <aside class="home-rail">
+   <section class="card"><div class="row"><h3>🏆 Your goals</h3><button class="btn light small" onclick="setPage('goals')">View all →</button></div>${active.length?active.map(g=>`<div class="goal-mini"><strong>${esc(g.title)}</strong><div class="muted">${Number(g.progress)||0}% complete</div><div class="progress"><span style="width:${Math.min(100,Math.max(0,Number(g.progress)||0))}%"></span></div></div>`).join(''):'<p class="muted">Your next milestone starts with a goal.</p>'}<button class="btn light small" onclick="setPage('goals')">Add a goal</button></section>
+   <section class="card"><div class="row"><h3>Your achievements</h3><button class="btn light small" onclick="setPage('profile')">View all →</button></div><div class="achievement-row">${achievements.length?achievements.map(a=>`<div class="achievement-token" title="${esc(a.name)}">${a.icon||'★'}</div>`).join(''):'<div class="achievement-token">♞</div><div class="achievement-token">☆</div><div class="achievement-token">♧</div>'}</div><p class="muted">Little milestones worth celebrating.</p></section>
+   <section class="card"><div class="row"><h3>Notifications</h3><button class="btn light small" onclick="setPage('notifications')">View all →</button></div><p style="font-size:13px">♧ &nbsp; ${unread?`You have ${unread} new notification${unread===1?'':'s'}.`:'You’re all caught up.'}</p></section>
+   <section class="card"><h3>Keep your journal close</h3><p class="muted">Save the little details from every ride, and celebrate the progress that happens along the way.</p><div class="actions"><button class="btn light small" onclick="setPage('lessons')">Log a lesson</button><button class="btn light small" onclick="setPage('horses')">Horse memories</button></div></section>
+  </aside>
+ </div>`;
 }
 function lessonsPage(){
  return `${heading("Lesson Journal","Keep the details, celebrate the wins, and remember what you learned.")}
