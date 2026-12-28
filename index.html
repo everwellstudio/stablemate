@@ -73,6 +73,12 @@ input[type="checkbox"]{width:auto;accent-color:var(--green)}
 .moderation-card{border-left:4px solid var(--gold)}
 .status-pending{background:#f5ead3;color:#765a22}.status-reviewed{background:#e8eee4;color:#465844}.status-resolved{background:#dcebe5;color:#315c4c}.status-dismissed{background:#eee9e5;color:#76665b}
 .hidden{display:none!important}
+.notification-unread{border-left:4px solid var(--gold)}
+.social-result{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.message-list{display:grid;gap:9px;max-height:420px;overflow:auto;padding:8px}
+.message-bubble{max-width:85%;padding:10px 13px;border-radius:14px;background:var(--sage)}
+.message-bubble.mine{margin-left:auto;background:#e8e2d7}
+.social-count{font-size:11px;color:var(--muted)}
 @media(min-width:760px){
  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
  .two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}
@@ -127,6 +133,17 @@ let blockedProfiles = [];
 let profileVisibility = "public";
 let moderationAppeals = [];
 let myAppeals = [];
+let socialFollows = [];
+let socialFollowers = [];
+let followingProfiles = [];
+let followerProfiles = [];
+let moderationMessageReports = [];
+let socialNotifications = [];
+let socialSearchResults = {riders:[],posts:[],horses:[]};
+let socialMessages = [];
+let selectedMessageUser = null;
+let selectedMessageName = "";
+let socialDataLoaded = false;
 function backendConfigured(){
  return SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("PASTE_") &&
@@ -165,9 +182,11 @@ function setPage(page){
  window.scrollTo({top:0,behavior:"smooth"});
  if(page==="moderation")loadModerationDashboard();
  if(page==="profile")loadProfilePrivacy().then(()=>render());
+ if(["discover","following","notifications","messages"].includes(page))loadSocialData().then(()=>render());
 }
 function nav(){
  const items=[["home","⌂","Home"],["lessons","📓","Lessons"],["community","♡","Community"],["horses","🐴","Horses"],["goals","🎯","Goals"],["events","📅","Events"],["profile","☺","Profile"],["account","🔐","Account"]];
+  items.push(["discover","🔎","Discover"],["following","＋","Following"],["notifications","🔔","Notifications"],["messages","✉","Messages"]);
   if(isModerator)items.push(["moderation","🛡","Moderation"]);
  document.getElementById("navigation").innerHTML=items.map(([id,icon,label])=>
   `<button class="nav-btn ${currentPage===id?"active":""}" onclick="setPage('${id}')">${icon} ${label}</button>`
@@ -175,7 +194,7 @@ function nav(){
 }
 function render(){
  nav();
- const pages={home:homePage,lessons:lessonsPage,community:communityPage,horses:horsesPage,goals:goalsPage,events:eventsPage,profile:profilePage,account:accountPage,moderation:moderationPage};
+ const pages={home:homePage,lessons:lessonsPage,community:communityPage,horses:horsesPage,goals:goalsPage,events:eventsPage,profile:profilePage,account:accountPage,moderation:moderationPage,discover:discoverPage,following:followingPage,notifications:notificationsPage,messages:messagesPage};
  document.getElementById("app").innerHTML=(pages[currentPage]||homePage)();
 }
 function heading(title,sub){return `<h1 class="page-title">${title}</h1><p class="subtitle">${sub}</p>`}
@@ -231,7 +250,7 @@ function addLesson(e){
  const lesson={id:uid(),date:document.getElementById("lessonDate").value,horse,type:document.getElementById("lessonType").value,work:document.getElementById("lessonWork").value.trim(),good:document.getElementById("lessonGood").value.trim(),improve:document.getElementById("lessonImprove").value.trim(),moment:document.getElementById("lessonMoment").value.trim()};
  data.lessons.push(lesson);
  if(horse&&!data.horses.some(h=>h.name.toLowerCase()===horse.toLowerCase()))data.horses.push({id:uid(),name:horse,description:"",photo:"",notes:""});
- save();render();
+ save();syncAchievements();render();
 }
 function horsesPage(){
  return `${heading("Horse Collection","A little journal for every horse you have the joy of riding.")}
@@ -252,7 +271,7 @@ function addHorse(e){
  e.preventDefault();const name=document.getElementById("horseName").value.trim();
  if(data.horses.some(h=>h.name.toLowerCase()===name.toLowerCase())){alert("That horse is already in your collection.");return}
  data.horses.push({id:uid(),name,photo:document.getElementById("horsePhoto").value.trim(),description:document.getElementById("horseDescription").value.trim(),notes:document.getElementById("horseNotes").value.trim()});
- save();render();
+ save();syncAchievements();render();
 }
 function personalInfoWarnings(text){
  const value=String(text||"");
@@ -322,7 +341,7 @@ function communityPage(){
     <p>${esc(p.content).replace(/\n/g,"<br>")}</p>${p.horse_name?`<div class="muted">🐴 ${esc(p.horse_name)}</div>`:""}
     ${p.image_url?`<img class="post-image" src="${esc(p.image_url)}" alt="Shared riding moment" onerror="this.style.display='none'">`:""}
     ${p.moderation_status&&p.moderation_status!=="active"?`<p class="muted">Your post is currently ${esc(p.moderation_status)} by moderation.</p>`:""}<div class="actions"><button class="btn light small" onclick="toggleCloudLike('${p.id}')">♡ ${p.like_count||0} Likes</button><button class="btn light small" onclick="commentCloudPost('${p.id}')">Comment (${p.comment_count||0})</button>${p.user_id===currentUser.id?`<button class="btn rose small" onclick="deleteCloudPost('${p.id}')">Delete</button>${p.moderation_status&&p.moderation_status!=="active"?`<button class="btn light small" onclick="submitAppeal('post','${p.id}')">Appeal decision</button>`:""}`:`<button class="btn rose small" onclick="reportCloudPost('${p.id}')">⚑ Report</button><button class="btn light small" onclick="blockUser('${p.user_id}')">Block rider</button>`}</div>
-    ${(p.comments||[]).map(c=>`<div class="comment"><strong>Rider:</strong> ${esc(c.content)} ${c.user_id!==currentUser.id?`<button class="btn rose small" onclick="reportCloudComment('${c.id}','${p.id}')">Report comment</button><button class="btn light small" onclick="blockUser('${c.user_id}')">Block rider</button>`:""}${c.user_id===currentUser.id&&c.is_hidden?`<span class="muted"> · Hidden by moderation</span><button class="btn light small" onclick="submitAppeal('comment','${c.id}')">Appeal</button>`:""}</div>`).join("")}
+    ${(p.comments||[]).map(c=>`<div class="comment" style="${c.parent_comment_id?"margin-left:18px;border-left:2px solid var(--line);padding-left:10px":""}"><strong>${c.parent_comment_id?"↳ Reply":"Rider"}:</strong> ${esc(c.content)} ${c.user_id!==currentUser.id?`<button class="btn light small" onclick="replyCloudComment('${c.id}','${p.id}')">Reply</button><button class="btn rose small" onclick="reportCloudComment('${c.id}','${p.id}')">Report comment</button><button class="btn light small" onclick="blockUser('${c.user_id}')">Block rider</button>`:""}${c.user_id===currentUser.id&&c.is_hidden?`<span class="muted"> · Hidden by moderation</span><button class="btn light small" onclick="submitAppeal('comment','${c.id}')">Appeal</button>`:""}</div>`).join("")}
    </article>`).join(""):empty("💬","No posts found","Be the first to share a riding moment.")}</div>
   </section>
  </div>
@@ -341,7 +360,7 @@ async function loadCloudFeed(){
  const [{data:profiles},{data:likes},{data:comments},{data:blockedRows}]=await Promise.all([
   ids.length?sb.rpc("stablemate_public_profiles",{p_user_ids:ids}):Promise.resolve({data:[]}),
   sb.from("likes").select("post_id,user_id"),
-  sb.from("comments").select("id,post_id,user_id,content,created_at,is_hidden"),
+  sb.from("comments").select("id,post_id,user_id,parent_comment_id,content,created_at,is_hidden"),
   blockedUserIds.length?sb.rpc("stablemate_public_profiles",{p_user_ids:blockedUserIds}):Promise.resolve({data:[]})
  ]);
  blockedProfiles=blockedRows||[];
@@ -376,6 +395,13 @@ async function commentCloudPost(postId){
  const {error}=await sb.from("comments").insert({post_id:postId,user_id:currentUser.id,content:text.trim()});
  if(error)return alert("Could not add comment: "+error.message);
  alert("Comment added.");
+ await loadCloudFeed();
+}
+async function replyCloudComment(parentCommentId,postId){
+ const text=prompt("Write a kind, helpful reply:");if(!text||!text.trim())return;
+ if(!confirmSafeContent(text,"reply"))return;
+ const {error}=await sb.from("comments").insert({post_id:postId,parent_comment_id:parentCommentId,user_id:currentUser.id,content:text.trim()});
+ if(error)return alert("Could not add reply: "+error.message);
  await loadCloudFeed();
 }
 async function deleteCloudPost(postId){
@@ -455,6 +481,9 @@ async function loadModerationDashboard(){
  const {data:appeals,error:appealError}=await sb.from("moderation_appeals").select("id,user_id,target_type,target_id,explanation,status,created_at").order("created_at",{ascending:false}).limit(100);
  if(appealError)return alert("Could not load appeals: "+appealError.message);
  moderationAppeals=appeals||[];
+ const {data:messageReports,error:messageReportError}=await sb.from("stablemate_message_reports").select("id,message_id,reported_by,details,reported_message,status,created_at").order("created_at",{ascending:false}).limit(100);
+ if(messageReportError)return alert("Could not load message reports: "+messageReportError.message);
+ moderationMessageReports=messageReports||[];
  const pids=[...new Set(moderationReports.map(r=>r.post_id).filter(Boolean))],cids=[...new Set(moderationReports.map(r=>r.comment_id).filter(Boolean))],uids=[...new Set(moderationReports.map(r=>r.reported_by))];
  const [{data:posts},{data:comments},{data:profiles}]=await Promise.all([
   pids.length?sb.from("posts").select("id,user_id,content,moderation_status").in("id",pids):Promise.resolve({data:[]}),
@@ -472,7 +501,14 @@ function moderationPage(){
  <div class="grid"><div class="card"><div class="muted">Pending</div><div class="stat">${count("pending")}</div></div><div class="card"><div class="muted">Reviewed</div><div class="stat">${count("reviewed")}</div></div><div class="card"><div class="muted">Resolved</div><div class="stat">${count("resolved")}</div></div><div class="card"><div class="muted">Dismissed</div><div class="stat">${count("dismissed")}</div></div></div>
  <div class="row wrap"><h2 class="section-head">Reports (${moderationReports.length})</h2><button class="btn light small" onclick="loadModerationDashboard()">Refresh</button></div>
  ${moderationReports.length?`<div class="list">${moderationReports.map(r=>`<article class="card moderation-card"><div class="row wrap"><strong>${esc(r.reason)}</strong><span class="pill status-${esc(r.status)}">${esc(r.status)}</span></div><p class="muted">Reported by ${esc(r.reporter)} · ${new Date(r.created_at).toLocaleString()}</p>${r.details?`<p><strong>Details:</strong> ${esc(r.details)}</p>`:""}${r.post?`<div class="card"><strong>Reported post</strong><p>${esc(r.post.content||"")}</p><p class="muted">Status: ${esc(r.post.moderation_status||"active")}</p><div class="actions"><button class="btn rose small" onclick="moderatePost('${r.post.id}','hidden')">Hide</button><button class="btn rose small" onclick="moderatePost('${r.post.id}','removed')">Remove</button><button class="btn light small" onclick="moderatePost('${r.post.id}','active')">Restore</button></div></div>`:""}${r.comment?`<div class="card"><strong>Reported comment</strong><p>${esc(r.comment.content||"")}</p><div class="actions"><button class="btn rose small" onclick="moderateComment('${r.comment.id}',true)">Hide comment</button><button class="btn light small" onclick="moderateComment('${r.comment.id}',false)">Restore</button></div></div>`:""}<label class="muted">Moderator note<input id="note-${r.id}" maxlength="500" placeholder="Optional review note"></label><div class="actions"><button class="btn light small" onclick="updateReportStatus('${r.id}','reviewed')">Mark reviewed</button><button class="btn small" onclick="updateReportStatus('${r.id}','resolved')">Resolve</button><button class="btn rose small" onclick="updateReportStatus('${r.id}','dismissed')">Dismiss</button></div></article>`).join("")}</div>`:empty("🛡","No reports yet","New reports will appear here.")}
- <h2 class="section-head">Appeals (${moderationAppeals.length})</h2>${moderationAppeals.length?`<div class="list">${moderationAppeals.map(a=>`<article class="card moderation-card"><div class="row wrap"><strong>${esc(a.target_type)} appeal</strong><span class="pill status-${esc(a.status)}">${esc(a.status)}</span></div><p>${esc(a.explanation)}</p><p class="muted">Submitted ${new Date(a.created_at).toLocaleString()}</p><label class="muted">Moderator note<input id="appeal-note-${a.id}" maxlength="500" placeholder="Optional decision note"></label><div class="actions"><button class="btn light small" onclick="updateAppeal('${a.id}','reviewed')">Mark reviewed</button><button class="btn small" onclick="updateAppeal('${a.id}','accepted')">Accept appeal</button><button class="btn rose small" onclick="updateAppeal('${a.id}','denied')">Decline appeal</button></div></article>`).join("")}</div>`:empty("📨","No appeals yet","User appeals will appear here.")}`;
+ <h2 class="section-head">Appeals (${moderationAppeals.length})</h2>${moderationAppeals.length?`<div class="list">${moderationAppeals.map(a=>`<article class="card moderation-card"><div class="row wrap"><strong>${esc(a.target_type)} appeal</strong><span class="pill status-${esc(a.status)}">${esc(a.status)}</span></div><p>${esc(a.explanation)}</p><p class="muted">Submitted ${new Date(a.created_at).toLocaleString()}</p><label class="muted">Moderator note<input id="appeal-note-${a.id}" maxlength="500" placeholder="Optional decision note"></label><div class="actions"><button class="btn light small" onclick="updateAppeal('${a.id}','reviewed')">Mark reviewed</button><button class="btn small" onclick="updateAppeal('${a.id}','accepted')">Accept appeal</button><button class="btn rose small" onclick="updateAppeal('${a.id}','denied')">Decline appeal</button></div></article>`).join("")}</div>`:empty("📨","No appeals yet","User appeals will appear here.")}
+ <h2 class="section-head">Reported messages (${moderationMessageReports.length})</h2>${moderationMessageReports.length?`<div class="list">${moderationMessageReports.map(r=>`<article class="card moderation-card"><div class="row"><strong>Private message report</strong><span class="pill status-${esc(r.status)}">${esc(r.status)}</span></div><p><strong>Message:</strong> ${esc(r.reported_message||"[Message unavailable]")}</p><p><strong>Report details:</strong> ${esc(r.details)}</p><p class="muted">${new Date(r.created_at).toLocaleString()}</p><div class="actions"><button class="btn light small" onclick="updateMessageReport('${r.id}','reviewed')">Mark reviewed</button><button class="btn small" onclick="updateMessageReport('${r.id}','resolved')">Resolve</button><button class="btn rose small" onclick="updateMessageReport('${r.id}','dismissed')">Dismiss</button></div></article>`).join("")}</div>`:empty("✉","No reported messages","Reported private messages will appear here.")}`;
+}
+async function updateMessageReport(id,status){
+ if(!isModerator)return alert("Moderator access only.");
+ const {error}=await sb.from("stablemate_message_reports").update({status}).eq("id",id);
+ if(error)return alert("Could not update message report: "+error.message);
+ await loadModerationDashboard();
 }
 async function updateAppeal(id,status){
  if(!isModerator)return alert("Moderator access only.");
@@ -577,7 +613,7 @@ async function ensureProfile(displayName, username) {
 }
 async function signOutUser(){
  const {error}=await sb.auth.signOut();if(error)return alert(error.message);
- currentUser=null;cloudPosts=[];setPage("home");
+ currentUser=null;cloudPosts=[];socialFollows=[];socialFollowers=[];socialNotifications=[];socialMessages=[];selectedMessageUser=null;setPage("home");
 }
 async function initBackend(){
  if(!backendConfigured()){backendMessage="Add your Supabase URL and Publishable key to connect StableMate.";return}
@@ -585,8 +621,8 @@ async function initBackend(){
  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
  const {data:sessionData}=await sb.auth.getSession();
  currentUser=sessionData.session?.user||null;
- sb.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;if(currentUser){setTimeout(async()=>{await ensureProfile(currentUser.user_metadata?.display_name||"Rider",currentUser.user_metadata?.username||("rider_"+currentUser.id.slice(0,7)));await loadProfilePrivacy();await loadModeratorStatus();if(currentPage==="community")loadCloudFeed();render()},0)}else{isModerator=false;moderationReports=[];blockedUserIds=[];blockedProfiles=[];cloudPosts=[];render()}});
- if(currentUser){await ensureProfile(currentUser.user_metadata?.display_name||"Rider",currentUser.user_metadata?.username||("rider_"+currentUser.id.slice(0,7)));await loadProfilePrivacy();await loadModeratorStatus();await loadCloudFeed()}
+ sb.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;if(currentUser){setTimeout(async()=>{await ensureProfile(currentUser.user_metadata?.display_name||"Rider",currentUser.user_metadata?.username||("rider_"+currentUser.id.slice(0,7)));await loadProfilePrivacy();await loadModeratorStatus();await loadSocialData();await syncAchievements();if(currentPage==="community")loadCloudFeed();render()},0)}else{isModerator=false;moderationReports=[];blockedUserIds=[];blockedProfiles=[];cloudPosts=[];render()}});
+ if(currentUser){await ensureProfile(currentUser.user_metadata?.display_name||"Rider",currentUser.user_metadata?.username||("rider_"+currentUser.id.slice(0,7)));await loadProfilePrivacy();await loadModeratorStatus();await loadSocialData();await syncAchievements();await loadCloudFeed()}
  render();
 }
 function goalsPage(){
@@ -607,12 +643,19 @@ function goalsPage(){
  </div>
  <h2 class="section-head">Completed goals · ${done.length}</h2>
  ${done.length?done.map(g=>`<div class="card row"><div><strong>🏆 ${esc(g.title)}</strong><div class="muted">${esc(g.category)}</div></div><span class="pill">Completed</span></div>`).join(""):empty("✨","Your next milestone is waiting","Completed goals will be celebrated here.")}
- <h2 class="section-head">Achievement collection</h2>
+ <h2 class="section-head">Achievement collection</h2><p class="muted">Badges are calculated from the lessons, horses, and goals saved in your StableMate journal on this device.</p>
  <div class="card"><div class="row"><strong>${earned} of ${badges.length} badges earned</strong><span class="muted">Keep learning!</span></div><div class="progress"><span style="width:${earned/badges.length*100}%"></span></div><div class="badges">${badges.map(b=>`<div class="badge-card ${b.unlocked?"":"locked"}"><div class="icon">${b.icon}</div><strong>${b.name}</strong><small>${b.description}</small><small>${b.unlocked?"✓ Earned":"Locked"}</small></div>`).join("")}</div></div>`;
 }
-function addGoal(e){e.preventDefault();data.goals.push({id:uid(),title:document.getElementById("goalTitle").value.trim(),category:document.getElementById("goalCategory").value,targetDate:document.getElementById("goalDate").value,description:document.getElementById("goalDescription").value.trim(),progress:0,completed:false,createdAt:new Date().toISOString()});save();render()}
-function updateGoal(id,amount){const g=data.goals.find(x=>x.id===id);if(!g||g.completed)return;g.progress=Math.min(100,(Number(g.progress)||0)+amount);if(g.progress>=100)g.completed=true;save();render()}
-function completeGoal(id){const g=data.goals.find(x=>x.id===id);if(!g)return;g.completed=true;g.progress=100;save();render()}
+function addGoal(e){e.preventDefault();data.goals.push({id:uid(),title:document.getElementById("goalTitle").value.trim(),category:document.getElementById("goalCategory").value,targetDate:document.getElementById("goalDate").value,description:document.getElementById("goalDescription").value.trim(),progress:0,completed:false,createdAt:new Date().toISOString()});save();syncAchievements();render()}
+function updateGoal(id,amount){const g=data.goals.find(x=>x.id===id);if(!g||g.completed)return;g.progress=Math.min(100,(Number(g.progress)||0)+amount);if(g.progress>=100)g.completed=true;save();syncAchievements();render()}
+function completeGoal(id){const g=data.goals.find(x=>x.id===id);if(!g)return;g.completed=true;g.progress=100;save();syncAchievements();render()}
+async function syncAchievements(){
+ if(!sb||!currentUser)return;
+ const records=getAchievements().filter(b=>b.unlocked).map(b=>({user_id:currentUser.id,badge_key:b.name.toLowerCase().replace(/[^a-z0-9]+/g,"_"),badge_name:b.name}));
+ if(!records.length)return;
+ const {error}=await sb.from("rider_achievements").upsert(records,{onConflict:"user_id,badge_key",ignoreDuplicates:true});
+ if(error)console.warn("Achievement sync:",error.message);
+}
 function getAchievements(){
  const l=data.lessons.length,h=data.horses.length,g=data.goals.length,c=data.goals.filter(x=>x.completed).length;
  return [
@@ -625,6 +668,100 @@ function getAchievements(){
   {icon:"💫",name:"Determined Rider",description:"Complete 5 goals",unlocked:c>=5},
   {icon:"🌟",name:"Journal Star",description:"Log 50 lessons",unlocked:l>=50}
  ];
+}
+async function loadSocialData(){
+ if(!sb||!currentUser)return;
+ const [follows,followers,notifs]=await Promise.all([
+  sb.from("rider_follows").select("following_id").eq("follower_id",currentUser.id),
+  sb.from("rider_follows").select("follower_id").eq("following_id",currentUser.id),
+  sb.from("stablemate_notifications").select("id,actor_id,type,reference_type,reference_id,message,created_at,read_at").eq("recipient_id",currentUser.id).order("created_at",{ascending:false}).limit(100)
+ ]);
+ if(follows.error||followers.error||notifs.error){backendMessage=(follows.error||followers.error||notifs.error).message;return;}
+ socialFollows=(follows.data||[]).map(x=>x.following_id);socialFollowers=(followers.data||[]).map(x=>x.follower_id);socialNotifications=notifs.data||[];
+ const allIds=[...new Set([...socialFollows,...socialFollowers])];const names=allIds.length?await sb.rpc("stablemate_public_profiles",{p_user_ids:allIds}):{data:[]};const nameMap=Object.fromEntries((names.data||[]).map(x=>[x.id,x]));
+ followingProfiles=socialFollows.map(id=>({id,...(nameMap[id]||{})}));followerProfiles=socialFollowers.map(id=>({id,...(nameMap[id]||{})}));socialDataLoaded=true;
+}
+async function searchStableMate(){
+ const q=(document.getElementById("discoverQuery")?.value||"").trim();
+ if(q.length<2)return alert("Enter at least two characters to search.");
+ const [riders,posts]=await Promise.all([
+  sb.rpc("stablemate_search_riders",{p_query:q}),
+  sb.from("posts").select("id,user_id,content,horse_name,category,created_at").eq("moderation_status","active").ilike("content",`%${q}%`).order("created_at",{ascending:false}).limit(30)
+ ]);
+ if(riders.error)return alert("Rider search failed: "+riders.error.message);
+ if(posts.error)return alert("Post search failed: "+posts.error.message);
+ const horseRows=await sb.from("posts").select("horse_name,user_id").eq("moderation_status","active").ilike("horse_name",`%${q}%`).not("horse_name","is",null).limit(30);
+ const ids=[...new Set((posts.data||[]).map(x=>x.user_id).concat((horseRows.data||[]).map(x=>x.user_id)))];
+ const names=ids.length?await sb.rpc("stablemate_public_profiles",{p_user_ids:ids}):{data:[]};
+ const map=Object.fromEntries((names.data||[]).map(x=>[x.id,x.display_name||x.username||"Rider"]));
+ socialSearchResults={riders:riders.data||[],posts:(posts.data||[]).map(x=>({...x,author:map[x.user_id]||"Rider"})),horses:[...new Set((horseRows.data||[]).map(x=>x.horse_name).filter(Boolean))]};render();
+}
+async function toggleFollow(userId){
+ if(!currentUser||userId===currentUser.id)return;
+ const isFollowing=socialFollows.includes(userId);
+ const result=isFollowing?await sb.from("rider_follows").delete().eq("follower_id",currentUser.id).eq("following_id",userId):await sb.from("rider_follows").insert({follower_id:currentUser.id,following_id:userId});
+ if(result.error)return alert(result.error.message);
+ await loadSocialData();render();
+}
+function discoverPage(){
+ if(!currentUser)return `${heading("Discover","Sign in to find riders, horses, and community posts.")}${empty("🔎","Join the community","Create an account or sign in to search StableMate.")}`;
+ const followButton=id=>`<button class="btn ${socialFollows.includes(id)?"light":""} small" onclick="toggleFollow('${id}')">${socialFollows.includes(id)?"Following · Unfollow":"＋ Follow"}</button>`;
+ return `${heading("Discover","Find public rider profiles, horses mentioned in posts, and riding conversations.")}
+ <div class="card"><form class="form" onsubmit="event.preventDefault();searchStableMate()"><label>Search StableMate<input id="discoverQuery" minlength="2" maxlength="80" placeholder="Search riders, horse names, or posts..."></label><button class="btn">Search</button></form><p class="muted">Only public rider profile details appear here. Avoid searching for or sharing private personal information.</p></div>
+ <h2 class="section-head">Riders</h2><div class="card">${socialSearchResults.riders.length?socialSearchResults.riders.map(r=>`<div class="social-result"><div><strong>${esc(r.display_name||"Rider")}</strong><div class="muted">@${esc(r.username||"rider")}</div></div>${followButton(r.id)}</div>`).join(""):'<p class="muted">Search to discover public rider profiles.</p>'}</div>
+ <h2 class="section-head">Horses</h2><div class="card">${socialSearchResults.horses.length?socialSearchResults.horses.map(h=>`<div class="social-result"><strong>🐴 ${esc(h)}</strong><span class="muted">Mentioned in public posts</span></div>`).join(""):'<p class="muted">Matching horse names from public posts will appear here.</p>'}</div>
+ <h2 class="section-head">Posts</h2><div class="list">${socialSearchResults.posts.length?socialSearchResults.posts.map(p=>`<article class="post"><strong>${esc(p.author)}</strong><p>${esc(p.content)}</p>${p.horse_name?`<span class="muted">🐴 ${esc(p.horse_name)}</span>`:""}</article>`).join(""):'<div class="card muted">Matching public posts will appear here.</div>'}</div>`;
+}
+function followingPage(){
+ if(!currentUser)return `${heading("Following","Sign in to manage your rider connections.")}${empty("＋","Sign in required","Your following list appears here.")}`;
+ const ids=[...new Set([...socialFollows,...socialFollowers])];
+ return `${heading("Rider Connections","See who you follow and who follows you.")}
+ <div class="grid"><div class="card"><div class="stat">${socialFollows.length}</div><div class="muted">Following</div></div><div class="card"><div class="stat">${socialFollowers.length}</div><div class="muted">Followers</div></div></div>
+ <div class="card"><h3>People you follow</h3>${followingProfiles.length?followingProfiles.map(r=>`<div class="social-result"><strong>${esc(r.display_name||r.username||"Rider")}</strong><button class="btn light small" onclick="toggleFollow('${r.id}')">Unfollow</button></div>`).join(""):'<p class="muted">You are not following any riders yet. Visit Discover to find public profiles.</p>'}</div>
+ <div class="card"><h3>Your followers</h3>${followerProfiles.length?followerProfiles.map(r=>`<div class="social-result"><strong>${esc(r.display_name||r.username||"Rider")}</strong><span class="muted">Follows you</span></div>`).join(""):'<p class="muted">No followers yet.</p>'}</div>`;
+}
+async function markNotificationRead(id){const {error}=await sb.from("stablemate_notifications").update({read_at:new Date().toISOString()}).eq("id",id).eq("recipient_id",currentUser.id);if(error)return alert(error.message);await loadSocialData();render()}
+async function markAllNotificationsRead(){const {error}=await sb.from("stablemate_notifications").update({read_at:new Date().toISOString()}).eq("recipient_id",currentUser.id).is("read_at",null);if(error)return alert(error.message);await loadSocialData();render()}
+function notificationsPage(){
+ if(!currentUser)return `${heading("Notifications","Sign in to see your StableMate activity.")}${empty("🔔","Sign in required","Notifications are private to your account.")}`;
+ const unread=socialNotifications.filter(n=>!n.read_at).length;
+ return `${heading("Notifications","Likes, comments, new followers, and moderation updates.")}
+ <div class="row wrap"><span class="muted">${unread} unread</span><button class="btn light small" onclick="markAllNotificationsRead()">Mark all as read</button></div>
+ <div class="list" style="margin-top:12px">${socialNotifications.length?socialNotifications.map(n=>`<article class="card ${n.read_at?"":"notification-unread"}"><div class="row"><strong>${esc(n.message||"StableMate update")}</strong><span class="muted">${new Date(n.created_at).toLocaleDateString()}</span></div><div class="actions">${!n.read_at?`<button class="btn light small" onclick="markNotificationRead('${n.id}')">Mark read</button>`:"<span class='muted'>Read</span>"}</div></article>`).join(""):empty("🔔","You're all caught up","New activity will appear here.")}</div>`;
+}
+async function openMessagesWith(userId,name){
+ if(!currentUser||userId===currentUser.id)return;
+ selectedMessageUser=userId;selectedMessageName=name||"Rider";
+ const {data,error}=await sb.from("stablemate_messages").select("id,sender_id,recipient_id,content,created_at").or(`and(sender_id.eq.${currentUser.id},recipient_id.eq.${userId}),and(sender_id.eq.${userId},recipient_id.eq.${currentUser.id})`).order("created_at",{ascending:true}).limit(100);
+ if(error)return alert("Could not load conversation: "+error.message);
+ socialMessages=data||[];currentPage="messages";render();
+}
+async function searchRidersForMessages(e){
+ e.preventDefault();const q=document.getElementById("messageSearch").value.trim();if(q.length<2)return alert("Enter at least two characters.");
+ const {data,error}=await sb.rpc("stablemate_search_riders",{p_query:q});if(error)return alert(error.message);
+ const box=document.getElementById("messageRiderResults");const rows=(data||[]).filter(r=>r.id!==currentUser.id);
+ box.innerHTML=rows.map(r=>`<div class="social-result"><strong>${esc(r.display_name||"Rider")}</strong><button class="btn light small" onclick="openMessagesWith('${r.id}','${esc(r.display_name||"Rider").replace(/'/g,"&#39;")}')">Open chat</button></div>`).join("")||'<p class="muted">No public riders found.</p>';
+}
+async function sendStableMessage(e){
+ e.preventDefault();if(!selectedMessageUser)return alert("Choose a rider first.");
+ const content=document.getElementById("messageText").value.trim();if(!content)return;
+ if(content.length>1000)return alert("Messages are limited to 1,000 characters.");
+ if(personalInfoWarnings(content).length)return alert("For safety, do not send phone numbers, email addresses, or street addresses.");
+ const {error}=await sb.from("stablemate_messages").insert({sender_id:currentUser.id,recipient_id:selectedMessageUser,content});
+ if(error)return alert("Message not sent: "+error.message);
+ await openMessagesWith(selectedMessageUser,selectedMessageName);
+}
+async function reportMessage(messageId){
+ const reason=prompt("Briefly describe why this message should be reviewed. Do not include private information.");if(!reason||!reason.trim())return;
+ const {error}=await sb.from("stablemate_message_reports").insert({message_id:messageId,reported_by:currentUser.id,details:reason.trim().slice(0,500)});
+ if(error)return alert("Could not report message: "+error.message);alert("Message reported. You can also block this rider from Community.");
+}
+function messagesPage(){
+ if(!currentUser)return `${heading("Messages","Sign in to use private messaging.")}${empty("✉","Sign in required","Messaging is available to signed-in riders.")}`;
+ return `${heading("Messages","Private text conversations with riders you mutually follow.")}
+ <div class="card"><h3>Start a conversation</h3><p class="muted">For safety, messaging is only available when both riders follow each other. Messages are text-only. Never share passwords, contact details, school information, or live locations.</p><form class="form" onsubmit="searchRidersForMessages(event)"><label>Find a rider<input id="messageSearch" placeholder="Search public rider name" maxlength="60"></label><button class="btn light">Find rider</button></form><div id="messageRiderResults"></div></div>
+ ${selectedMessageUser?`<div class="card"><div class="row"><h3>Conversation with ${esc(selectedMessageName)}</h3><button class="btn rose small" onclick="selectedMessageUser=null;socialMessages=[];render()">Close</button></div><div class="message-list">${socialMessages.map(m=>`<div class="message-bubble ${m.sender_id===currentUser.id?"mine":""}"><p>${esc(m.content)}</p><div class="social-count">${new Date(m.created_at).toLocaleString()} ${m.sender_id===currentUser.id?"· You":""}</div>${m.sender_id!==currentUser.id?`<button class="btn rose small" onclick="reportMessage('${m.id}')">Report message</button>`:""}</div>`).join("")||'<p class="muted">This conversation is new. Messages require mutual follows.</p>'}</div><form class="form" onsubmit="sendStableMessage(event)"><label>Message<textarea id="messageText" maxlength="1000" required placeholder="Write a kind, respectful message..."></textarea></label><button class="btn">Send message</button></form></div>`:""}
+ <p class="footer-note">If a conversation makes you uncomfortable, stop replying, report the message, and block the account. StableMate moderators cannot read private conversations unless a message is reported.</p>`;
 }
 function eventsPage(){
  const events=[...data.events].sort((a,b)=>(a.date||"").localeCompare(b.date||""));
