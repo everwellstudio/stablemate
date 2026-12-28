@@ -270,11 +270,24 @@ function dateText(v){
  return isNaN(d)?esc(v):d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
 }
 function setPage(page){
- if(page==="moderation"&&!isModerator){alert("Moderator access only.");page="community";}
+ if(page==="moderation"&&!isModerator){
+  alert("Moderator access only.");
+  page="community";
+ }
  currentPage=page;
  render();
  window.scrollTo({top:0,behavior:"smooth"});
- if(page==="moderation")loadModerationDashboard();
+ if(page==="moderation"){
+  Promise.resolve().then(()=>loadModerationDashboard()).then(()=>{
+   if(currentPage==="moderation")render();
+  }).catch(error=>{
+   console.error("Moderation dashboard could not load:",error);
+   if(currentPage==="moderation"){
+    const app=document.getElementById("app");
+    if(app)app.insertAdjacentHTML("afterbegin",'<div class="card moderation-card"><strong>Some moderation data could not be loaded.</strong><p class="muted">Please use Refresh to try again.</p></div>');
+   }
+  });
+ }
  if(page==="profile")loadProfilePrivacy().then(()=>render());
  if(["discover","following","notifications","messages"].includes(page))loadSocialData().then(()=>render());
  if(page==="notifications")loadNotificationPreferences().then(()=>render());
