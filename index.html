@@ -95,6 +95,31 @@ input[type="checkbox"]{width:auto;accent-color:var(--green)}
  .hero{padding:21px}.hero h1{font-size:26px}.hero:after{font-size:65px}
  .page-title{font-size:27px}.top-note{display:none}
 }
+
+/* Rider-selectable themes. Classic Equestrian is the default. */
+body[data-theme="classic"]{--green:#65765f;--green-dark:#465844;--sage:#e8eee4;--cream:#f8f6f0;--paper:#fffefa;--ink:#303a30;--muted:#7d8579;--line:#e7e8df;--rose:#eadbd4;--gold:#d6b66f;--shadow:0 8px 28px rgba(48,58,48,.07)}
+body[data-theme="dark"]{--green:#829b80;--green-dark:#d5e3d0;--sage:#303d35;--cream:#171e1a;--paper:#222c25;--ink:#edf2eb;--muted:#b0bcb0;--line:#3b493f;--rose:#493a37;--gold:#d7b96f;--shadow:0 8px 28px rgba(0,0,0,.22)}
+body[data-theme="pink"]{--green:#b66f78;--green-dark:#79464e;--sage:#f7e2e4;--cream:#fff5f4;--paper:#fffdfc;--ink:#49383a;--muted:#927c7e;--line:#f0dadd;--rose:#f4dadd;--gold:#d4a66e;--shadow:0 8px 28px rgba(115,67,73,.08)}
+body[data-theme="ocean"]{--green:#4f8290;--green-dark:#315c69;--sage:#e0eef1;--cream:#f2f8f9;--paper:#ffffff;--ink:#2e4147;--muted:#71868c;--line:#dce9ec;--rose:#e4edef;--gold:#c9a96a;--shadow:0 8px 28px rgba(46,85,96,.08)}
+body[data-theme="lavender"]{--green:#8273a5;--green-dark:#5a4d79;--sage:#eee9f7;--cream:#f8f6fc;--paper:#fffefe;--ink:#40394d;--muted:#827b91;--line:#e8e2f0;--rose:#eee5f0;--gold:#c9ad75;--shadow:0 8px 28px rgba(78,65,111,.08)}
+body[data-theme="forest"]{--green:#55735b;--green-dark:#d5e3d4;--sage:#2c4031;--cream:#1d2b21;--paper:#26372b;--ink:#edf2e9;--muted:#b1c0b0;--line:#405543;--rose:#493d35;--gold:#d5b76f;--shadow:0 8px 28px rgba(0,0,0,.2)}
+body[data-theme="dark"],body[data-theme="forest"]{color:var(--ink)}
+body[data-theme="dark"] header,body[data-theme="forest"] header{background:var(--paper)}
+body[data-theme="dark"] input,body[data-theme="dark"] select,body[data-theme="dark"] textarea,body[data-theme="dark"] .poll-option,body[data-theme="forest"] input,body[data-theme="forest"] select,body[data-theme="forest"] textarea,body[data-theme="forest"] .poll-option{background:#18221c;color:var(--ink);border-color:var(--line)}
+body[data-theme="dark"] .hero,body[data-theme="forest"] .hero{background:linear-gradient(120deg,var(--sage),var(--paper))}
+body[data-theme="dark"] .hero p,body[data-theme="forest"] .hero p{color:var(--ink)}
+body[data-theme="dark"] .badge-card,body[data-theme="forest"] .badge-card,body[data-theme="dark"] .memory-card,body[data-theme="forest"] .memory-card{background:var(--sage);color:var(--ink)}
+body[data-theme="dark"] .launch-note,body[data-theme="forest"] .launch-note{background:var(--sage);border-color:var(--line);color:var(--ink)}
+body[data-theme="dark"] .message-bubble.mine,body[data-theme="forest"] .message-bubble.mine{background:#3c4a40;color:var(--ink)}
+body[data-theme="pink"] .hero{background:linear-gradient(120deg,#f7e2e4,#fff0e8)}
+body[data-theme="ocean"] .hero{background:linear-gradient(120deg,#e0eef1,#e9f1f5)}
+body[data-theme="lavender"] .hero{background:linear-gradient(120deg,#eee9f7,#f5edf5)}
+body[data-theme="pink"] input,body[data-theme="pink"] select,body[data-theme="pink"] textarea,body[data-theme="ocean"] input,body[data-theme="ocean"] select,body[data-theme="ocean"] textarea,body[data-theme="lavender"] input,body[data-theme="lavender"] select,body[data-theme="lavender"] textarea{background:var(--paper);color:var(--ink)}
+.theme-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:12px}
+.theme-choice{border:1px solid var(--line);border-radius:13px;background:var(--paper);color:var(--ink);padding:11px;text-align:left;display:flex;align-items:center;gap:9px;font-weight:700;font-size:13px}
+.theme-choice[aria-pressed="true"]{outline:2px solid var(--green);border-color:var(--green)}
+.theme-swatches{display:flex;gap:3px;flex-shrink:0}.theme-swatches i{width:13px;height:23px;border-radius:5px;display:block}
+
 </style>
 </head>
 <body>
@@ -158,6 +183,13 @@ let accountRequests = [];
 let selectedMessageUser = null;
 let selectedMessageName = "";
 let socialDataLoaded = false;
+const THEME_KEY = "stablemate_theme_v1";
+const THEME_NAMES = {classic:"Classic Equestrian",dark:"Dark Mode",pink:"Pink Rider",ocean:"Ocean Blue",lavender:"Lavender",forest:"Forest Green"};
+function getSavedTheme(){try{const t=localStorage.getItem(THEME_KEY);return Object.prototype.hasOwnProperty.call(THEME_NAMES,t)?t:"classic"}catch(e){return "classic"}}
+let currentTheme = getSavedTheme();
+function applyTheme(theme){if(!Object.prototype.hasOwnProperty.call(THEME_NAMES,theme))theme="classic";currentTheme=theme;document.body.setAttribute("data-theme",theme);try{localStorage.setItem(THEME_KEY,theme)}catch(e){}const meta=document.querySelector('meta[name="theme-color"]');if(meta){const colors={classic:"#65765f",dark:"#222c25",pink:"#b66f78",ocean:"#4f8290",lavender:"#8273a5",forest:"#26372b"};meta.setAttribute("content",colors[theme])}document.querySelectorAll(".theme-choice").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.theme===theme)));}
+function themeSettings(){const options=[['classic','Classic Equestrian',['#65765f','#e8eee4','#f8f6f0']],['dark','Dark Mode',['#222c25','#829b80','#171e1a']],['pink','Pink Rider',['#b66f78','#f7e2e4','#fff5f4']],['ocean','Ocean Blue',['#4f8290','#e0eef1','#f2f8f9']],['lavender','Lavender',['#8273a5','#eee9f7','#f8f6fc']],['forest','Forest Green',['#26372b','#55735b','#1d2b21']]];return `<section class="card"><h3>🎨 Appearance & themes</h3><p class="muted">Choose the StableMate look you like best. Your choice is saved on this device and stays selected when you return.</p><div class="theme-options">${options.map(([id,name,colors])=>`<button type="button" class="theme-choice" data-theme="${id}" aria-pressed="${currentTheme===id}" onclick="applyTheme('${id}')"><span class="theme-swatches">${colors.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span>${name}${currentTheme===id?' ✓':''}</span></button>`).join('')}</div><p class="muted">Classic Equestrian is the default for new visitors. Theme changes only affect appearance, not your riding journal or community data.</p></section>`}
+
 function backendConfigured(){
  return SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("PASTE_") &&
@@ -593,6 +625,7 @@ async function submitAccountRequest(e){e.preventDefault();if(!currentUser)return
 function accountPage(){
  if(!backendConfigured())return `${heading("Your StableMate account","Set up the secure connection first.")}<div class="card"><p>Open this file in VS Code and replace the two Supabase placeholders near the top with your Project URL and Publishable key.</p><p>Do not use a service_role or secret key.</p></div>`;
  if(currentUser)return `${heading("Your StableMate account","You're signed in.")}
+ ${themeSettings()}
  <div class="card"><h3>Welcome, ${esc(data.profile.name||currentUser.user_metadata?.display_name||"Rider")}!</h3><p class="muted">${esc(currentUser.email||"")}</p><p>Your community posts and interactions are connected to your StableMate account.</p><div class="card"><h3>Support & account requests</h3><p class="muted">Send a support question or request account deletion. Account deletion requests are reviewed by an authorized administrator; this page does not immediately delete your account.</p><form class="form" onsubmit="submitAccountRequest(event)"><label>Request type<select id="accountRequestType"><option value="support">Support question</option><option value="account_deletion">Request account deletion</option></select></label><label>Details<textarea id="accountRequestDetails" maxlength="1200" required placeholder="Describe what you need help with. Do not include passwords or sensitive personal information."></textarea></label><button class="btn light" type="submit">Submit request</button></form><h4>Your recent requests</h4>${accountRequests.length?accountRequests.map(r=>`<div class="comment"><strong>${r.request_type==="account_deletion"?"Account deletion":"Support"}</strong><span class="pill">${esc(r.status)}</span><p class="muted">${new Date(r.created_at).toLocaleDateString()}</p></div>`).join(""):""}</div><button class="btn rose" onclick="signOutUser()">Log out</button></div>`;
  return `${heading("Join StableMate","Create an account to share riding moments with the community.")}
  <div class="two-col">
@@ -862,6 +895,7 @@ function importBackup(e){
  reader.readAsText(file);
 }
 function resetApp(){if(!confirm("This will erase the StableMate data saved in this browser. Download a backup first if you want to keep it. Continue?"))return;localStorage.removeItem(STORAGE_KEY);data=structuredClone(defaultData);render()}
+applyTheme(currentTheme);
 render();
 initBackend();
 </script>
