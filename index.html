@@ -20,10 +20,16 @@ header{background:var(--paper);border-bottom:1px solid var(--line);position:stic
 .brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:24px;font-weight:bold;letter-spacing:.2px}
 .brand-mark{width:38px;height:38px;border-radius:13px;background:var(--sage);display:grid;place-items:center;font-size:21px}
 .top-note{font-size:12px;color:var(--muted)}
-nav{max-width:1120px;margin:auto;padding:0 12px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-.nav-btn{border:0;background:transparent;color:var(--muted);padding:9px 13px;border-radius:12px;white-space:nowrap;font-weight:600;font-size:13px}
+nav{max-width:1120px;margin:auto;padding:0 18px 12px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.nav-btn{border:0;background:transparent;color:var(--muted);padding:9px 12px;border-radius:12px;white-space:nowrap;font-weight:600;font-size:13px;transition:background .18s,color .18s}
 .nav-btn.active,.nav-btn:hover{background:var(--sage);color:var(--green-dark)}
+.nav-more-wrap{position:relative;margin-left:auto}
+.more-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:30;min-width:190px;padding:7px;background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:0 12px 32px rgba(48,58,48,.14);display:grid;gap:3px}
+.more-menu.hidden{display:none}
+.more-menu .nav-btn{text-align:left;width:100%;padding:10px 12px}
+.more-trigger{border:1px solid var(--line);background:var(--paper)}
+.more-trigger.active{background:var(--sage);color:var(--green-dark);border-color:#d5dfd0}
+@media(max-width:560px){nav{padding:0 12px 11px;gap:3px}.nav-btn{padding:8px 9px;font-size:12px}.nav-more-wrap{margin-left:0}.more-menu{right:0}}
 main{max-width:1120px;margin:0 auto;padding:22px 17px 100px}
 .page-title{font: bold 30px Georgia,serif;margin:0 0 5px}
 .subtitle{color:var(--muted);margin:0 0 20px;font-size:14px}
@@ -177,6 +183,7 @@ function dateText(v){
 }
 function setPage(page){
  if(page==="moderation"&&!isModerator){alert("Moderator access only.");page="community";}
+ document.getElementById("moreMenu")?.classList.add("hidden");
  currentPage=page;
  render();
  window.scrollTo({top:0,behavior:"smooth"});
@@ -185,13 +192,15 @@ function setPage(page){
  if(["discover","following","notifications","messages"].includes(page))loadSocialData().then(()=>render());
 }
 function nav(){
- const items=[["home","⌂","Home"],["lessons","📓","Lessons"],["community","♡","Community"],["horses","🐴","Horses"],["goals","🎯","Goals"],["events","📅","Events"],["profile","☺","Profile"],["account","🔐","Account"]];
-  items.push(["discover","🔎","Discover"],["following","＋","Following"],["notifications","🔔","Notifications"],["messages","✉","Messages"]);
-  if(isModerator)items.push(["moderation","🛡","Moderation"]);
- document.getElementById("navigation").innerHTML=items.map(([id,icon,label])=>
-  `<button class="nav-btn ${currentPage===id?"active":""}" onclick="setPage('${id}')">${icon} ${label}</button>`
- ).join("");
+ const primary=[["home","⌂","Home"],["lessons","📓","Lessons"],["community","♡","Community"],["horses","🐴","Horses"],["goals","🎯","Goals"]];
+ const more=[["events","📅","Events"],["discover","🔎","Discover"],["following","＋","Following"],["notifications","🔔","Notifications"],["messages","✉","Messages"],["profile","☺","Profile"],["account","🔐","Account"]];
+ if(isModerator)more.push(["moderation","🛡","Moderation"]);
+ const button=([id,icon,label])=>`<button class="nav-btn ${currentPage===id?"active":""}" onclick="setPage('${id}')">${icon} ${label}</button>`;
+ const moreActive=more.some(([id])=>currentPage===id);
+ document.getElementById("navigation").innerHTML=primary.map(button).join("")+
+  `<div class="nav-more-wrap"><button class="nav-btn more-trigger ${moreActive?"active":""}" aria-expanded="false" aria-controls="moreMenu" onclick="toggleMoreMenu()">More⌄</button><div id="moreMenu" class="more-menu hidden">${more.map(button).join("")}</div></div>`;
 }
+function toggleMoreMenu(){const menu=document.getElementById("moreMenu");if(!menu)return;const opening=menu.classList.contains("hidden");menu.classList.toggle("hidden");document.querySelector(".more-trigger")?.setAttribute("aria-expanded",String(opening));}
 function render(){
  nav();
  const pages={home:homePage,lessons:lessonsPage,community:communityPage,horses:horsesPage,goals:goalsPage,events:eventsPage,profile:profilePage,account:accountPage,moderation:moderationPage,discover:discoverPage,following:followingPage,notifications:notificationsPage,messages:messagesPage};
