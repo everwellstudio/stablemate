@@ -256,6 +256,145 @@ body[data-theme="dark"] .site-header,body[data-theme="forest"] .site-header{back
 @media(max-width:600px){
   .opportunity-card .opportunity-cover{height:190px;min-height:190px}
 }
+
+/* Featured Opportunities: separate photo, label, and text so nothing overlaps. */
+.home-featured-grid{
+  align-items:stretch;
+  gap:16px;
+}
+.home-opportunity{
+  display:flex!important;
+  flex-direction:column!important;
+  min-height:0!important;
+  height:100%;
+  overflow:hidden;
+  isolation:isolate;
+  background:var(--paper,#f7f4ec)!important;
+  color:var(--ink,#26352a)!important;
+  border:1px solid var(--line,#dedbd1)!important;
+  border-radius:15px;
+}
+.home-opportunity-photo{
+  position:relative!important;
+  inset:auto!important;
+  z-index:0!important;
+  flex:0 0 155px;
+  height:155px!important;
+  min-height:155px;
+  width:100%;
+  background-size:cover!important;
+  background-position:center 45%!important;
+  overflow:hidden;
+}
+.home-opportunity-photo:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(12,20,13,.12),rgba(12,20,13,.28));
+  pointer-events:none;
+}
+.home-photo-label{
+  position:absolute;
+  z-index:2;
+  top:12px;
+  left:12px;
+  max-width:calc(100% - 24px);
+  white-space:normal;
+  line-height:1.25;
+  padding:6px 10px;
+  border-radius:20px;
+  background:#f5f0e5;
+  color:#26372a;
+  font-size:10px;
+  font-weight:800;
+}
+.home-opportunity-body{
+  position:relative!important;
+  z-index:1!important;
+  display:flex!important;
+  flex:1 1 auto;
+  flex-direction:column!important;
+  align-items:flex-start;
+  justify-content:flex-start!important;
+  min-height:0!important;
+  padding:17px 17px 16px!important;
+  gap:9px!important;
+  color:var(--ink,#26352a)!important;
+  background:var(--paper,#f7f4ec);
+}
+.home-opportunity-body h3{
+  margin:0!important;
+  color:var(--ink,#26352a)!important;
+  font:700 18px/1.22 Georgia,serif!important;
+  overflow-wrap:anywhere;
+  text-shadow:none!important;
+}
+.home-opportunity-body p{
+  margin:0!important;
+  color:var(--muted,#62675e)!important;
+  font-size:13px!important;
+  line-height:1.45!important;
+  overflow-wrap:anywhere;
+  text-shadow:none!important;
+}
+.home-opportunity-body .btn{
+  margin-top:auto!important;
+  padding:10px 14px;
+  background:#26372a!important;
+  color:#fff!important;
+  border:0!important;
+}
+@media(max-width:760px){
+  .home-featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .home-featured-grid{grid-template-columns:1fr}
+  .home-opportunity-photo{flex-basis:175px;height:175px!important;min-height:175px}
+  .home-opportunity-body{padding:16px!important}
+}
+
+/* Featured opportunity card text layout: separate category label from title. */
+.home-opportunity{min-height:300px;height:100%;display:flex;flex-direction:column;overflow:hidden}
+.home-opportunity-photo{position:absolute;inset:0;height:auto;z-index:-1;background-size:cover!important;background-position:center!important}
+.home-opportunity-body{
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-end;
+  gap:10px;
+  min-height:300px;
+  height:100%;
+  padding:22px;
+}
+.home-opportunity-body .home-photo-label{
+  position:static;
+  display:inline-flex;
+  align-items:center;
+  width:max-content;
+  max-width:100%;
+  margin:0 0 2px;
+  line-height:1.25;
+  white-space:normal;
+  font-size:10px;
+  padding:6px 11px;
+}
+.home-opportunity-body h3{
+  margin:0;
+  max-width:100%;
+  font-size:clamp(17px,1.25vw,21px);
+  line-height:1.18;
+  overflow-wrap:anywhere;
+}
+.home-opportunity-body p{
+  max-width:100%;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
+.home-opportunity-body .btn{margin-top:8px}
+@media(max-width:760px){
+  .home-opportunity,.home-opportunity-body{min-height:280px}
+}
 </style>
 
 </head>
@@ -442,7 +581,7 @@ function homePage(){
  const done=data.goals.filter(g=>g.completed).length;
  const goalTotal=data.goals.length;
  const goalPercent=goalTotal?Math.round(done/goalTotal*100):0;
- const cards=featured.length?featured.map(o=>`<article class="home-opportunity"><div class="home-opportunity-photo" style="background-image:linear-gradient(0deg,rgba(20,29,20,.20),rgba(20,29,20,.04)),url('${opportunityPhoto(o.kind,o.id||o.title)}')"><span class="home-photo-label">${esc(opportunityTypeLabel(o.kind))}</span></div><div class="home-opportunity-body"><h3>${esc(o.title)}</h3><p class="muted">${esc(o.organization||'Equestrian opportunity')}${o.location_label?' · '+esc(o.location_label):''}</p><p>${esc((o.description||'Discover more about this opportunity.').slice(0,105))}</p><button class="btn small" onclick="setPage('opportunities')">View details →</button></div></article>`).join(''):`<div class="home-empty-opportunity"><span>♞</span><strong>Opportunities are on their way</strong><p>Explore the directory for lessons, barns, volunteering, and more.</p><button class="btn small" onclick="setPage('opportunities')">Explore opportunities →</button></div>`;
+ const cards=featured.length?featured.map(o=>`<article class="home-opportunity"><div class="home-opportunity-photo" style="background-image:linear-gradient(0deg,rgba(20,29,20,.20),rgba(20,29,20,.04)),url('${opportunityPhoto(o.kind,o.id||o.title)}')"></div><div class="home-opportunity-body"><span class="home-photo-label">${esc(opportunityTypeLabel(o.kind))}</span><h3>${esc(o.title)}</h3><p class="muted">${esc(o.organization||'Equestrian opportunity')}${o.location_label?' · '+esc(o.location_label):''}</p><p>${esc((o.description||'Discover more about this opportunity.').slice(0,105))}</p><button class="btn small" onclick="setPage('opportunities')">View details →</button></div></article>`).join(''):`<div class="home-empty-opportunity"><span>♞</span><strong>Opportunities are on their way</strong><p>Explore the directory for lessons, barns, volunteering, and more.</p><button class="btn small" onclick="setPage('opportunities')">Explore opportunities →</button></div>`;
  return `<section class="welcome-banner"><div class="welcome-copy"><span class="eyebrow">YOUR EQUESTRIAN COMMUNITY</span><h1>Welcome to StableMate${name==='Rider'?'':', '+name}.</h1><p>Ride, connect, discover opportunities, and grow.</p><button class="btn welcome-btn" onclick="setPage('opportunities')">Explore opportunities <span>→</span></button></div><div class="welcome-art" aria-hidden="true"><span>♞</span></div></section>
  <div class="home-dashboard home-marketplace">
   <div class="home-main">
