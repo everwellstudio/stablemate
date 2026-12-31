@@ -489,6 +489,10 @@ body[data-theme="dark"] .site-header,body[data-theme="forest"] .site-header{back
   text-decoration:none;border:1px solid #e0e5dc;
 }
 .opportunity-category-nav a:hover{background:#dfe7dc}
+
+.opportunity-view-all-wrap{display:flex;justify-content:center;margin:16px 0 0}
+.opportunity-view-all{appearance:none;border:1px solid #d8e0d4;background:#f5f7f2;color:var(--green-dark);border-radius:24px;padding:10px 19px;font:700 13px inherit;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.opportunity-view-all:hover{background:#e8eee4;border-color:#aebca8;transform:translateY(-1px)}
 .opportunity-category-section{margin:28px 0 36px;scroll-margin-top:22px}
 .opportunity-category-heading{
   display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
@@ -1345,6 +1349,7 @@ function resetApp(){if(!confirm("This will erase the StableMate data saved in th
 let stableOpportunities=[];
 let opportunityCategory='all';
 let opportunitySearch='';
+let opportunityExpandedSections={};
 let opportunityAdminRows=[];
 let opportunityAdminReports=[];
 const opportunityKinds={lesson:'Riding lessons',barn:'Barns & programs',volunteer:'Volunteer',job:'Equestrian jobs',scholarship:'Scholarships',clinic:'Clinics & education',equipment:'Equipment & resources',apparel:'Apparel'};
@@ -1361,8 +1366,15 @@ function renderOpportunitySections(){
  return kinds.map(([kind,label])=>{
   const items=stableOpportunities.filter(o=>o.kind===kind&&`${o.title} ${o.organization||''} ${o.location_label||''} ${o.description||''}`.toLowerCase().includes(q));
   if(!items.length)return '';
-  return `<section class="opportunity-category-section" id="opportunity-category-${kind}"><div class="opportunity-category-heading"><div><span class="opportunity-category-kicker">EXPLORE BY CATEGORY</span><h2>${esc(label)}</h2><p>${items.length} ${items.length===1?'opportunity':'opportunities'}</p></div><a href="#opportunityTop" class="opportunity-back-top">Back to top ↑</a></div><div class="opportunity-grid">${items.map(opportunityCard).join('')}</div></section>`;
+  const expanded=!!opportunityExpandedSections[kind];
+  const visibleItems=expanded?items:items.slice(0,2);
+  return `<section class="opportunity-category-section" id="opportunity-category-${kind}"><div class="opportunity-category-heading"><div><span class="opportunity-category-kicker">EXPLORE BY CATEGORY</span><h2>${esc(label)}</h2><p>${items.length} ${items.length===1?'opportunity':'opportunities'}</p></div><a href="#opportunityTop" class="opportunity-back-top">Back to top ↑</a></div><div class="opportunity-grid">${visibleItems.map(opportunityCard).join('')}</div>${items.length>2?`<div class="opportunity-view-all-wrap"><button type="button" class="opportunity-view-all" onclick="toggleOpportunitySection('${kind}')">${expanded?'Show less ↑':`View all ${items.length} opportunities →`}</button></div>`:''}</section>`;
  }).join('')||'<div class="card empty">No matching opportunities in this category yet. Try another category or clear your search.</div>';
+}
+function toggleOpportunitySection(kind){
+ opportunityExpandedSections[kind]=!opportunityExpandedSections[kind];
+ const results=document.getElementById('opportunityResults');
+ if(results)results.innerHTML=renderOpportunitySections();
 }
 function opportunitiesPage(){
  return `${heading('Equestrian Opportunities','Find ways to ride, learn, contribute, and grow in the equestrian world.')}${opportunityNotice()}<div id="opportunityTop" class="card"><div class="opportunity-toolbar"><input id="opportunitySearch" value="${esc(opportunitySearch)}" oninput="opportunitySearch=this.value;document.getElementById('opportunityResults').innerHTML=renderOpportunitySections()" placeholder="Search opportunities, organizations, locations..."><select onchange="opportunityCategory=this.value;document.getElementById('opportunityResults').innerHTML=renderOpportunitySections()"><option value="all">All categories</option>${Object.entries(opportunityKinds).map(([k,v])=>`<option value="${k}" ${opportunityCategory===k?'selected':''}>${esc(v)}</option>`).join('')}</select></div><p class="muted">Browse listings organized by category. External links open the provider's original page.</p><nav class="opportunity-category-nav">${Object.entries(opportunityKinds).map(([k,v])=>`<a href="#opportunity-category-${k}" onclick="opportunityCategory='all'">${esc(v)}</a>`).join('')}</nav></div><div id="opportunityResults">${renderOpportunitySections()}</div><h2 class="section-head">Suggest an opportunity</h2>${currentUser?`<div class="card"><form class="form" onsubmit="submitOpportunity(event)"><label>Opportunity title<input id="oppTitle" maxlength="100" required></label><label>Type<select id="oppKind">${Object.entries(opportunityKinds).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select></label><label>Organization<input id="oppOrg" maxlength="100"></label><label>Location or area<input id="oppLocation" maxlength="100" placeholder="City or region only; no street address"></label><label>Description<textarea id="oppDescription" maxlength="1200" required></textarea></label><label>Cost or pay information<input id="oppCost" maxlength="100" placeholder="Free, paid, varies, see provider..."></label><label>Original provider URL<input id="oppUrl" type="url" maxlength="500" placeholder="https://..."></label><button class="btn">Submit for review</button><p class="muted">Submissions are reviewed before appearing publicly. Do not include private phone numbers, email addresses, home addresses, or personal schedules.</p></form></div>`:empty('♞','Sign in to suggest an opportunity','Create an account or sign in to submit a listing for review.')}`}
