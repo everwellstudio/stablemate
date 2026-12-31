@@ -165,8 +165,7 @@ body[data-theme="dark"] .site-header,body[data-theme="forest"] .site-header{back
 .opportunity-toolbar{display:grid;grid-template-columns:1fr 210px;gap:10px;margin:14px 0}
 .opportunity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .opportunity-card{background:var(--paper);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column}
-.opportunity-card .opportunity-cover{height:175px;overflow:hidden;background:var(--cream)}
-.opportunity-card .opportunity-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.opportunity-card .opportunity-cover{height:115px;background:linear-gradient(135deg,var(--sage),var(--cream));display:flex;align-items:center;justify-content:center;font-size:35px}
 .opportunity-card .opportunity-copy{padding:15px;display:flex;flex-direction:column;gap:8px;flex:1}
 .opportunity-card h3{font: bold 18px Georgia,serif;margin:0}
 .opportunity-card p{font-size:13px;margin:0;color:var(--muted)}
@@ -176,7 +175,77 @@ body[data-theme="dark"] .site-header,body[data-theme="forest"] .site-header{back
 @media(max-width:900px){.opportunity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.opportunity-grid{grid-template-columns:1fr}.opportunity-toolbar{grid-template-columns:1fr}}
 
+
+/* OpenGate-inspired browsing layout: horizontal app navigation and wider cards. */
+.site-layout{display:block;max-width:1500px;min-height:calc(100vh - 68px)}
+.sidebar{display:none!important}
+#navigation{display:none!important}
+#app{max-width:none;padding:30px clamp(18px,4vw,64px) 84px}
+#top-navigation{display:flex;align-items:center;gap:5px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;padding:0 4px;flex:1;min-width:0}
+.top-link{display:inline-flex;align-items:center;gap:7px;padding:11px 12px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap;border-bottom:0}
+.top-link.active,.top-link:hover{background:var(--sage);color:var(--green-dark);border-bottom:0}
+.topbar{gap:20px;padding:0 24px}
+.brand{min-width:175px}
+.home-dashboard{grid-template-columns:minmax(0,1.6fr) minmax(270px,.8fr);gap:20px}
+.hero{min-height:245px;border-radius:16px;padding:38px;background-position:center 52%}
+.hero h1{font-size:clamp(29px,3vw,39px);max-width:560px}
+.home-stat-row{gap:14px}
+.home-stat,.card,.post,.opportunity-card{border-radius:14px}
+.opportunity-toolbar{grid-template-columns:minmax(0,1fr) 240px;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:12px}
+.opportunity-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.opportunity-card{box-shadow:0 3px 12px rgba(50,45,35,.045);transition:transform .18s ease,box-shadow .18s ease}
+.opportunity-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(50,45,35,.08)}
+.opportunity-card .opportunity-cover{height:145px;background:linear-gradient(135deg,#e7ede3,#f2e8dc);font-size:42px}
+.opportunity-card .opportunity-copy{padding:17px}
+.opportunity-tag{font-size:10px;letter-spacing:.35px;text-transform:uppercase}
+@media(max-width:1100px){.topbar{gap:12px;padding:0 16px}.brand{min-width:auto}.top-link{padding:10px 9px}.home-dashboard{grid-template-columns:1fr}.home-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.home-rail .card{margin:0}}
+@media(max-width:760px){.site-header{height:auto}.topbar{height:auto;min-height:60px;flex-wrap:wrap;padding:9px 12px;gap:8px}.brand{font-size:21px}.brand-mark{width:32px;height:32px}.top-actions{margin-left:auto}#top-navigation{order:3;flex:1 0 100%;padding:0 0 5px;gap:4px}.top-link{font-size:11px;padding:8px 10px}#app{padding:21px 13px 60px}.hero{min-height:205px;padding:24px 20px}.home-rail{display:block}.home-rail .card{margin-bottom:12px}.opportunity-toolbar{grid-template-columns:1fr}.opportunity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.opportunity-grid{grid-template-columns:1fr}.home-stat-row{grid-template-columns:1fr 1fr}.home-stat:last-child{grid-column:span 2}.page-title{font-size:28px}}
+
+
+/* Marketplace-style StableMate home refresh */
+.welcome-banner{min-height:245px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;margin:0 0 20px;padding:36px clamp(24px,4vw,56px);border-radius:15px;background:linear-gradient(105deg,#26382c 0%,#465a43 55%,#75816a 100%);color:#fff}
+.welcome-copy{position:relative;z-index:1}.welcome-banner .eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#e1d2a8}.welcome-banner h1{font:normal clamp(30px,3.2vw,44px) Georgia,serif;margin:10px 0 5px}.welcome-banner p{font:italic 18px Georgia,serif;color:#f1eee5;margin:0 0 20px}.welcome-btn{background:#f7f3e9;color:#29382c;border:1px solid rgba(255,255,255,.45)}.welcome-btn:hover{background:#e9e1cf}.welcome-art{position:absolute;right:6%;top:50%;transform:translateY(-50%);font-size:clamp(115px,17vw,225px);line-height:1;color:rgba(255,255,255,.12);font-family:Georgia,serif;pointer-events:none}
+.home-marketplace{grid-template-columns:minmax(0,1fr) 300px;gap:24px}.home-search{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 17px;margin:0 0 18px;border:1px solid var(--line);border-radius:11px;background:var(--paper);box-shadow:0 2px 8px rgba(40,40,30,.035)}.home-search>span{font-size:25px;color:#333}.home-search input{border:0!important;box-shadow:none!important;background:transparent;padding:8px 0;min-width:0}.home-search button{border:0;border-radius:8px;background:var(--green-dark);color:#fff;padding:9px 17px;font-weight:700}.section-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.section-title-row .section-head{margin:4px 0 12px;font-size:25px}.text-link{border:0;background:transparent;color:var(--green-dark);font-weight:700;font-size:12px;white-space:nowrap}.home-featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.home-opportunity{overflow:hidden;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px rgba(40,40,30,.035)}.home-opportunity-photo{height:130px;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7b876e,#354637 55%,#b2a17c);color:rgba(255,255,255,.45)}.home-opportunity:nth-child(2) .home-opportunity-photo{background:linear-gradient(135deg,#a9a18b,#58664e 55%,#384a38)}.home-opportunity:nth-child(3) .home-opportunity-photo{background:linear-gradient(135deg,#68785d,#263a2d 55%,#aa916e)}.home-photo-mark{font:100px Georgia,serif;line-height:1}.home-photo-label{position:absolute;left:12px;top:12px;background:#f5f0e5;color:#28372b;border-radius:20px;padding:5px 10px;font-size:10px;font-weight:800}.home-opportunity-body{padding:13px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;flex:1}.home-opportunity-body h3{font: bold 17px Georgia,serif;margin:0}.home-opportunity-body p{font-size:12px;margin:0}.home-opportunity-body .btn{margin-top:auto}.explore-heading{margin-top:23px}.explore-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.explore-tile{min-height:125px;padding:14px;text-align:left;border:0;border-radius:11px;color:#fff;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:4px;background:linear-gradient(145deg,#6c7b60,#28392d)}.explore-tile:nth-child(2){background:linear-gradient(145deg,#a28f72,#4d5742)}.explore-tile:nth-child(3){background:linear-gradient(145deg,#77816b,#344335)}.explore-tile:nth-child(4){background:linear-gradient(145deg,#8d826b,#384637)}.explore-tile>span{font-size:27px;margin-bottom:auto}.explore-tile strong{font: bold 15px Georgia,serif}.explore-tile small{font-size:10px;color:#f0eee6}.home-lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:20px}.home-lower-grid .card{margin:0}.home-lower-grid h3,.home-rail h3{font: bold 17px Georgia,serif}.home-community-item{display:flex;gap:10px;padding:11px 0;border-top:1px solid var(--line)}.home-community-item p{font-size:12px;margin:3px 0;color:var(--muted)}.home-event{display:flex;align-items:center;gap:11px;padding:10px 0;border-top:1px solid var(--line)}.home-event p{margin:2px 0}.event-date{width:42px;height:45px;flex:0 0 42px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f0eee8;border-radius:8px;color:var(--ink)}.event-date b{font-size:9px}.event-date strong{font: bold 19px Georgia,serif}.goal-summary{display:flex;align-items:center;gap:13px;margin:15px 0 8px}.goal-ring{width:53px;height:53px;flex:0 0 53px;border:3px solid #8a9a7f;border-radius:50%;display:grid;place-content:center;text-align:center;font: bold 18px Georgia,serif}.goal-ring small{font:10px sans-serif;color:var(--muted)}.home-empty-opportunity{grid-column:1/-1;padding:25px;border:1px dashed var(--line);border-radius:12px;background:var(--paper)}.home-empty-opportunity>span{font-size:30px}.home-empty-opportunity strong{display:block;font-family:Georgia,serif}.home-empty-opportunity p{font-size:13px;color:var(--muted)}
+@media(max-width:1100px){.home-marketplace{grid-template-columns:1fr}.home-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.home-rail .card{margin:0}}
+@media(max-width:760px){.welcome-banner{min-height:210px;padding:25px 20px}.welcome-art{right:2%;font-size:120px}.home-featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-rail{display:block}.home-rail .card{margin-bottom:12px}.home-lower-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.home-featured-grid{grid-template-columns:1fr}.home-opportunity-photo{height:110px}.welcome-banner h1{font-size:29px}.home-search{gap:7px;padding-left:10px}.home-search button{padding:9px 11px}}
+
 </style>
+
+<style id="stablemate-photo-navigation-fixes">
+/* Keep the More menu above the page and prevent horizontal nav scrolling from clipping it. */
+.site-header,.topbar,#top-navigation{overflow:visible!important}
+.topbar{position:relative;z-index:100}
+#top-navigation{position:relative;z-index:101;min-width:0}
+.more-wrap{position:relative;z-index:102;flex:0 0 auto}
+.more-menu{position:absolute;top:calc(100% + 9px);right:0;left:auto;display:none;min-width:235px;max-width:min(88vw,280px);max-height:70vh;overflow-y:auto;white-space:normal;z-index:9999;pointer-events:auto}
+.more-menu.open{display:grid!important}
+.more-menu button{cursor:pointer;white-space:normal}
+@media(max-width:760px){
+ .topbar{overflow:visible!important}
+ #top-navigation{overflow:visible!important;flex-wrap:wrap;max-width:100%;}
+ .more-wrap{position:relative}
+ .more-menu{right:auto;left:0;top:calc(100% + 6px)}
+}
+/* Full-photo cards: imagery fills each complete card, with readable text overlaid. */
+.home-opportunity{position:relative;min-height:285px;isolation:isolate;background:#26372a;border:0;color:#fff}
+.home-opportunity-photo{position:absolute;inset:0;height:auto;z-index:-1;background-size:cover!important;background-position:center!important}
+.home-opportunity-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,20,13,.94) 0%,rgba(12,20,13,.48) 58%,rgba(12,20,13,.12) 100%)}
+.home-photo-label{z-index:1;top:13px;left:13px}
+.home-opportunity-body{position:relative;z-index:1;justify-content:flex-end;min-height:285px;padding:18px;color:#fff}
+.home-opportunity-body h3,.home-opportunity-body p{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.home-opportunity-body .muted{color:rgba(255,255,255,.86)}
+.home-opportunity-body .btn{background:#f5f0e5;color:#233326;border:0}
+.explore-tile{min-height:165px;background-size:cover!important;background-position:center!important}
+/* Every Explore tile uses full-bleed equestrian photography only. */
+.tile-scholarship{background-image:linear-gradient(0deg,rgba(15,24,17,.78),rgba(15,24,17,.12)),url('https://cdn.agroklub.com/upload/images/text/bodovanje-u-preponskom-jahanju.jpg')!important}
+.tile-resources{background-image:linear-gradient(0deg,rgba(15,24,17,.80),rgba(15,24,17,.10)),url('https://www.horseworldeu.com/cdn/shop/articles/794757ff-b8d4-4d3e-969f-6a63c5c82424.webp?v=1778640854&width=1100')!important}
+.tile-community{background-image:linear-gradient(0deg,rgba(15,24,17,.82),rgba(15,24,17,.10)),url('https://static.showit.co/1600/hOSKOdKiCeCiST3o8JStBQ/248217/img_6453.jpg')!important}
+.tile-events{background-image:linear-gradient(0deg,rgba(15,24,17,.82),rgba(15,24,17,.08)),url('https://theplaidhorse.s3.amazonaws.com/media/uploads/2025/06/jumper-kentucky.jpg')!important}
+@media(max-width:480px){.home-opportunity,.home-opportunity-body{min-height:260px}.explore-tile{min-height:145px}}
+</style>
+
 </head>
 <body>
 <header class="site-header">
@@ -287,6 +356,7 @@ function dateText(v){
  return isNaN(d)?esc(v):d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
 }
 function setPage(page){
+ closeMoreMenu();
  // Always re-check moderator permission when opening this protected page.
  // This avoids relying on a possibly stale isModerator value from startup.
  if(page==="moderation"){openModerationTools();return;}
@@ -322,12 +392,21 @@ async function openModerationTools(){
   if(button){button.disabled=false;button.removeAttribute("aria-busy");}
  }
 }
+function closeMoreMenu(){const menu=document.getElementById("more-menu");if(menu)menu.classList.remove("open");const trigger=document.getElementById("more-trigger");if(trigger)trigger.setAttribute("aria-expanded","false");}
+function toggleMoreMenu(){const menu=document.getElementById("more-menu");const trigger=document.getElementById("more-trigger");if(!menu||!trigger)return;const open=!menu.classList.contains("open");menu.classList.toggle("open",open);trigger.setAttribute("aria-expanded",String(open));}
+document.addEventListener("click",function(event){if(!event.target.closest(".more-wrap"))closeMoreMenu();});
+document.addEventListener("keydown",function(event){if(event.key==="Escape")closeMoreMenu();});
 function nav(){
  const items=[["home","⌂","Home"],["lessons","▤","My Riding"],["opportunities","⌕","Opportunities"],["education","✧","Education"],["resources","◇","Shop & Resources"],["community","♡","Community"],["horses","♞","Horses"],["goals","♧","Goals"],["events","▦","Events"],["discover","⌕","Discover Riders"],["following","＋","Following"],["notifications","♧","Notifications"],["messages","✉","Messages"],["profile","☺","Profile"],["account","⚙","Account"]];
  if(isModerator){items.push(["opportunityAdmin","▣","Opportunity Admin"]);items.push(["moderation","◇","Moderator Tools"]);}
  document.getElementById("navigation").innerHTML=items.map(([id,icon,label])=>`<button class="nav-btn ${currentPage===id?"active":""}" onclick="${id==="moderation"?"openModerationTools()":`setPage('${id}')`}"><span aria-hidden="true">${icon}</span><span>${label}</span></button>`).join("");
- const top=["home","lessons","opportunities","community","events"];
- document.getElementById("top-navigation").innerHTML=top.map(id=>{const label=id[0].toUpperCase()+id.slice(1);return `<button class="top-link ${currentPage===id?"active":""}" onclick="setPage('${id}')">${label}</button>`}).join("");
+ const primary=items.filter(([id])=>["home","opportunities","community","lessons"].includes(id));
+ const more=items.filter(([id])=>!["home","opportunities","community","lessons"].includes(id));
+ document.getElementById("top-navigation").innerHTML=primary.map(([id,icon,label])=>`<button class="top-link ${currentPage===id?"active":""}" onclick="setPage('${id}')"><span aria-hidden="true">${icon}</span> ${label}</button>`).join("")+`<div class="more-wrap"><button class="top-link more-trigger ${more.some(([id])=>id===currentPage)?"active":""}" id="more-trigger" aria-expanded="false" aria-controls="more-menu" onclick="toggleMoreMenu()">More <span aria-hidden="true">⌄</span></button><div class="more-menu" id="more-menu" role="menu">${more.map(([id,icon,label])=>`<button role="menuitem" onclick="${id==="moderation"?"closeMoreMenu();openModerationTools()":`setPage('${id}')`}"><span aria-hidden="true">${icon}</span>${label}</button>`).join("")}</div></div>`;
+}
+function opportunityPhoto(kind){
+ const photos={lesson:"https://images.unsplash.com/photo-1534307676883-7a5c0c5a2f5d?auto=format&fit=crop&w=900&q=82",barn:"https://images.unsplash.com/photo-1516934024742-b461fba47600?auto=format&fit=crop&w=900&q=82",volunteer:"https://images.unsplash.com/photo-1534307676883-7a5c0c5a2f5d?auto=format&fit=crop&w=900&q=82",scholarship:"https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=900&q=82",job:"https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=900&q=82",equipment:"https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=900&q=82",apparel:"https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=900&q=82",default:"https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=900&q=82"};
+ return photos[kind]||photos.default;
 }
 function render(){
  nav();
@@ -340,27 +419,32 @@ function getWeeklyChallenge(){const items=[{id:"reflection",title:"Remember one 
 function completeWeeklyChallenge(){const id=getWeeklyChallenge().id;if(!data.challengeCompletions.includes(id))data.challengeCompletions.push(id);save();render()}
 function homePage(){
  const name=data.profile.name?esc(data.profile.name.split(" ")[0]):"Rider";
- const active=data.goals.filter(g=>!g.completed).slice(0,3);
- const upcoming=data.events.filter(e=>e.date&&e.date>=new Date().toISOString().slice(0,10)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,2);
+ const featured=(stableOpportunities||[]).filter(o=>o.status==='approved').slice(0,3);
+ const upcoming=data.events.filter(e=>e.date&&e.date>=new Date().toISOString().slice(0,10)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
  const recent=[...(cloudPosts||[])].sort((a,b)=>(b.created_at||"").localeCompare(a.created_at||"")).slice(0,3);
- const achievements=typeof getAchievements==='function'?getAchievements().filter(a=>a.unlocked).slice(0,3):[];
- const unread=(socialNotifications||[]).filter(n=>!n.read_at).length;
- return `<div class="home-dashboard">
+ const done=data.goals.filter(g=>g.completed).length;
+ const goalTotal=data.goals.length;
+ const goalPercent=goalTotal?Math.round(done/goalTotal*100):0;
+ const cards=featured.length?featured.map(o=>`<article class="home-opportunity"><div class="home-opportunity-photo" style="background-image:linear-gradient(0deg,rgba(20,29,20,.20),rgba(20,29,20,.04)),url('${opportunityPhoto(o.kind)}')"><span class="home-photo-label">${esc(opportunityTypeLabel(o.kind))}</span></div><div class="home-opportunity-body"><h3>${esc(o.title)}</h3><p class="muted">${esc(o.organization||'Equestrian opportunity')}${o.location_label?' · '+esc(o.location_label):''}</p><p>${esc((o.description||'Discover more about this opportunity.').slice(0,105))}</p><button class="btn small" onclick="setPage('opportunities')">View details →</button></div></article>`).join(''):`<div class="home-empty-opportunity"><span>♞</span><strong>Opportunities are on their way</strong><p>Explore the directory for lessons, barns, volunteering, and more.</p><button class="btn small" onclick="setPage('opportunities')">Explore opportunities →</button></div>`;
+ return `<section class="welcome-banner"><div class="welcome-copy"><span class="eyebrow">YOUR EQUESTRIAN COMMUNITY</span><h1>Welcome to StableMate${name==='Rider'?'':', '+name}.</h1><p>Ride, connect, discover opportunities, and grow.</p><button class="btn welcome-btn" onclick="setPage('opportunities')">Explore opportunities <span>→</span></button></div><div class="welcome-art" aria-hidden="true"><span>♞</span></div></section>
+ <div class="home-dashboard home-marketplace">
   <div class="home-main">
-   <section class="hero"><h1>Welcome back, ${name}!</h1><p>Keep riding, keep growing ♡</p><div style="margin-top:17px"><button class="btn" onclick="setPage('profile')">View your profile →</button></div></section>
-   <div class="home-stat-row"><div class="home-stat"><div class="muted">Lessons logged</div><div class="stat">${data.lessons.length}</div><div class="muted">Every ride counts</div></div><div class="home-stat"><div class="muted">Horses in your journal</div><div class="stat">${data.horses.length}</div><div class="muted">Four-legged teachers</div></div><div class="home-stat"><div class="muted">Goals completed</div><div class="stat">${data.goals.filter(g=>g.completed).length}</div><div class="muted">Milestones celebrated</div></div></div>
-   <div class="row"><h2 class="section-head" style="margin:7px 0">Quick post</h2><span class="muted">Share with your riding community</span></div>
-   <div class="quick-post"><span class="avatar">${name.charAt(0).toUpperCase()}</span><span class="quick-post-text">Share something with the StableMate community…</span><button class="btn" onclick="setPage('community')">Post</button></div>
-   <div class="card"><div class="row"><h3>Recent activity</h3><button class="btn light small" onclick="setPage('community')">See all →</button></div>
-    ${recent.length?recent.map(p=>`<div class="activity-item"><div class="activity-thumb">♞</div><div class="activity-copy"><strong>${esc(p.author||'A StableMate rider')}</strong> posted in ${esc(p.category||'Community')}<div class="activity-meta">${p.created_at?new Date(p.created_at).toLocaleDateString():''}</div><p>${esc((p.content||'').slice(0,150))}</p></div></div>`).join(''):`<div class="activity-item"><div class="activity-thumb">♡</div><div class="activity-copy"><strong>Your community starts here</strong><p>When riders share updates, they’ll appear here.</p><button class="btn light small" onclick="setPage('community')">Visit community</button></div></div>`}
+   <label class="home-search"><span>⌕</span><input aria-label="Search StableMate" placeholder="Search lessons, barns, events, and more..." onkeydown="if(event.key==='Enter'){setPage('opportunities');const q=document.querySelector('.opportunity-toolbar input');if(q){q.value=this.value;q.dispatchEvent(new Event('input'));}}"><button onclick="setPage('opportunities')">Search</button></label>
+   <div class="section-title-row"><h2 class="section-head">Featured Opportunities</h2><button class="text-link" onclick="setPage('opportunities')">View all →</button></div>
+   <div class="home-featured-grid">${cards}</div>
+   <div class="section-title-row explore-heading"><h2 class="section-head">Explore More</h2></div>
+   <div class="explore-grid">
+    <button class="explore-tile tile-scholarship" onclick="setPage('education')"><span>✧</span><strong>Scholarships & Education</strong><small>Learn and grow as a rider →</small></button>
+    <button class="explore-tile tile-resources" onclick="setPage('resources')"><span>◇</span><strong>Shop & Resources</strong><small>Gear, apparel, and more →</small></button>
+    <button class="explore-tile tile-community" onclick="setPage('community')"><span>♡</span><strong>Community</strong><small>Connect with fellow riders →</small></button>
+    <button class="explore-tile tile-events" onclick="setPage('events')"><span>▦</span><strong>Events</strong><small>Discover shows and clinics →</small></button>
    </div>
-   <div class="two-col"><section class="card"><div class="row"><h3>This week's challenge</h3><span class="pill">Weekly</span></div><strong>${esc(getWeeklyChallenge().title)}</strong><p class="muted">${esc(getWeeklyChallenge().description)}</p>${data.challengeCompletions.includes(getWeeklyChallenge().id)?'<span class="pill">✓ Completed this week</span>':`<button class="btn light small" onclick="completeWeeklyChallenge()">Mark complete</button>`}</section><section class="card"><h3>Coming up</h3>${upcoming.length?upcoming.map(e=>`<div class="goal-mini"><strong>${esc(e.title)}</strong><div class="muted">${dateText(e.date)}${e.location?' · '+esc(e.location):''}</div></div>`).join(''):'<p class="muted">No upcoming events yet.</p>'}<button class="btn light small" onclick="setPage('events')">View calendar →</button></section></div>
+   <div class="home-lower-grid"><section class="card"><div class="row"><h3>From the community</h3><button class="text-link" onclick="setPage('community')">View all →</button></div>${recent.length?recent.map(p=>`<div class="home-community-item"><span class="avatar">${esc((p.author||'R').slice(0,1).toUpperCase())}</span><div><strong>${esc(p.author||'StableMate rider')}</strong><p>${esc((p.content||'').slice(0,120))}</p></div></div>`).join(''):`<p class="muted">Rider updates and conversations will appear here.</p><button class="btn light small" onclick="setPage('community')">Visit community</button>`}</section>
+   <section class="card"><div class="row"><h3>Upcoming events</h3><button class="text-link" onclick="setPage('events')">View all →</button></div>${upcoming.length?upcoming.map(e=>`<div class="home-event"><span class="event-date"><b>${new Date(e.date+'T12:00:00').toLocaleDateString(undefined,{month:'short'}).toUpperCase()}</b><strong>${new Date(e.date+'T12:00:00').getDate()}</strong></span><div><strong>${esc(e.title)}</strong><p class="muted">${esc(e.location||'Location not added')}</p></div></div>`).join(''):`<p class="muted">Your upcoming lessons, shows, and clinics will appear here.</p>`}</section></div>
   </div>
-  <aside class="home-rail">
-   <section class="card"><div class="row"><h3>🏆 Your goals</h3><button class="btn light small" onclick="setPage('goals')">View all →</button></div>${active.length?active.map(g=>`<div class="goal-mini"><strong>${esc(g.title)}</strong><div class="muted">${Number(g.progress)||0}% complete</div><div class="progress"><span style="width:${Math.min(100,Math.max(0,Number(g.progress)||0))}%"></span></div></div>`).join(''):'<p class="muted">Your next milestone starts with a goal.</p>'}<button class="btn light small" onclick="setPage('goals')">Add a goal</button></section>
-   <section class="card"><div class="row"><h3>Your achievements</h3><button class="btn light small" onclick="setPage('profile')">View all →</button></div><div class="achievement-row">${achievements.length?achievements.map(a=>`<div class="achievement-token" title="${esc(a.name)}">${a.icon||'★'}</div>`).join(''):'<div class="achievement-token">♞</div><div class="achievement-token">☆</div><div class="achievement-token">♧</div>'}</div><p class="muted">Little milestones worth celebrating.</p></section>
-   <section class="card"><div class="row"><h3>Notifications</h3><button class="btn light small" onclick="setPage('notifications')">View all →</button></div><p style="font-size:13px">♧ &nbsp; ${unread?`You have ${unread} new notification${unread===1?'':'s'}.`:'You’re all caught up.'}</p></section>
-   <section class="card"><h3>Keep your journal close</h3><p class="muted">Save the little details from every ride, and celebrate the progress that happens along the way.</p><div class="actions"><button class="btn light small" onclick="setPage('lessons')">Log a lesson</button><button class="btn light small" onclick="setPage('horses')">Horse memories</button></div></section>
+  <aside class="home-rail"><section class="card home-goals-card"><div class="row"><h3>Your riding goals</h3><button class="text-link" onclick="setPage('goals')">Edit</button></div><div class="goal-summary"><div class="goal-ring">${done}<small>/${goalTotal||0}</small></div><div><strong>${goalTotal?`${goalPercent}% complete`:'Start with a goal'}</strong><p class="muted">Every little milestone counts.</p></div></div><div class="progress"><span style="width:${goalPercent}%"></span></div><button class="btn light small" onclick="setPage('goals')">View my goals</button></section>
+   <section class="card"><div class="row"><h3>My Riding</h3><button class="text-link" onclick="setPage('lessons')">Open →</button></div><p class="muted">Keep your lesson notes, favorite horse memories, and progress together.</p><button class="btn light small" onclick="setPage('lessons')">Open riding journal</button></section>
+   <section class="card"><div class="row"><h3>Stay connected</h3><button class="text-link" onclick="setPage('notifications')">View all →</button></div><p class="muted">Check your messages and notifications from the StableMate community.</p><div class="actions"><button class="btn light small" onclick="setPage('messages')">Messages</button><button class="btn light small" onclick="setPage('notifications')">Notifications</button></div></section>
   </aside>
  </div>`;
 }
@@ -997,9 +1081,8 @@ let opportunityAdminRows=[];
 let opportunityAdminReports=[];
 const opportunityKinds={lesson:'Riding lessons',barn:'Barns & programs',volunteer:'Volunteer',job:'Equestrian jobs',scholarship:'Scholarships',clinic:'Clinics & education',equipment:'Equipment & resources',apparel:'Apparel'};
 function opportunityTypeLabel(k){return opportunityKinds[k]||'Equestrian opportunity'}
-function opportunityImage(o){const id=String(o.id||o.title||'stablemate');let hash=0;for(let i=0;i<id.length;i++)hash=((hash<<5)-hash+id.charCodeAt(i))|0;const lock=(hash>>>0)+1;return `https://loremflickr.com/1000/600/horse,equestrian,riding?lock=${lock}`;}
 function opportunityNotice(){return `<div class="launch-note">Listings are community-submitted or linked to their original provider. Always verify details, eligibility, costs, and safety arrangements with the organization directly. Never post private contact details or your live location.</div>`}
-function opportunityCard(o){const url=safeOpportunityUrl(o.original_url);const photo=opportunityImage(o);return `<article class="opportunity-card"><div class="opportunity-cover"><img src="${photo}" alt="Equestrian opportunity" loading="lazy" onerror="this.style.display='none'"></div><div class="opportunity-copy"><span class="opportunity-tag">${esc(opportunityTypeLabel(o.kind))}${o.is_external?' · EXTERNAL':''}</span><h3>${esc(o.title)}</h3><p>${esc(o.organization||'Equestrian organization')}${o.location_label?' · '+esc(o.location_label):''}</p><p>${esc(o.description||'See the provider for more information.')}</p>${o.cost_label?`<p><strong>Cost:</strong> ${esc(o.cost_label)}</p>`:''}<div class="opportunity-actions">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${o.is_external?'Visit original source':'View details'} ↗</a>`:''}${currentUser?`<button class="btn light small" onclick="saveOpportunity('${o.id}')">♡ Save</button><button class="btn rose small" onclick="reportOpportunity('${o.id}')">Report</button>`:''}</div></div></article>`}
+function opportunityCard(o){const url=safeOpportunityUrl(o.original_url);return `<article class="opportunity-card"><div class="opportunity-cover" style="background-image:linear-gradient(0deg,rgba(20,29,20,.18),rgba(20,29,20,.02)),url('${opportunityPhoto(o.kind)}')"></div><div class="opportunity-copy"><span class="opportunity-tag">${esc(opportunityTypeLabel(o.kind))}${o.is_external?' · EXTERNAL':''}</span><h3>${esc(o.title)}</h3><p>${esc(o.organization||'Equestrian organization')}${o.location_label?' · '+esc(o.location_label):''}</p><p>${esc(o.description||'See the provider for more information.')}</p>${o.cost_label?`<p><strong>Cost:</strong> ${esc(o.cost_label)}</p>`:''}<div class="opportunity-actions">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${o.is_external?'Visit original source':'View details'} ↗</a>`:''}${currentUser?`<button class="btn light small" onclick="saveOpportunity('${o.id}')">♡ Save</button><button class="btn rose small" onclick="reportOpportunity('${o.id}')">Report</button>`:''}</div></div></article>`}
 function safeOpportunityUrl(v){try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
 async function loadOpportunities(){if(!sb){stableOpportunities=[];return}const {data,error}=await sb.from('stablemate_opportunities').select('*').eq('status','approved').order('created_at',{ascending:false}).limit(150);if(error){console.warn('Opportunity directory:',error.message);return}stableOpportunities=data||[]}
 function opportunityList(filter='all'){const q=(document.getElementById('opportunitySearch')?.value||'').trim().toLowerCase();return stableOpportunities.filter(o=>(filter==='all'||o.kind===filter)&&`${o.title} ${o.organization||''} ${o.location_label||''} ${o.description||''}`.toLowerCase().includes(q))}
@@ -1022,3 +1105,4 @@ initBackend();
 </script>
 </body>
 </html>
+
