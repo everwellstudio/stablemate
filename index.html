@@ -175,6 +175,33 @@ body[data-theme="dark"] .site-header,body[data-theme="forest"] .site-header{back
 @media(max-width:900px){.opportunity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.opportunity-grid{grid-template-columns:1fr}.opportunity-toolbar{grid-template-columns:1fr}}
 
+
+/* OpenGate-inspired browsing layout: horizontal app navigation and wider cards. */
+.site-layout{display:block;max-width:1500px;min-height:calc(100vh - 68px)}
+.sidebar{display:none!important}
+#navigation{display:none!important}
+#app{max-width:none;padding:30px clamp(18px,4vw,64px) 84px}
+#top-navigation{display:flex;align-items:center;gap:5px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;padding:0 4px;flex:1;min-width:0}
+.top-link{display:inline-flex;align-items:center;gap:7px;padding:11px 12px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap;border-bottom:0}
+.top-link.active,.top-link:hover{background:var(--sage);color:var(--green-dark);border-bottom:0}
+.topbar{gap:20px;padding:0 24px}
+.brand{min-width:175px}
+.home-dashboard{grid-template-columns:minmax(0,1.6fr) minmax(270px,.8fr);gap:20px}
+.hero{min-height:245px;border-radius:16px;padding:38px;background-position:center 52%}
+.hero h1{font-size:clamp(29px,3vw,39px);max-width:560px}
+.home-stat-row{gap:14px}
+.home-stat,.card,.post,.opportunity-card{border-radius:14px}
+.opportunity-toolbar{grid-template-columns:minmax(0,1fr) 240px;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:12px}
+.opportunity-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.opportunity-card{box-shadow:0 3px 12px rgba(50,45,35,.045);transition:transform .18s ease,box-shadow .18s ease}
+.opportunity-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(50,45,35,.08)}
+.opportunity-card .opportunity-cover{height:145px;background:linear-gradient(135deg,#e7ede3,#f2e8dc);font-size:42px}
+.opportunity-card .opportunity-copy{padding:17px}
+.opportunity-tag{font-size:10px;letter-spacing:.35px;text-transform:uppercase}
+@media(max-width:1100px){.topbar{gap:12px;padding:0 16px}.brand{min-width:auto}.top-link{padding:10px 9px}.home-dashboard{grid-template-columns:1fr}.home-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.home-rail .card{margin:0}}
+@media(max-width:760px){.site-header{height:auto}.topbar{height:auto;min-height:60px;flex-wrap:wrap;padding:9px 12px;gap:8px}.brand{font-size:21px}.brand-mark{width:32px;height:32px}.top-actions{margin-left:auto}#top-navigation{order:3;flex:1 0 100%;padding:0 0 5px;gap:4px}.top-link{font-size:11px;padding:8px 10px}#app{padding:21px 13px 60px}.hero{min-height:205px;padding:24px 20px}.home-rail{display:block}.home-rail .card{margin-bottom:12px}.opportunity-toolbar{grid-template-columns:1fr}.opportunity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.opportunity-grid{grid-template-columns:1fr}.home-stat-row{grid-template-columns:1fr 1fr}.home-stat:last-child{grid-column:span 2}.page-title{font-size:28px}}
+
 </style>
 </head>
 <body>
@@ -325,8 +352,9 @@ function nav(){
  const items=[["home","⌂","Home"],["lessons","▤","My Riding"],["opportunities","⌕","Opportunities"],["education","✧","Education"],["resources","◇","Shop & Resources"],["community","♡","Community"],["horses","♞","Horses"],["goals","♧","Goals"],["events","▦","Events"],["discover","⌕","Discover Riders"],["following","＋","Following"],["notifications","♧","Notifications"],["messages","✉","Messages"],["profile","☺","Profile"],["account","⚙","Account"]];
  if(isModerator){items.push(["opportunityAdmin","▣","Opportunity Admin"]);items.push(["moderation","◇","Moderator Tools"]);}
  document.getElementById("navigation").innerHTML=items.map(([id,icon,label])=>`<button class="nav-btn ${currentPage===id?"active":""}" onclick="${id==="moderation"?"openModerationTools()":`setPage('${id}')`}"><span aria-hidden="true">${icon}</span><span>${label}</span></button>`).join("");
- const top=["home","lessons","opportunities","community","events"];
- document.getElementById("top-navigation").innerHTML=top.map(id=>{const label=id[0].toUpperCase()+id.slice(1);return `<button class="top-link ${currentPage===id?"active":""}" onclick="setPage('${id}')">${label}</button>`}).join("");
+ const top=items.filter(([id])=>id!=="moderation");
+ if(isModerator){top.push(["moderation","◇","Moderator Tools"])}
+ document.getElementById("top-navigation").innerHTML=top.map(([id,icon,label])=>`<button class="top-link ${currentPage===id?"active":""}" onclick="${id==="moderation"?"openModerationTools()":`setPage('${id}')`}"><span aria-hidden="true">${icon}</span> ${label}</button>`).join("");
 }
 function render(){
  nav();
