@@ -477,6 +477,36 @@ body[data-theme="dark"] .site-header,body[data-theme="forest"] .site-header{back
   .opportunity-card .opportunity-copy{padding:20px!important}
   .opportunity-card h3{font-size:21px!important}
 }
+
+/* Clear category sections on the opportunities directory. */
+.opportunity-category-nav{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:15px;
+  border-top:1px solid var(--line);
+}
+.opportunity-category-nav a{
+  display:inline-flex;align-items:center;padding:8px 12px;border-radius:22px;
+  background:#edf0e9;color:#354936;font-size:12px;font-weight:750;
+  text-decoration:none;border:1px solid #e0e5dc;
+}
+.opportunity-category-nav a:hover{background:#dfe7dc}
+.opportunity-category-section{margin:28px 0 36px;scroll-margin-top:22px}
+.opportunity-category-heading{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+  padding:0 2px 13px;margin-bottom:15px;border-bottom:1px solid var(--line);
+}
+.opportunity-category-heading h2{
+  margin:4px 0 3px;color:var(--green-dark);font: bold clamp(23px,2vw,29px) Georgia,serif;
+}
+.opportunity-category-heading p{margin:0;color:var(--muted);font-size:13px}
+.opportunity-category-kicker{
+  color:#788675;font-size:10px;font-weight:850;letter-spacing:.12em;
+}
+.opportunity-back-top{color:var(--green-dark);font-size:12px;font-weight:750;text-decoration:none;white-space:nowrap}
+@media(max-width:600px){
+ .opportunity-category-heading{align-items:flex-start;flex-direction:column}
+ .opportunity-category-nav{gap:6px}
+ .opportunity-category-nav a{font-size:11px;padding:7px 10px}
+}
 </style>
 
 </head>
@@ -1324,7 +1354,19 @@ function opportunityCard(o){const url=safeOpportunityUrl(o.original_url);return 
 function safeOpportunityUrl(v){try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
 async function loadOpportunities(){if(!sb){stableOpportunities=[];return}const {data,error}=await sb.from('stablemate_opportunities').select('*').eq('status','approved').order('created_at',{ascending:false}).limit(150);if(error){console.warn('Opportunity directory:',error.message);return}stableOpportunities=data||[]}
 function opportunityList(filter='all'){const q=(document.getElementById('opportunitySearch')?.value||'').trim().toLowerCase();return stableOpportunities.filter(o=>(filter==='all'||o.kind===filter)&&`${o.title} ${o.organization||''} ${o.location_label||''} ${o.description||''}`.toLowerCase().includes(q))}
-function opportunitiesPage(){const rows=opportunityList();return `${heading('Equestrian Opportunities','Find ways to ride, learn, contribute, and grow in the equestrian world.')}${opportunityNotice()}<div class="card"><div class="opportunity-toolbar"><input id="opportunitySearch" value="${esc(opportunitySearch)}" oninput="opportunitySearch=this.value;document.getElementById('opportunityResults').innerHTML=opportunityList(opportunityCategory).map(opportunityCard).join('')||'<div class=\'empty\'>No matching opportunities yet.</div>'" placeholder="Search opportunities, organizations, locations..."><select onchange="opportunityCategory=this.value;document.getElementById('opportunityResults').innerHTML=opportunityList(opportunityCategory).map(opportunityCard).join('')||'<div class=\'empty\'>No matching opportunities yet.</div>'"><option value="all">All opportunities</option>${Object.entries(opportunityKinds).map(([k,v])=>`<option value="${k}" ${opportunityCategory===k?'selected':''}>${esc(v)}</option>`).join('')}</select></div><p class="muted">Browse independently published listings. External links open the provider's original page.</p></div><div id="opportunityResults" class="opportunity-grid">${rows.map(opportunityCard).join('')||'<div class="card empty">No approved opportunities yet. Check back as the directory grows.</div>'}</div><h2 class="section-head">Suggest an opportunity</h2>${currentUser?`<div class="card"><form class="form" onsubmit="submitOpportunity(event)"><label>Opportunity title<input id="oppTitle" maxlength="100" required></label><label>Type<select id="oppKind">${Object.entries(opportunityKinds).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select></label><label>Organization<input id="oppOrg" maxlength="100"></label><label>Location or area<input id="oppLocation" maxlength="100" placeholder="City or region only; no street address"></label><label>Description<textarea id="oppDescription" maxlength="1200" required></textarea></label><label>Cost or pay information<input id="oppCost" maxlength="100" placeholder="Free, paid, varies, see provider..."></label><label>Original provider URL<input id="oppUrl" type="url" maxlength="500" placeholder="https://..."></label><button class="btn">Submit for review</button><p class="muted">Submissions are reviewed before appearing publicly. Do not include private phone numbers, email addresses, home addresses, or personal schedules.</p></form></div>`:empty('♞','Sign in to suggest an opportunity','Create an account or sign in to submit a listing for review.')}`}
+function renderOpportunitySections(){
+ const q=(document.getElementById('opportunitySearch')?.value||'').trim().toLowerCase();
+ const selected=opportunityCategory||'all';
+ const kinds=Object.entries(opportunityKinds).filter(([k])=>selected==='all'||selected===k);
+ return kinds.map(([kind,label])=>{
+  const items=stableOpportunities.filter(o=>o.kind===kind&&`${o.title} ${o.organization||''} ${o.location_label||''} ${o.description||''}`.toLowerCase().includes(q));
+  if(!items.length)return '';
+  return `<section class="opportunity-category-section" id="opportunity-category-${kind}"><div class="opportunity-category-heading"><div><span class="opportunity-category-kicker">EXPLORE BY CATEGORY</span><h2>${esc(label)}</h2><p>${items.length} ${items.length===1?'opportunity':'opportunities'}</p></div><a href="#opportunityTop" class="opportunity-back-top">Back to top ↑</a></div><div class="opportunity-grid">${items.map(opportunityCard).join('')}</div></section>`;
+ }).join('')||'<div class="card empty">No matching opportunities in this category yet. Try another category or clear your search.</div>';
+}
+function opportunitiesPage(){
+ return `${heading('Equestrian Opportunities','Find ways to ride, learn, contribute, and grow in the equestrian world.')}${opportunityNotice()}<div id="opportunityTop" class="card"><div class="opportunity-toolbar"><input id="opportunitySearch" value="${esc(opportunitySearch)}" oninput="opportunitySearch=this.value;document.getElementById('opportunityResults').innerHTML=renderOpportunitySections()" placeholder="Search opportunities, organizations, locations..."><select onchange="opportunityCategory=this.value;document.getElementById('opportunityResults').innerHTML=renderOpportunitySections()"><option value="all">All categories</option>${Object.entries(opportunityKinds).map(([k,v])=>`<option value="${k}" ${opportunityCategory===k?'selected':''}>${esc(v)}</option>`).join('')}</select></div><p class="muted">Browse listings organized by category. External links open the provider's original page.</p><nav class="opportunity-category-nav">${Object.entries(opportunityKinds).map(([k,v])=>`<a href="#opportunity-category-${k}" onclick="opportunityCategory='all'">${esc(v)}</a>`).join('')}</nav></div><div id="opportunityResults">${renderOpportunitySections()}</div><h2 class="section-head">Suggest an opportunity</h2>${currentUser?`<div class="card"><form class="form" onsubmit="submitOpportunity(event)"><label>Opportunity title<input id="oppTitle" maxlength="100" required></label><label>Type<select id="oppKind">${Object.entries(opportunityKinds).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select></label><label>Organization<input id="oppOrg" maxlength="100"></label><label>Location or area<input id="oppLocation" maxlength="100" placeholder="City or region only; no street address"></label><label>Description<textarea id="oppDescription" maxlength="1200" required></textarea></label><label>Cost or pay information<input id="oppCost" maxlength="100" placeholder="Free, paid, varies, see provider..."></label><label>Original provider URL<input id="oppUrl" type="url" maxlength="500" placeholder="https://..."></label><button class="btn">Submit for review</button><p class="muted">Submissions are reviewed before appearing publicly. Do not include private phone numbers, email addresses, home addresses, or personal schedules.</p></form></div>`:empty('♞','Sign in to suggest an opportunity','Create an account or sign in to submit a listing for review.')}`}
+
 function educationPage(){const rows=stableOpportunities.filter(o=>['scholarship','clinic'].includes(o.kind));return `${heading('Education & Growth','Scholarships, clinics, learning programs, and ways to build your horsemanship.')}${opportunityNotice()}<div class="opportunity-grid">${rows.map(opportunityCard).join('')||'<div class="card empty">Education opportunities will appear here once listings are approved.</div>'}</div><p class="muted">Check each provider's official eligibility and application requirements.</p>`}
 function resourcesPage(){const rows=stableOpportunities.filter(o=>['equipment','apparel'].includes(o.kind));return `${heading('Shop & Resources','Discover equestrian equipment, apparel, and useful riding resources.')}${opportunityNotice()}<div class="opportunity-grid">${rows.map(opportunityCard).join('')||'<div class="card empty">Curated equestrian resources will appear here as listings are approved.</div>'}</div>`}
 async function submitOpportunity(e){e.preventDefault();if(!currentUser)return alert('Please sign in first.');const title=document.getElementById('oppTitle').value.trim(),url=document.getElementById('oppUrl').value.trim();if(url&&!safeOpportunityUrl(url))return alert('Please use a valid http or https link.');const row={owner_id:currentUser.id,title,kind:document.getElementById('oppKind').value,organization:document.getElementById('oppOrg').value.trim(),location_label:document.getElementById('oppLocation').value.trim(),description:document.getElementById('oppDescription').value.trim(),cost_label:document.getElementById('oppCost').value.trim(),original_url:url||null,status:'pending',is_external:false};const {error}=await sb.from('stablemate_opportunities').insert(row);if(error)return alert('Could not submit listing: '+error.message);alert('Submitted! Your opportunity will appear after moderator review.');await loadMyOpportunityDashboard();setPage('opportunities')}
