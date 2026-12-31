@@ -396,80 +396,86 @@ body[data-theme="dark"] .site-header,body[data-theme="forest"] .site-header{back
   .home-opportunity,.home-opportunity-body{min-height:280px}
 }
 
-/* Featured opportunity cards: remove the photo placeholder and use a clean editorial card. */
-.home-opportunity{
-  position:relative!important;
-  min-height:0!important;
-  height:100%;
-  overflow:hidden!important;
+/* Opportunities directory: remove the empty image placeholder and use clean text-first cards. */
+.opportunity-card{
   display:flex!important;
   flex-direction:column!important;
+  overflow:hidden!important;
+  min-height:0!important;
+  height:100%;
   background:#fbfaf6!important;
   border:1px solid #e3e0d6!important;
-  border-radius:14px!important;
-  box-shadow:0 3px 12px rgba(35,48,37,.06)!important;
+  border-radius:16px!important;
+  box-shadow:0 3px 12px rgba(35,48,37,.05)!important;
 }
-.home-opportunity-photo{display:none!important}
-.home-opportunity-body{
-  position:relative!important;
-  z-index:1!important;
+.opportunity-card .opportunity-cover{display:none!important}
+.opportunity-card .opportunity-copy{
   box-sizing:border-box!important;
-  min-height:285px!important;
-  height:100%!important;
-  padding:23px!important;
   display:flex!important;
   flex-direction:column!important;
   align-items:flex-start!important;
-  justify-content:flex-start!important;
-  gap:11px!important;
-  color:#26382b!important;
+  gap:12px!important;
+  flex:1 1 auto!important;
+  padding:24px!important;
 }
-.home-opportunity-body .home-photo-label{
-  position:static!important;
+.opportunity-card .opportunity-tag{
   display:inline-flex!important;
+  align-items:center!important;
   width:max-content!important;
   max-width:100%!important;
-  margin:0 0 5px!important;
-  padding:6px 11px!important;
-  border-radius:20px!important;
+  white-space:normal!important;
+  line-height:1.3!important;
+  padding:7px 12px!important;
+  border-radius:30px!important;
   background:#e9ede5!important;
   color:#314735!important;
   font-size:10px!important;
   font-weight:800!important;
-  line-height:1.25!important;
   letter-spacing:.04em!important;
   text-transform:uppercase!important;
 }
-.home-opportunity-body h3{
+.opportunity-card h3{
   margin:0!important;
   color:#26382b!important;
   font-family:Georgia,serif!important;
-  font-size:clamp(19px,1.35vw,23px)!important;
+  font-size:clamp(19px,1.55vw,24px)!important;
   line-height:1.2!important;
-  text-shadow:none!important;
   overflow-wrap:anywhere!important;
 }
-.home-opportunity-body p{
+.opportunity-card p{
   margin:0!important;
   max-width:100%!important;
-  color:#62685e!important;
-  font-size:13px!important;
-  line-height:1.5!important;
-  text-shadow:none!important;
+  color:#687267!important;
+  font-size:14px!important;
+  line-height:1.55!important;
   overflow-wrap:anywhere!important;
 }
-.home-opportunity-body .muted{color:#74796f!important}
-.home-opportunity-body .btn{
+.opportunity-card .opportunity-actions{
+  display:flex!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:9px!important;
+  width:100%!important;
   margin-top:auto!important;
-  padding:10px 15px!important;
-  border:1px solid #314735!important;
-  border-radius:8px!important;
-  background:#314735!important;
-  color:#fff!important;
+  padding-top:14px!important;
 }
-.home-opportunity-body .btn:hover{background:#243628!important}
-@media(max-width:760px){
-  .home-opportunity-body{min-height:255px!important;padding:19px!important}
+.opportunity-card .opportunity-actions a{
+  display:inline-flex!important;
+  align-items:center!important;
+  color:#314735!important;
+  font-weight:750!important;
+  font-size:14px!important;
+  line-height:1.4!important;
+  margin-right:auto!important;
+}
+.opportunity-card .opportunity-actions .btn{
+  min-height:42px!important;
+  padding:9px 14px!important;
+  border-radius:10px!important;
+}
+@media(max-width:600px){
+  .opportunity-card .opportunity-copy{padding:20px!important}
+  .opportunity-card h3{font-size:21px!important}
 }
 </style>
 
