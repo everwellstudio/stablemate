@@ -708,6 +708,7 @@ function setPage(page){
  if(page==="notifications")loadNotificationPreferences().then(()=>render());
  if(page==="account")loadAccountRequests().then(()=>render());
  if(page==="opportunityAdmin")loadOpportunityAdminData().then(()=>render());
+ if(page==="savedOpportunities")loadSavedOpportunities().then(()=>{if(currentPage==="savedOpportunities")render();});
 }
 async function openModerationTools(){
  if(!currentUser){alert("Please sign in with your moderator account first.");return;}
@@ -737,7 +738,7 @@ function toggleMoreMenu(){const menu=document.getElementById("more-menu");const 
 document.addEventListener("click",function(event){if(!event.target.closest(".more-wrap"))closeMoreMenu();});
 document.addEventListener("keydown",function(event){if(event.key==="Escape")closeMoreMenu();});
 function nav(){
- const items=[["home","⌂","Home"],["lessons","▤","My Riding"],["opportunities","⌕","Opportunities"],["education","✧","Education"],["resources","◇","Shop & Resources"],["community","♡","Community"],["horses","♞","Horses"],["goals","♧","Goals"],["events","▦","Events"],["discover","⌕","Discover Riders"],["following","＋","Following"],["notifications","♧","Notifications"],["messages","✉","Messages"],["profile","☺","Profile"],["account","⚙","Account"]];
+ const items=[["home","⌂","Home"],["lessons","▤","My Riding"],["opportunities","⌕","Opportunities"],["savedOpportunities","♡","Saved Opportunities"],["education","✧","Education"],["resources","◇","Shop & Resources"],["community","♡","Community"],["horses","♞","Horses"],["goals","♧","Goals"],["events","▦","Events"],["discover","⌕","Discover Riders"],["following","＋","Following"],["notifications","♧","Notifications"],["messages","✉","Messages"],["profile","☺","Profile"],["account","⚙","Account"]];
  if(isModerator){items.push(["opportunityAdmin","▣","Opportunity Admin"]);items.push(["moderation","◇","Moderator Tools"]);}
  document.getElementById("navigation").innerHTML=items.map(([id,icon,label])=>`<button class="nav-btn ${currentPage===id?"active":""}" onclick="${id==="moderation"?"openModerationTools()":`setPage('${id}')`}"><span aria-hidden="true">${icon}</span><span>${label}</span></button>`).join("");
  const primary=items.filter(([id])=>["home","opportunities","community","lessons"].includes(id));
@@ -755,7 +756,7 @@ function opportunityPhoto(kind,uniqueKey){
 }
 function render(){
  nav();
- const pages={home:homePage,lessons:lessonsPage,opportunities:opportunitiesPage,education:educationPage,resources:resourcesPage,opportunityAdmin:opportunityAdminPage,community:communityPage,horses:horsesPage,goals:goalsPage,events:eventsPage,profile:profilePage,account:accountPage,moderation:moderationPage,discover:discoverPage,following:followingPage,notifications:notificationsPage,messages:messagesPage};
+ const pages={home:homePage,lessons:lessonsPage,opportunities:opportunitiesPage,savedOpportunities:savedOpportunitiesPage,education:educationPage,resources:resourcesPage,opportunityAdmin:opportunityAdminPage,community:communityPage,horses:horsesPage,goals:goalsPage,events:eventsPage,profile:profilePage,account:accountPage,moderation:moderationPage,discover:discoverPage,following:followingPage,notifications:notificationsPage,messages:messagesPage};
  document.getElementById("app").innerHTML=(pages[currentPage]||homePage)();
 }
 function heading(title,sub){return `<h1 class="page-title">${title}</h1><p class="subtitle">${sub}</p>`}
@@ -1455,7 +1456,47 @@ function opportunitiesPage(){
 function educationPage(){const rows=stableOpportunities.filter(o=>['scholarship','clinic'].includes(o.kind));return `${heading('Education & Growth','Scholarships, clinics, learning programs, and ways to build your horsemanship.')}${opportunityNotice()}<div class="opportunity-grid">${rows.map(opportunityCard).join('')||'<div class="card empty">Education opportunities will appear here once listings are approved.</div>'}</div><p class="muted">Check each provider's official eligibility and application requirements.</p>`}
 function resourcesPage(){const rows=stableOpportunities.filter(o=>['equipment','apparel'].includes(o.kind));return `${heading('Shop & Resources','Discover equestrian equipment, apparel, and useful riding resources.')}${opportunityNotice()}<div class="opportunity-grid">${rows.map(opportunityCard).join('')||'<div class="card empty">Curated equestrian resources will appear here as listings are approved.</div>'}</div>`}
 async function submitOpportunity(e){e.preventDefault();if(!currentUser)return alert('Please sign in first.');const title=document.getElementById('oppTitle').value.trim(),url=document.getElementById('oppUrl').value.trim();if(url&&!safeOpportunityUrl(url))return alert('Please use a valid http or https link.');const row={owner_id:currentUser.id,title,kind:document.getElementById('oppKind').value,organization:document.getElementById('oppOrg').value.trim(),location_label:document.getElementById('oppLocation').value.trim(),description:document.getElementById('oppDescription').value.trim(),cost_label:document.getElementById('oppCost').value.trim(),original_url:url||null,status:'pending',is_external:false};const {error}=await sb.from('stablemate_opportunities').insert(row);if(error)return alert('Could not submit listing: '+error.message);alert('Submitted! Your opportunity will appear after moderator review.');await loadMyOpportunityDashboard();setPage('opportunities')}
-async function saveOpportunity(id){if(!currentUser)return alert('Please sign in first.');const {error}=await sb.from('stablemate_saved_opportunities').upsert({user_id:currentUser.id,opportunity_id:id},{onConflict:'user_id,opportunity_id'});if(error)return alert(error.message);alert('Saved to your account.')}
+let savedOpportunityRows=[];
+async function loadSavedOpportunities(){
+ if(!sb||!currentUser){savedOpportunityRows=[];return;}
+ const {data,error}=await sb.from('stablemate_saved_opportunities')
+  .select('opportunity_id,created_at,stablemate_opportunities(*)')
+  .eq('user_id',currentUser.id)
+  .order('created_at',{ascending:false});
+ if(error){
+  console.error('Could not load saved opportunities:',error);
+  savedOpportunityRows=[];
+  return alert('Could not load your saved opportunities: '+error.message);
+ }
+ savedOpportunityRows=(data||[]).map(row=>{
+  const opportunity=Array.isArray(row.stablemate_opportunities)?row.stablemate_opportunities[0]:row.stablemate_opportunities;
+  return opportunity?{...opportunity,saved_at:row.created_at}:null;
+ }).filter(Boolean);
+}
+function savedOpportunitiesPage(){
+ if(!currentUser)return `${heading('Saved Opportunities','Sign in to see the opportunities you have saved.')}${empty('♡','Your saved list is private','Sign in to save and revisit opportunities.')}`;
+ const cards=savedOpportunityRows.map(o=>`<article class="opportunity-card"><div class="opportunity-copy"><span class="opportunity-tag">${esc(opportunityTypeLabel(o.kind))}</span><h3>${esc(o.title)}</h3><p>${esc(o.organization||'Equestrian organization')}${o.location_label?' · '+esc(o.location_label):''}</p><p>${esc(o.description||'See the provider for more information.')}</p>${o.cost_label?`<p><strong>Cost:</strong> ${esc(o.cost_label)}</p>`:''}<div class="opportunity-actions">${safeOpportunityUrl(o.original_url)?`<a href="${esc(safeOpportunityUrl(o.original_url))}" target="_blank" rel="noopener noreferrer">View details ↗</a>`:''}<button class="btn rose small" onclick="removeSavedOpportunity('${o.id}')">Remove saved</button></div></div></article>`).join('');
+ return `${heading('Saved Opportunities','Your bookmarked equestrian opportunities, all in one place.')}${cards?`<div class="opportunity-grid">${cards}</div>`:empty('♡','No saved opportunities yet','Visit Opportunities and select Save on a listing to add it here.')}`;
+}
+async function removeSavedOpportunity(id){
+ if(!currentUser||!sb)return;
+ const {error}=await sb.from('stablemate_saved_opportunities').delete().eq('user_id',currentUser.id).eq('opportunity_id',id);
+ if(error)return alert('Could not remove this saved opportunity: '+error.message);
+ savedOpportunityRows=savedOpportunityRows.filter(o=>o.id!==id);
+ render();
+}
+async function saveOpportunity(id){
+ if(!currentUser)return alert('Please sign in first.');
+ if(!sb)return alert('StableMate is still connecting. Please refresh and try again.');
+ const {error}=await sb.from('stablemate_saved_opportunities')
+  .upsert({user_id:currentUser.id,opportunity_id:id},{onConflict:'user_id,opportunity_id'});
+ if(error){
+  console.error('Save opportunity error:',error);
+  return alert('Could not save this opportunity: '+error.message+'\n\nIf this says permission denied, run the saved-opportunities permissions SQL supplied with this update in your StableMate Supabase SQL Editor.');
+ }
+ alert('Saved to your account!');
+ if(currentPage==='savedOpportunities'){await loadSavedOpportunities();render();}
+}
 async function reportOpportunity(id){if(!currentUser)return;const reason=prompt('Why should this listing be reviewed?');if(!reason||!reason.trim())return;const {error}=await sb.from('stablemate_opportunity_reports').insert({opportunity_id:id,reporter_id:currentUser.id,reason:reason.trim().slice(0,500)});if(error)return alert(error.message);alert('Thank you. The listing has been reported for review.')}
 async function loadMyOpportunityDashboard(){if(!sb||!currentUser)return;const box=document.getElementById('myOpportunitySubmissions');if(!box)return;const {data,error}=await sb.from('stablemate_opportunities').select('id,title,status,kind,created_at').eq('owner_id',currentUser.id).order('created_at',{ascending:false});box.innerHTML=error?`<p>${esc(error.message)}</p>`:(data||[]).map(o=>`<div class="social-result"><div><strong>${esc(o.title)}</strong><div class="muted">${esc(opportunityTypeLabel(o.kind))}</div></div><span class="pill">${esc(o.status)}</span></div>`).join('')||'<p class="muted">You have not submitted any opportunities.</p>'}
 async function loadOpportunityAdminData(){if(!sb||!currentUser||!isModerator)return;const a=await sb.from('stablemate_opportunities').select('*').order('created_at',{ascending:false}).limit(200);const b=await sb.from('stablemate_opportunity_reports').select('*,stablemate_opportunities(title)').order('created_at',{ascending:false}).limit(100);opportunityAdminRows=a.data||[];opportunityAdminReports=b.data||[];if(a.error)console.warn(a.error.message);if(b.error)console.warn(b.error.message)}
