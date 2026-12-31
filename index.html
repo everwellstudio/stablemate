@@ -244,6 +244,16 @@ body[data-theme="dark"] .site-header,body[data-theme="forest"] .site-header{back
 .tile-community{background-image:linear-gradient(0deg,rgba(15,24,17,.82),rgba(15,24,17,.10)),url('https://static.showit.co/1600/hOSKOdKiCeCiST3o8JStBQ/248217/img_6453.jpg')!important}
 .tile-events{background-image:linear-gradient(0deg,rgba(15,24,17,.82),rgba(15,24,17,.08)),url('https://theplaidhorse.s3.amazonaws.com/media/uploads/2025/06/jumper-kentucky.jpg')!important}
 @media(max-width:480px){.home-opportunity,.home-opportunity-body{min-height:260px}.explore-tile{min-height:145px}}
+
+/* Distinct equestrian photo for each opportunity listing. */
+.opportunity-card .opportunity-cover{
+  height:175px;
+  min-height:175px;
+  background-size:cover!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+}
+@media(max-width:600px){.opportunity-card .opportunity-cover{height:190px;min-height:190px}}
 </style>
 
 </head>
@@ -404,9 +414,14 @@ function nav(){
  const more=items.filter(([id])=>!["home","opportunities","community","lessons"].includes(id));
  document.getElementById("top-navigation").innerHTML=primary.map(([id,icon,label])=>`<button class="top-link ${currentPage===id?"active":""}" onclick="setPage('${id}')"><span aria-hidden="true">${icon}</span> ${label}</button>`).join("")+`<div class="more-wrap"><button class="top-link more-trigger ${more.some(([id])=>id===currentPage)?"active":""}" id="more-trigger" aria-expanded="false" aria-controls="more-menu" onclick="toggleMoreMenu()">More <span aria-hidden="true">⌄</span></button><div class="more-menu" id="more-menu" role="menu">${more.map(([id,icon,label])=>`<button role="menuitem" onclick="${id==="moderation"?"closeMoreMenu();openModerationTools()":`setPage('${id}')`}"><span aria-hidden="true">${icon}</span>${label}</button>`).join("")}</div></div>`;
 }
-function opportunityPhoto(kind){
- const photos={lesson:"https://images.unsplash.com/photo-1534307676883-7a5c0c5a2f5d?auto=format&fit=crop&w=900&q=82",barn:"https://images.unsplash.com/photo-1516934024742-b461fba47600?auto=format&fit=crop&w=900&q=82",volunteer:"https://images.unsplash.com/photo-1534307676883-7a5c0c5a2f5d?auto=format&fit=crop&w=900&q=82",scholarship:"https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=900&q=82",job:"https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=900&q=82",equipment:"https://images.unsplash.com/photo-1598974357801-cbca100e65d3?auto=format&fit=crop&w=900&q=82",apparel:"https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=900&q=82",default:"https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=900&q=82"};
- return photos[kind]||photos.default;
+function opportunityPhoto(kind,uniqueKey){
+  const labels={lesson:"riding",barn:"horse",volunteer:"horse",scholarship:"equestrian",job:"horse",clinic:"equestrian",equipment:"horse",apparel:"riding"};
+  const subject=labels[kind]||"equestrian";
+  const key=String(uniqueKey||kind||"stablemate");
+  let hash=0;
+  for(let i=0;i<key.length;i++)hash=((hash<<5)-hash+key.charCodeAt(i))|0;
+  const lock=(hash>>>0)+1;
+  return `https://loremflickr.com/1000/650/horse,${subject},equestrian?lock=${lock}`;
 }
 function render(){
  nav();
@@ -425,7 +440,7 @@ function homePage(){
  const done=data.goals.filter(g=>g.completed).length;
  const goalTotal=data.goals.length;
  const goalPercent=goalTotal?Math.round(done/goalTotal*100):0;
- const cards=featured.length?featured.map(o=>`<article class="home-opportunity"><div class="home-opportunity-photo" style="background-image:linear-gradient(0deg,rgba(20,29,20,.20),rgba(20,29,20,.04)),url('${opportunityPhoto(o.kind)}')"><span class="home-photo-label">${esc(opportunityTypeLabel(o.kind))}</span></div><div class="home-opportunity-body"><h3>${esc(o.title)}</h3><p class="muted">${esc(o.organization||'Equestrian opportunity')}${o.location_label?' · '+esc(o.location_label):''}</p><p>${esc((o.description||'Discover more about this opportunity.').slice(0,105))}</p><button class="btn small" onclick="setPage('opportunities')">View details →</button></div></article>`).join(''):`<div class="home-empty-opportunity"><span>♞</span><strong>Opportunities are on their way</strong><p>Explore the directory for lessons, barns, volunteering, and more.</p><button class="btn small" onclick="setPage('opportunities')">Explore opportunities →</button></div>`;
+ const cards=featured.length?featured.map(o=>`<article class="home-opportunity"><div class="home-opportunity-photo" style="background-image:linear-gradient(0deg,rgba(20,29,20,.20),rgba(20,29,20,.04)),url('${opportunityPhoto(o.kind,o.id||o.title)}')"><span class="home-photo-label">${esc(opportunityTypeLabel(o.kind))}</span></div><div class="home-opportunity-body"><h3>${esc(o.title)}</h3><p class="muted">${esc(o.organization||'Equestrian opportunity')}${o.location_label?' · '+esc(o.location_label):''}</p><p>${esc((o.description||'Discover more about this opportunity.').slice(0,105))}</p><button class="btn small" onclick="setPage('opportunities')">View details →</button></div></article>`).join(''):`<div class="home-empty-opportunity"><span>♞</span><strong>Opportunities are on their way</strong><p>Explore the directory for lessons, barns, volunteering, and more.</p><button class="btn small" onclick="setPage('opportunities')">Explore opportunities →</button></div>`;
  return `<section class="welcome-banner"><div class="welcome-copy"><span class="eyebrow">YOUR EQUESTRIAN COMMUNITY</span><h1>Welcome to StableMate${name==='Rider'?'':', '+name}.</h1><p>Ride, connect, discover opportunities, and grow.</p><button class="btn welcome-btn" onclick="setPage('opportunities')">Explore opportunities <span>→</span></button></div><div class="welcome-art" aria-hidden="true"><span>♞</span></div></section>
  <div class="home-dashboard home-marketplace">
   <div class="home-main">
@@ -1082,7 +1097,7 @@ let opportunityAdminReports=[];
 const opportunityKinds={lesson:'Riding lessons',barn:'Barns & programs',volunteer:'Volunteer',job:'Equestrian jobs',scholarship:'Scholarships',clinic:'Clinics & education',equipment:'Equipment & resources',apparel:'Apparel'};
 function opportunityTypeLabel(k){return opportunityKinds[k]||'Equestrian opportunity'}
 function opportunityNotice(){return `<div class="launch-note">Listings are community-submitted or linked to their original provider. Always verify details, eligibility, costs, and safety arrangements with the organization directly. Never post private contact details or your live location.</div>`}
-function opportunityCard(o){const url=safeOpportunityUrl(o.original_url);return `<article class="opportunity-card"><div class="opportunity-cover" style="background-image:linear-gradient(0deg,rgba(20,29,20,.18),rgba(20,29,20,.02)),url('${opportunityPhoto(o.kind)}')"></div><div class="opportunity-copy"><span class="opportunity-tag">${esc(opportunityTypeLabel(o.kind))}${o.is_external?' · EXTERNAL':''}</span><h3>${esc(o.title)}</h3><p>${esc(o.organization||'Equestrian organization')}${o.location_label?' · '+esc(o.location_label):''}</p><p>${esc(o.description||'See the provider for more information.')}</p>${o.cost_label?`<p><strong>Cost:</strong> ${esc(o.cost_label)}</p>`:''}<div class="opportunity-actions">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${o.is_external?'Visit original source':'View details'} ↗</a>`:''}${currentUser?`<button class="btn light small" onclick="saveOpportunity('${o.id}')">♡ Save</button><button class="btn rose small" onclick="reportOpportunity('${o.id}')">Report</button>`:''}</div></div></article>`}
+function opportunityCard(o){const url=safeOpportunityUrl(o.original_url);return `<article class="opportunity-card"><div class="opportunity-cover" style="background-image:linear-gradient(0deg,rgba(20,29,20,.18),rgba(20,29,20,.02)),url('${opportunityPhoto(o.kind,o.id||o.title)}')"></div><div class="opportunity-copy"><span class="opportunity-tag">${esc(opportunityTypeLabel(o.kind))}${o.is_external?' · EXTERNAL':''}</span><h3>${esc(o.title)}</h3><p>${esc(o.organization||'Equestrian organization')}${o.location_label?' · '+esc(o.location_label):''}</p><p>${esc(o.description||'See the provider for more information.')}</p>${o.cost_label?`<p><strong>Cost:</strong> ${esc(o.cost_label)}</p>`:''}<div class="opportunity-actions">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${o.is_external?'Visit original source':'View details'} ↗</a>`:''}${currentUser?`<button class="btn light small" onclick="saveOpportunity('${o.id}')">♡ Save</button><button class="btn rose small" onclick="reportOpportunity('${o.id}')">Report</button>`:''}</div></div></article>`}
 function safeOpportunityUrl(v){try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
 async function loadOpportunities(){if(!sb){stableOpportunities=[];return}const {data,error}=await sb.from('stablemate_opportunities').select('*').eq('status','approved').order('created_at',{ascending:false}).limit(150);if(error){console.warn('Opportunity directory:',error.message);return}stableOpportunities=data||[]}
 function opportunityList(filter='all'){const q=(document.getElementById('opportunitySearch')?.value||'').trim().toLowerCase();return stableOpportunities.filter(o=>(filter==='all'||o.kind===filter)&&`${o.title} ${o.organization||''} ${o.location_label||''} ${o.description||''}`.toLowerCase().includes(q))}
